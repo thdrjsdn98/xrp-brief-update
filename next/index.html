@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-42CTBRzizJeQjyYoqa4aJ9NmUZFzfW8asVlDe7nwlms='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'self' https://api.upbit.com wss://api.upbit.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kb4ss4cQt9rAKE/naoFIPKIMuOQV23WWo/zK/gKy2Ug='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'self' https://api.upbit.com wss://api.upbit.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="20261227103242">
+<meta name="build" content="20261227103555">
 <meta name="theme-color" content="#211823" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f3eef6" media="(prefers-color-scheme: light)">
 <meta property="og:title" content="XRP 시장 요약">
@@ -89,7 +89,7 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 .signals li::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 7px; vertical-align: 1px; background: var(--warn); }
 .signals .up { color: inherit; } .signals .down { color: inherit; } .signals .up::before { background: var(--rise); } .signals .down::before { background: var(--fall); }
 .nums { margin: 14px 0 6px; } .nums div { display: flex; justify-content: space-between; align-items: baseline; padding: 9px 0; border-top: 1px solid var(--line); }
-.nums dt { font-size: .9375rem; color: var(--ink-2); } .nums dd { font-size: 1.0625rem; font-weight: 700; text-align: right; }
+.nums dt { font-size: .9375rem; color: var(--ink-2); } .nums dt span { display: block; } .nums dd { font-size: 1.0625rem; font-weight: 700; text-align: right; }
 #parts { margin-top: 20px; border-bottom: 1px solid var(--line); } details { border-top: 1px solid var(--line); }
 summary { display: flex; justify-content: space-between; align-items: center; min-height: 56px; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
 summary::-webkit-details-marker { display: none; }
@@ -138,6 +138,7 @@ details p { padding-bottom: 12px; line-height: 1.65; }
   <section id="brief" class="page" hidden>
     <h1>시장 요약</h1>
     <p id="age" class="muted">요약을 받는 중입니다.</p>
+    <button id="retry" class="plain" hidden>다시 시도</button>
     <p id="sum"></p>
     <ul id="signals" class="signals"></ul>
     <dl id="nums" class="nums"></dl>
@@ -147,6 +148,8 @@ details p { padding-bottom: 12px; line-height: 1.65; }
   <section id="days" class="page" hidden>
     <h1>일정</h1>
     <p class="muted">한국 시간입니다. 호재와 악재는 결과가 그렇게 나왔을 때의 이야기입니다.</p>
+    <p id="daysNote" style="margin-top: 14px" hidden>일정을 받지 못했습니다. 인터넷 연결을 확인해 주세요.</p>
+    <button id="daysRetry" class="plain" hidden>다시 시도</button>
     <ul id="dates"></ul>
     <button id="calendar" class="plain" hidden>폰 달력에 넣기</button>
     <p id="calendarNote" class="muted" role="status"></p>
@@ -244,7 +247,7 @@ function connect() {
         const t = JSON.parse(typeof e.data === "string" ? e.data : new TextDecoder().decode(e.data));
         if (socket !== s || !(t.trade_price > 0)) return;
         heardAt = Date.now();
-        if (t.code === "KRW-XRP") { trade(t.trade_price, t.stream_type === "SNAPSHOT" ? 0 : t.trade_volume || 0); socketLive = true; } else if (t.code === "KRW-BTC") bitcoin = t.trade_price;
+        if (t.code === "KRW-XRP") { trade(t.trade_price, t.stream_type === "SNAPSHOT" ? 0 : t.trade_volume || 0); if (!socketLive) { socketLive = true; draw(); } } else if (t.code === "KRW-BTC") bitcoin = t.trade_price;
         dirty = true;
       } catch {}
     };
@@ -256,6 +259,8 @@ function tick() {
   if (document.hidden) return;
   const now = Date.now(), asked = store.get("xrp-brief-asked") || 0;
   if (socket && now - heardAt > MIN) { drop(); dirty = true; }
+  if (brief && koreanDay(now) !== drawnDay) { drawBrief(); check(); }
+  if (Math.abs(now - checkedAt) > 30 * MIN) { renew(); check(); }
   if (dirty || now - drawnAt > 20000) { dirty = false; draw(); }
   if (now - asked < GAP && now >= asked) return;
   const need = !socket ? (hoursAt || tried ? "live" : "hours") : refill ? "hours" : missingDays();
@@ -278,12 +283,13 @@ function draw() {
   $("status").className = "muted" + (socketLive ? " live" : "");
   setText("status", socketLive ? "업비트 실시간" : !hour ? "연결 중" : Date.now() - priceAt < MIN && navigator.onLine ? "업비트, 연결 중" : `업비트 ${dayText(priceAt)} ${clock(priceAt)} 가격`);
   if (!hour) return;
-  const price = hour.close, html = one(price) + "<span>원</span>", word = start === barStart(Date.now(), UNITS.D) ? "오늘" : "그날";
+  const price = hour.close, html = one(price) + "<span>원</span>", today = koreanDay(Date.now()), from = koreanDay(start), now = start === barStart(Date.now(), UNITS.D);
   if ($("price").dataset.shown !== html) $("price").innerHTML = $("price").dataset.shown = html;
   const up = day && before ? price - before.close : null;
   setText("today", up === null ? "" : up ? `${up > 0 ? "+" : ""}${one(up)}원 (${pct(up / before.close * 100, 2)})` : "변화 없음");
   $("today").className = tone(up);
-  setText("since", up === null ? "" : word + " 오전 9시부터"); setText("highName", word + " 최고"); setText("lowName", word + " 최저");
+  const since = !now ? dayText(start) : from === today ? "오늘" : "어제", word = !now ? "그날" : from === today ? "오늘" : "어제부터";
+  setText("since", up === null ? "" : since + " 오전 9시부터"); setText("highName", word + " 최고"); setText("lowName", word + " 최저");
   [7, 30, 90].forEach(n => putChange("d" + n, changeOf("XRP", n)));
   setText("high", day ? one(day.high) + "원" : "-"); setText("low", day ? one(day.low) + "원" : "-");
   setText("btc", bitcoin ? num(bitcoin / 1e4) + "만원" : "-");
@@ -430,7 +436,7 @@ function setupChart() {
 
 // ---- Market summary and dates ----
 // market.json is written every morning by a scheduled session; same limits as check_market.py
-let brief = null;
+let brief = null, drawnDay = 0;
 const textUpTo = (t, max, min = 1) => typeof t === "string" && t.length >= min && t.length <= max;
 const between = (n, low, high) => typeof n === "number" && Number.isFinite(n) && n >= low && n <= high;
 function goodMarket(m) {
@@ -447,15 +453,17 @@ function goodMarket(m) {
     && Array.isArray(m.parts) && m.parts.length > 0 && m.parts.length <= 8 && m.parts.every(x => Array.isArray(x) && textUpTo(x[0], 20) && textUpTo(x[1], 400) && textUpTo(x[2], 100));
 }
 function drawBrief() {
+  $("retry").hidden = $("daysNote").hidden = $("daysRetry").hidden = !!brief || !checkedAt;
+  drawnDay = koreanDay(Date.now());
   if (!brief) return;
   const at = Date.parse(brief.at), today = koreanDay(Date.now()), age = today - koreanDay(at);
   setText("age", `${dayText(at)} ${clock(at)}에 정리했습니다. ` + (age > 2 ? `${age}일 동안 새 요약이 없어 지금과 다를 수 있습니다.` : "매일 아침 새로 올라옵니다."));
   setText("sum", brief.sum);
   $("signals").innerHTML = brief.signals.map(([k, t]) => `<li class="${k}">${plainText(t)}</li>`).join("");
   const rows = [["미국 기준금리", brief.rate], ["원/달러 환율", one(brief.fx) + "원"]];
-  if (brief.hike) rows.push([brief.hike.text, brief.hike.pct + "%"]);
+  if (brief.hike) rows.push([brief.hike.text, brief.hike.pct + "%", brief.hike.on]);
   if (brief.escrow) rows.push([`${brief.escrow.on} 리플 물량`, `${brief.escrow.freed}억 풀고 ${brief.escrow.locked}억 다시 묶음`]);
-  $("nums").innerHTML = rows.map(([k, v]) => `<div><dt>${plainText(k)}</dt><dd>${plainText(v)}</dd></div>`).join("");
+  $("nums").innerHTML = rows.map(([k, v, note]) => `<div><dt>${plainText(k)}${note ? `<span class="muted">${plainText(note)}</span>` : ""}</dt><dd>${plainText(v)}</dd></div>`).join("");
   $("parts").innerHTML = brief.parts.map(([title, text, from], i) => `<details${i ? "" : " open"}><summary>${plainText(title)}</summary><p>${plainText(text)}</p><p class="muted">출처: ${plainText(from)}</p></details>`).join("");
   const coming = brief.dates.filter(([d]) => koreanDay(Date.parse(d + "T00:00:00+09:00")) >= today);
   $("dates").innerHTML = coming.map(([d, time, title, why]) => {
@@ -516,8 +524,10 @@ async function check() {
     const m = await (await fetch(FILES + "market.json", { cache: "no-cache" })).json();
     if (goodMarket(m) && !(brief && Date.parse(m.at) <= Date.parse(brief.at))) { brief = m; store.set("xrp-brief-latest", m); }
   } catch {}
-  if (brief) drawBrief(); else setText("age", "요약을 받지 못했습니다. 인터넷 연결을 확인하고 다시 열어 주세요.");
+  if (!brief) setText("age", "요약을 받지 못했습니다. 인터넷 연결을 확인해 주세요.");
+  drawBrief();
 }
+$("retry").onclick = $("daysRetry").onclick = () => { setText("age", "요약을 받는 중입니다."); setText("daysNote", "일정을 받는 중입니다."); check().then(() => setText("daysNote", "일정을 받지 못했습니다. 인터넷 연결을 확인해 주세요.")); };
 async function renew() {
   try {
     const live = (await (await fetch(FILES + "version.json", { cache: "no-cache" })).json()).build, own = document.querySelector("meta[name=build]").content;
@@ -535,8 +545,7 @@ async function loadPast() {
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) { hiddenAt = Date.now(); drop(); return; }
   if (Date.now() - hiddenAt > FRESH) hoursAt = 0;
-  if (Date.now() - checkedAt > 30 * MIN) { renew(); check(); }
-  if (brief) drawBrief();
+  drawBrief();
   draw(); tick();
 });
 
