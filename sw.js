@@ -1,6 +1,9 @@
 // Network first, same origin only. market.signed and version.json are never answered from the store, or the page would report a check that did not happen. cache: "no-cache" gets past the 10 minutes GitHub Pages lets browsers keep a file. Upbit is never cached
 const STORE = "xrp-brief";
-self.addEventListener("install", () => self.skipWaiting());
+self.addEventListener("install", e => {
+  self.skipWaiting();
+  e.waitUntil(caches.open(STORE).then(store => store.addAll(["./", "manifest.webmanifest", "icon-192.png"].map(name => new Request(name, { cache: "no-cache" })))));
+});
 self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch", e => {
   const address = new URL(e.request.url);

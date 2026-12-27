@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-yhOrHvYbuxlqDfPBSbxavbLOSTzJv6qiqHncp9TEEss=' 'sha256-O/Tfe0/D+3oz7I2LKXLJCqSclxxQTzFSUi2cF3NmfOo='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.upbit.com wss://api.upbit.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-H/48nefmXxNp0PfoAy29CIQ2MpICYOxmTkohX8ymu/g=' 'sha256-O/Tfe0/D+3oz7I2LKXLJCqSclxxQTzFSUi2cF3NmfOo='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.upbit.com wss://api.upbit.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="20261227083240">
+<meta name="build" content="20261227084822">
 <meta name="theme-color" content="#130F15" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#F4F2F6" media="(prefers-color-scheme: light)">
 <meta property="og:title" content="XRP 시장 요약">
@@ -782,9 +782,9 @@ mark { background: var(--accent-soft); color: var(--text); border-radius: 4px; p
 </div>
 
 <script>
-// Injected before the page script by tools/make_web.py. Never read the inputs of the page here. localStorage holds market bundles only
+// Injected before the page script by tools/make_web.py. Never read the inputs of the page here. localStorage holds market data only
 (() => {
-  const KEPT = "xrp-brief-markets", MINUTE = 60000, REST = 30 * MINUTE, QUIET = 15000;
+  const KEPT = "xrp-brief-markets", LAST = "xrp-brief-price", MINUTE = 60000, REST = 30 * MINUTE, GAP = 11000;
   const PRICE = "https://api.upbit.com/v1/ticker?markets=KRW-XRP", SOCKET = "wss://api.upbit.com/websocket/v1";
   const state = { online: true, test: false, checking: false, checkedAt: 0, note: "", app: null, appNote: "" };
   const kept = () => { try { return JSON.parse(localStorage.getItem(KEPT)) || []; } catch { return []; } };
@@ -821,46 +821,57 @@ mark { background: var(--accent-soft); color: var(--text); border-radius: 4px; p
     } catch {}
   }
 
-  // Upbit limits web pages to 1 REST request per 10 s and few connection attempts: keep QUIET and the retry delay above 10 s
-  let socket = null, heardAt = 0, shownAt = 0, retryAt = 0;
+  // Remaining-Req group=origin, min=6: REST and WebSocket handshakes share one budget per origin and address, also across reloads, hence the time in localStorage. Two at once = 429
+  let socket = null, heardAt = 0, shownAt = 0, savedAt = 0, failed = false, waiting = 0;
+  const last = () => { try { return JSON.parse(localStorage.getItem(LAST)) || {}; } catch { return {}; } };
+  const save = part => { try { localStorage.setItem(LAST, JSON.stringify({ ...last(), ...part })); } catch {} };
   const give = price => {
     if (!(price > 0)) return;
-    heardAt = Date.now();
-    if (heardAt - shownAt < 1000) return;
-    shownAt = heardAt;
-    if (window.livePrice) livePrice(price);
+    const now = heardAt = Date.now();
+    if (now - savedAt > 3000) { savedAt = now; save({ price, at: now }); }
+    waiting = price;
+    show();
   };
+  function show() {
+    if (!waiting || Date.now() - shownAt < 1000 || !window.livePrice) return;
+    shownAt = Date.now();
+    livePrice(waiting);
+    waiting = 0;
+  }
   function connect() {
-    retryAt = Date.now() + QUIET;
+    heardAt = Date.now();
+    let heard = false;
+    const lost = s => { if (socket === s) { socket = null; failed = !heard; } };
     try {
       const s = socket = new WebSocket(SOCKET);
       s.binaryType = "arraybuffer";
       s.onopen = () => s.send(JSON.stringify([{ ticket: "xrp-brief" }, { type: "ticker", codes: ["KRW-XRP"] }]));
       s.onmessage = e => {
+        heard = true;
         try { give(JSON.parse(typeof e.data === "string" ? e.data : new TextDecoder().decode(e.data)).trade_price); } catch {}
       };
-      s.onclose = s.onerror = () => { if (socket === s) socket = null; };
-    } catch { socket = null; }
+      s.onclose = s.onerror = () => lost(s);
+    } catch { socket = null; failed = true; }
   }
   async function ask() {
+    failed = false;
     try { give((await (await fetch(PRICE)).json())[0].trade_price); } catch { if (window.livePrice) livePrice(0); }
   }
-  let askedAt = 0;
   function tick() {
     const now = Date.now();
     if (document.hidden) return;
-    if (now - heardAt > QUIET && now - askedAt > QUIET) {
-      askedAt = now;
-      ask();
-    }
-    if (socket && now - heardAt > MINUTE && now > retryAt) { socket.close(); socket = null; }
-    if (!socket && now > retryAt) connect();
+    show();
+    if (socket && now - heardAt > MINUTE) { const old = socket; socket = null; old.close(); }
+    const askedAt = last().askedAt || 0;
+    if (socket || now - askedAt < GAP && now >= askedAt) return;
+    save({ askedAt: now });
+    if (failed) ask(); else connect();
   }
   function wake() {
     if (document.hidden) {
-      if (socket) socket.close();
+      const old = socket;
       socket = null;
-      retryAt = 0;
+      if (old) old.close();
       return;
     }
     tick();
@@ -883,9 +894,11 @@ mark { background: var(--accent-soft); color: var(--text); border-radius: 4px; p
     }
   };
   addEventListener("load", () => {
+    const { price, at } = last();
+    if (navigator.onLine && price > 0 && Date.now() - at < MINUTE && Date.now() >= at) livePrice(price);
     check();
     tick();
-    setInterval(tick, 5000);
+    setInterval(tick, 1000);
   });
   document.addEventListener("visibilitychange", wake);
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
