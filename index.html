@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/5FhmxxpgRG+dn/Ur78ybVP6JqZQcwBH5Euegs9Ivc8=' 'sha256-JyAEGvbQWRtrrvA9awBwAu3RD/B3aWh1JWEkfJxGnFs='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'self' https://api.upbit.com wss://api.upbit.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/5FhmxxpgRG+dn/Ur78ybVP6JqZQcwBH5Euegs9Ivc8=' 'sha256-Kypr06UVTm5hvj4VotFnrgxkiMwYUHEomV0HqJmMSZI='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'self' https://api.upbit.com wss://api.upbit.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="20261227123852">
+<meta name="build" content="20261227124440">
 <meta name="theme-color" content="#211823">
 <meta property="og:title" content="XRP 시장 요약">
 <meta property="og:description" content="XRP 실시간 가격과 시장 요약, 볼 일정">
@@ -296,7 +296,7 @@ function trade(price, volume) {
 // ---- Upbit ----
 // Remaining-Req group=origin, min=6: REST and WebSocket handshakes share one budget, also across reloads, hence the time in localStorage. Two at once = 429
 const API = "https://api.upbit.com/v1/candles/", FRESH = 10 * MIN;
-let socket = null, heardAt = 0, hoursAt = 0, refill = true, tried = false, dirty = false;
+let socket = null, heardAt = 0, hoursAt = 0, refill = true, tried = false, dirty = false, extra = 0;
 const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
 const toBar = d => ({ t: Date.parse(d.candle_date_time_utc + "Z"), open: d.opening_price, high: d.high_price, low: d.low_price, close: d.trade_price, volume: d.candle_acc_trade_volume });
 async function ask(path) {
@@ -309,7 +309,7 @@ async function loadHours() {
   try {
     const hours = await ask("minutes/60?market=KRW-XRP&count=200");
     layers = layers.filter(l => !l.upbit);
-    hoursAt = Date.now(); refill = tried = false;
+    hoursAt = Date.now(); refill = tried = false; extra = 0;
     addHours(hoursAt, hours);
     layers.forEach(l => { if (l.at === hoursAt) l.upbit = true; });
     store.set("xrp-brief-hours", { at: hoursAt, bars: hours });
@@ -320,6 +320,7 @@ async function loadDays(coin) {
   try {
     const days = await ask(`days?market=KRW-${coin}&count=200`);
     if (coin === "XRP") addLayer(Date.now(), { D: days }); else days.forEach(d => btcDays[d.t] = d.close);
+    extra = 0;
   } catch {}
   draw();
 }
@@ -334,7 +335,7 @@ function connect() {
       try {
         const t = JSON.parse(typeof e.data === "string" ? e.data : new TextDecoder().decode(e.data));
         if (socket !== s || !(t.trade_price > 0)) return;
-        heardAt = Date.now();
+        heardAt = Date.now(); extra = 0;
         if (t.code === "KRW-XRP") { trade(t.trade_price, t.stream_type === "SNAPSHOT" ? 0 : t.trade_volume || 0); if (!socketLive) { socketLive = true; draw(); } } else if (t.code === "KRW-BTC") bitcoin = t.trade_price;
         dirty = true;
       } catch {}
@@ -350,7 +351,9 @@ function tick() {
   if (brief && koreanDay(now) !== drawnDay) { drawBrief(); check(); }
   if (Math.abs(now - checkedAt) > 30 * MIN) { renew(); check(); }
   if (dirty || now - drawnAt > 20000) { dirty = false; draw(); }
-  if (now - asked < GAP && now >= asked) return;
+  if (now - asked < GAP + extra && now >= asked) return;
+  // 429 was seen three times in a row on 2026-12-27; the cause is not known. extra = 0 again after any success
+  extra = Math.random() * 7000;
   const need = !socket ? (hoursAt || tried ? "live" : "hours") : refill ? "hours" : missingDays();
   if (!need) return;
   store.set("xrp-brief-asked", now);
