@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kb4ss4cQt9rAKE/naoFIPKIMuOQV23WWo/zK/gKy2Ug='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'self' https://api.upbit.com wss://api.upbit.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hfUli/XWtfPtYqkribydRDQJ1ZXFw3ylrjB+0hZmlow='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'self' https://api.upbit.com wss://api.upbit.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="20261227103555">
+<meta name="build" content="20261227110435">
 <meta name="theme-color" content="#211823" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f3eef6" media="(prefers-color-scheme: light)">
 <meta property="og:title" content="XRP 시장 요약">
@@ -452,6 +452,7 @@ function goodMarket(m) {
     && Array.isArray(m.dates) && m.dates.length <= 40 && m.dates.every(d => Array.isArray(d) && /^\d{4}-\d\d-\d\d$/.test(d[0]) && !isNaN(Date.parse(d[0])) && /^(\d\d:\d\d)?$/.test(d[1]) && textUpTo(d[2], 30) && textUpTo(d[3], 80, 0))
     && Array.isArray(m.parts) && m.parts.length > 0 && m.parts.length <= 8 && m.parts.every(x => Array.isArray(x) && textUpTo(x[0], 20) && textUpTo(x[1], 400) && textUpTo(x[2], 100));
 }
+const comingDates = () => brief.dates.filter(([d]) => koreanDay(Date.parse(d + "T00:00:00+09:00")) >= koreanDay(Date.now()));
 function drawBrief() {
   $("retry").hidden = $("daysNote").hidden = $("daysRetry").hidden = !!brief || !checkedAt;
   drawnDay = koreanDay(Date.now());
@@ -465,7 +466,7 @@ function drawBrief() {
   if (brief.escrow) rows.push([`${brief.escrow.on} 리플 물량`, `${brief.escrow.freed}억 풀고 ${brief.escrow.locked}억 다시 묶음`]);
   $("nums").innerHTML = rows.map(([k, v, note]) => `<div><dt>${plainText(k)}${note ? `<span class="muted">${plainText(note)}</span>` : ""}</dt><dd>${plainText(v)}</dd></div>`).join("");
   $("parts").innerHTML = brief.parts.map(([title, text, from], i) => `<details${i ? "" : " open"}><summary>${plainText(title)}</summary><p>${plainText(text)}</p><p class="muted">출처: ${plainText(from)}</p></details>`).join("");
-  const coming = brief.dates.filter(([d]) => koreanDay(Date.parse(d + "T00:00:00+09:00")) >= today);
+  const coming = comingDates();
   $("dates").innerHTML = coming.map(([d, time, title, why]) => {
     const t = Date.parse(d + "T00:00:00+09:00"), left = koreanDay(t) - today, ways = /^호재: (.+?) \/ 악재: (.+?)(?:\. (.+))?$/.exec(why);
     return `<li><div class="day"><b>${plainText(title)}</b><span>${left === 0 ? "오늘" : left === 1 ? "내일" : left + "일 뒤"}</span></div><div class="muted">${dayText(t)} ${"일월화수목금토"[kst(t).getUTCDay()]}요일${time ? " " + clock(Date.parse(`${d}T${time}:00+09:00`)) : ""}</div>`
@@ -496,9 +497,9 @@ function icsText() {
     return out;
   };
   const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//XRP Brief//KO", "CALSCALE:GREGORIAN"];
-  brief.dates.forEach(([date, time, title, note], i) => {
+  comingDates().forEach(([date, time, title, note]) => {
     const day = date.replace(/-/g, ""), start = Date.parse(`${date}T${time || "00:00"}:00+09:00`);
-    lines.push("BEGIN:VEVENT", `UID:xrp-brief-${day}-${i}@xrp-brief.invalid`, `DTSTAMP:${utc(Date.parse(brief.at))}`);
+    lines.push("BEGIN:VEVENT", `UID:xrp-brief-${day}-${[...title].map(c => c.codePointAt(0).toString(36)).join("")}@xrp-brief.invalid`, `DTSTAMP:${utc(Date.parse(brief.at))}`);
     if (time) lines.push(`DTSTART:${utc(start)}`, `DTEND:${utc(start + 3600000)}`);
     else lines.push(`DTSTART;VALUE=DATE:${day}`);
     lines.push(`SUMMARY:${clean("[XRP] " + title)}`);
