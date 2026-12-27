@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-yhOrHvYbuxlqDfPBSbxavbLOSTzJv6qiqHncp9TEEss=' 'sha256-O/Tfe0/D+3oz7I2LKXLJCqSclxxQTzFSUi2cF3NmfOo='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.upbit.com wss://api.upbit.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="build" content="20261227083240">
+<meta name="theme-color" content="#130F15" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F4F2F6" media="(prefers-color-scheme: light)">
+<meta property="og:title" content="XRP 시장 요약">
+<meta property="og:description" content="XRP 실시간 가격과 시장 요약, 볼 일정, 계산기">
+<meta property="og:image" content="https://thdrjsdn98.github.io/xrp-brief-update/icon-512.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>XRP 시장 요약</title>
+<style>
+
+:root {
+  --ground: #F4F2F6;
+  --card: #FFFFFF;
+  --fill: #EDEAF1;
+  --line: rgb(33 24 35 / .08);
+  --text: #1B151D;
+  --quiet: #615766;
+  --faint: #8C8292;
+  --key: #211823;
+  --on-key: #FFFFFF;
+  --accent: #6D4AFF;
+  --accent-soft: rgb(109 74 255 / .11);
+  --up: #C21F38;
+  --down: #1D4ED8;
+  --amber: #955000;
+  --green: #047857;
+  --cat-ripple: #6D4AFF;
+  --cat-us: #2563EB;
+  --cat-bok: #059669;
+  --cat-pol: #C26B00;
+  --shadow-float: 0 12px 32px rgb(33 24 35 / .14);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #130F15;
+    --card: #211823;
+    --fill: rgb(255 255 255 / .075);
+    --line: rgb(255 255 255 / .09);
+    --text: #F6F3F8;
+    --quiet: #B8AEC0;
+    --faint: #847A8D;
+    --key: #F6F3F8;
+    --on-key: #1B151D;
+    --accent: #9C83FF;
+    --accent-soft: rgb(156 131 255 / .16);
+    --up: #FF7B89;
+    --down: #74B0FF;
+    --amber: #FBBF24;
+    --green: #34D399;
+    --cat-ripple: #A78BFA;
+    --cat-us: #60A5FA;
+    --cat-bok: #34D399;
+    --cat-pol: #FBBF24;
+    --shadow-float: 0 14px 36px rgb(0 0 0 / .45);
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--ground); color: var(--text);
+  font-family: Pretendard, system-ui, -apple-system, sans-serif;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all; overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+}
+.num { font-family: "Barlow Condensed", Pretendard, system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.glyph { width: 18px; height: 18px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
+mark { background: var(--accent-soft); color: var(--text); border-radius: 4px; padding: 0 2px; font-weight: 600; }
+
+/* ===== INTRO SPLASH ===== */
+.intro-overlay {
+  position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 999;
+  background:
+    radial-gradient(circle at 50% 34%, rgb(167 139 250 / .24) 0%, rgb(63 39 92 / .16) 36%, transparent 64%),
+    radial-gradient(circle at 18% 82%, rgb(99 102 241 / .15) 0%, transparent 48%),
+    linear-gradient(180deg, #1E1528 0%, #150F1D 58%, #100B15 100%);
+  color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 36px 24px env(safe-area-inset-bottom); text-align: center;
+  opacity: 1; transition: opacity 420ms ease-out, transform 420ms ease-out;
+  cursor: pointer; user-select: none; overflow: hidden;
+}
+.intro-overlay::before {
+  content: ""; position: absolute; width: 420px; height: 420px; border-radius: 999px;
+  border: 1px dashed rgb(196 181 253 / .14); pointer-events: none;
+  animation: orbitSpin 24s linear infinite;
+}
+.intro-overlay.hide { opacity: 0; transform: scale(1.03); pointer-events: none; }
+.intro-emblem { width: 124px; height: 124px; margin-bottom: 24px; position: relative; display: flex; align-items: center; justify-content: center; }
+.intro-ring { position: absolute; top: 0; right: 0; bottom: 0; left: 0; border-radius: 999px; border: 1.5px solid rgb(196 181 253 / .34); animation: ripplePulse 2.2s ease-out infinite; }
+.intro-ring:nth-child(2) { animation-delay: .55s; }
+.intro-ring:nth-child(3) { animation-delay: 1.1s; border-color: rgb(167 139 250 / .24); }
+.intro-orbit { position: absolute; top: -10px; right: -10px; bottom: -10px; left: -10px; border-radius: 999px; animation: orbitSpin 7s linear infinite; pointer-events: none; }
+.intro-orbit::after {
+  content: ""; position: absolute; top: -3px; left: 50%; width: 7px; height: 7px; margin-left: -3.5px;
+  border-radius: 999px; background: #DDD6FE; box-shadow: 0 0 12px 2px rgb(196 181 253 / .82);
+}
+.intro-core {
+  width: 68px; height: 68px; border-radius: 22px;
+  background: linear-gradient(145deg, rgb(255 255 255 / .17), rgb(167 139 250 / .10));
+  border: 1px solid rgb(255 255 255 / .24);
+  display: flex; align-items: center; justify-content: center;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 18px 42px rgb(0 0 0 / .44), inset 0 1px 0 rgb(255 255 255 / .22);
+  animation: coreIn 620ms cubic-bezier(.22,1,.36,1) both;
+}
+.intro-kicker {
+  font-family: "Barlow Condensed", Pretendard, sans-serif;
+  font-size: 13px; letter-spacing: .24em; text-transform: uppercase;
+  color: rgb(221 214 254 / .86); margin-bottom: 10px;
+  animation: slideUp 460ms 60ms ease-out both;
+}
+.intro-title { font-size: 30px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.18; margin: 0 0 10px; animation: slideUp 480ms 120ms ease-out both; }
+.intro-tagline { font-size: 14.5px; line-height: 1.52; color: rgb(255 255 255 / .74); margin: 0 0 22px; max-width: 280px; animation: slideUp 480ms 180ms ease-out both; }
+.intro-chips { display: flex; align-items: center; justify-content: center; gap: 7px; flex-wrap: wrap; animation: slideUp 480ms 240ms ease-out both; }
+.intro-chip {
+  font-size: 12px; font-weight: 600; color: rgb(255 255 255 / .92);
+  background: rgb(255 255 255 / .10); border: 1px solid rgb(255 255 255 / .16);
+  padding: 6px 12px; border-radius: 999px; backdrop-filter: blur(8px);
+}
+.intro-chip.accent { background: rgb(167 139 250 / .22); border-color: rgb(196 181 253 / .34); color: #EDE9FE; }
+.intro-bar { width: 136px; height: 3px; border-radius: 999px; background: rgb(255 255 255 / .14); margin-top: 30px; overflow: hidden; animation: slideUp 480ms 300ms ease-out both; }
+.intro-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #8B5CF6, #C4B5FD, #FFFFFF); border-radius: 999px; animation: barLoad 1350ms 120ms cubic-bezier(.3,.7,.3,1) forwards; }
+.intro-skip { position: absolute; bottom: calc(28px + env(safe-area-inset-bottom)); font-size: 12.5px; color: rgb(255 255 255 / .56); }
+@keyframes ripplePulse { 0% { transform: scale(.62); opacity: .75; } 100% { transform: scale(1.26); opacity: 0; } }
+@keyframes orbitSpin { to { transform: rotate(360deg); } }
+@keyframes coreIn { 0% { transform: scale(.82); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes slideUp { 0% { transform: translateY(10px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
+@keyframes barLoad { to { width: 100%; } }
+
+/* ===== SHARE-MODE ENHANCEMENTS ===== */
+[hidden] { display: none !important; }
+.update-card { background: var(--card); border-radius: 18px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.update-card > div { min-width: 0; }
+.update-title { display: block; font-size: 13px; font-weight: 600; }
+.update-sub { display: block; font-size: 12px; color: var(--quiet); }
+.update-card .text-btn { flex-shrink: 0; }
+.app-card { background: var(--card); border: 1.5px solid var(--accent); border-radius: 18px; padding: 14px; }
+.app-card p { margin: 4px 0 0; font-size: 13px; color: var(--quiet); white-space: pre-line; }
+.app-acts { display: flex; justify-content: flex-end; margin-top: 10px; }
+.app-acts button { appearance: none; border: 0; font: inherit; font-size: 13.5px; font-weight: 700; min-height: 44px; padding: 0 16px; margin-left: 8px; border-radius: 999px; background: var(--fill); color: var(--text); cursor: pointer; }
+.app-acts .go { background: var(--key); color: var(--on-key); }
+.basis { font-size: 12.5px; color: var(--quiet); }
+.share-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11.5px; font-weight: 600; color: #EDE9FE;
+  background: rgb(167 139 250 / .20); border: 1px solid rgb(196 181 253 / .32);
+  padding: 3px 9px; border-radius: 999px;
+}
+.glance-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.glance-tile {
+  appearance: none; border: 0; text-align: left; font: inherit; color: var(--text);
+  background: var(--card); border-radius: 16px; padding: 12px 13px;
+  display: flex; flex-direction: column; gap: 4px; min-width: 0; cursor: pointer;
+}
+.glance-tile:active { transform: scale(.97); }
+.glance-label { font-size: 11.5px; color: var(--quiet); font-weight: 600; }
+.glance-val { font-size: 16px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.glance-val.amber { color: var(--amber); }
+.glance-sub { font-size: 11px; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 359px) { .glance-tile { padding: 11px 9px; } .glance-sub { white-space: normal; line-height: 1.3; } }
+.jump-strip { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0; scrollbar-width: none; min-width: 0; }
+.jump-strip::-webkit-scrollbar { display: none; }
+.jump-pill {
+  appearance: none; border: 0; background: var(--card); color: var(--quiet);
+  font: inherit; font-size: 12px; font-weight: 600; min-height: 36px; padding: 0 12px;
+  border-radius: 999px; white-space: nowrap; flex-shrink: 0; cursor: pointer;
+}
+.jump-pill:active { transform: scale(.96); background: var(--fill); color: var(--text); }
+.mini-reset-btn {
+  appearance: none; border: 0; background: var(--fill); color: var(--quiet);
+  font: inherit; font-size: 12px; font-weight: 600; min-height: 34px; padding: 0 11px;
+  border-radius: 999px; cursor: pointer;
+}
+.mini-reset-btn:active { transform: scale(.96); color: var(--text); }
+
+/* ===== TOAST ===== */
+.toast {
+  position: fixed; left: 50%; bottom: calc(28px + env(safe-area-inset-bottom));
+  transform: translate(-50%, 16px); z-index: 950;
+  background: var(--key); color: var(--on-key);
+  font-size: 13px; font-weight: 600; padding: 10px 16px; border-radius: 999px;
+  box-shadow: var(--shadow-float); opacity: 0; pointer-events: none;
+  transition: opacity 180ms ease-out, transform 180ms ease-out; white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ===== LAYOUT ===== */
+.wrap {
+  max-width: 960px; margin: 0 auto;
+  padding: 16px 16px calc(38px + env(safe-area-inset-bottom));
+  display: flex; flex-direction: column; gap: 14px;
+}
+
+/* ===== HERO CARD ===== */
+.hero {
+  background: #211823;
+  color: #FFFFFF; border-radius: 24px; padding: 20px;
+  overflow: hidden; display: flex; flex-direction: column; gap: 14px;
+  box-shadow: var(--shadow-float);
+}
+.hero-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.hero-meta { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: rgb(255 255 255 / .78); }
+.hero-pill {
+  appearance: none; border: 0; font: inherit; font-size: 12px; font-weight: 600;
+  padding: 6px 11px; min-height: 32px; border-radius: 999px;
+  background: rgb(255 255 255 / .14); color: #FFFFFF; white-space: nowrap;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+}
+.hero-pill:active { transform: scale(.96); background: rgb(255 255 255 / .22); }
+.price-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.live-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; background: #6FD3B0; }
+.deltas-note { width: 100%; font-size: 11.5px; color: rgb(255 255 255 / .72); }
+.price-label { font-size: 12px; font-weight: 600; color: rgb(255 255 255 / .7); margin-bottom: 4px; }
+.price-main { display: flex; align-items: baseline; gap: 6px; }
+.price-val { font-size: 46px; font-weight: 700; line-height: 0.96; letter-spacing: -0.015em; }
+.price-unit { font-size: 20px; font-weight: 500; color: rgb(255 255 255 / .75); }
+.deltas { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.delta { font-size: 12.5px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: rgb(255 255 255 / .13); color: #FFFFFF; white-space: nowrap; }
+.delta-up { color: #FF9EA8; }
+.delta-down { color: #93C5FD; }
+.verdict { background: rgb(255 255 255 / .11); border-radius: 14px; padding: 13px 15px; font-size: 14.5px; line-height: 1.58; }
+
+.signal-strip { display: flex; gap: 6px; flex-wrap: wrap; }
+.signal-pill {
+  font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px;
+  background: rgb(255 255 255 / .1); color: rgb(255 255 255 / .9);
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.sig-dot { width: 7px; height: 7px; border-radius: 999px; }
+.sig-up { background: #FF8C98; }
+.sig-down { background: #74B0FF; }
+.sig-warn { background: #FBBF24; }
+
+.compare-box { background: rgb(255 255 255 / .08); border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 9px; }
+.compare-head { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: rgb(255 255 255 / .75); }
+.compare-row { display: grid; grid-template-columns: 78px 1fr 48px; align-items: center; gap: 10px; font-size: 12.5px; }
+.compare-name { color: rgb(255 255 255 / .86); white-space: nowrap; }
+.compare-track { height: 7px; border-radius: 999px; background: rgb(255 255 255 / .14); overflow: hidden; }
+.compare-fill { height: 100%; border-radius: 999px; }
+.compare-fill.neg { background: #74B0FF; }
+.compare-fill.pos { background: #FF9EA8; }
+.compare-val { text-align: right; font-weight: 700; color: #FFFFFF; white-space: nowrap; }
+
+.macro-strip { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1.15fr); gap: 8px; }
+.macro-item { background: rgb(255 255 255 / .09); border-radius: 12px; padding: 10px 11px; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.macro-label { font-size: 11.5px; color: rgb(255 255 255 / .72); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.macro-val { font-size: 14.5px; font-weight: 700; color: #FFFFFF; white-space: nowrap; }
+@media (max-width: 359px) { .macro-strip { gap: 6px; } .macro-item { padding: 9px 7px; } .macro-val { font-size: 12.5px; } .macro-label { font-size: 11px; letter-spacing: -.03em; } }
+
+/* ===== SEGMENTED TABS ===== */
+.tabs { background: var(--card); border-radius: 16px; padding: 5px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; }
+.tab-btn {
+  appearance: none; border: 0; background: transparent; color: var(--quiet);
+  font: inherit; font-size: 12.5px; font-weight: 600; min-height: 44px; border-radius: 12px; padding: 0 4px;
+  display: flex; align-items: center; justify-content: center; gap: 4px; cursor: pointer; white-space: nowrap;
+}
+.tab-btn:active { transform: scale(.96); }
+.tab-btn[aria-selected="true"] { background: var(--key); color: var(--on-key); }
+.tab-btn .glyph { width: 15px; height: 15px; }
+@media (max-width: 359px) { .tab-btn .glyph { display: none; } .stat-tile { padding: 11px 10px; } .stat-tile .stat-tile-val { font-size: 15px; } }
+.tab-count { font-size: 11px; opacity: .9; }
+
+/* ===== PANELS ===== */
+.panel { display: none; flex-direction: column; gap: 12px; }
+.panel.active { display: flex; }
+
+.search-box {
+  background: var(--card); border-radius: 16px; padding: 4px 12px;
+  display: flex; align-items: center; gap: 8px;
+}
+.search-box .glyph { color: var(--quiet); }
+.search-box input {
+  appearance: none; border: 0; background: transparent; color: var(--text);
+  font: inherit; font-size: 14px; min-height: 44px; width: 100%; outline: none;
+}
+.search-clear {
+  appearance: none; border: 0; background: var(--fill); color: var(--quiet);
+  width: 28px; height: 28px; border-radius: 999px; display: none; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
+}
+.search-clear.show { display: inline-flex; }
+
+.progress-card { background: var(--card); border-radius: 18px; padding: 13px 16px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.progress-left { flex: 1; display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.progress-label { display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 600; }
+.progress-label span { color: var(--quiet); font-weight: 500; }
+.progress-track { height: 6px; border-radius: 999px; background: var(--fill); overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 999px; background: var(--accent); width: 0%; transition: width 240ms ease-out; }
+.text-btn {
+  appearance: none; border: 0; background: var(--fill); color: var(--text);
+  font: inherit; font-size: 12.5px; font-weight: 600; min-height: 40px; padding: 0 12px;
+  border-radius: 10px; white-space: nowrap; cursor: pointer; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 5px;
+}
+.text-btn:active { transform: scale(.96); }
+
+.parts-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 720px) { .parts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.part-card { background: var(--card); border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 11px; transition: opacity 150ms ease-out; }
+.part-card.read { opacity: .66; }
+.part-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.part-title { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; }
+.read-toggle {
+  appearance: none; border: 0; background: var(--fill); color: var(--quiet);
+  font: inherit; font-size: 12px; font-weight: 600; min-height: 36px; min-width: 64px;
+  padding: 0 11px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; cursor: pointer; flex-shrink: 0;
+}
+.read-toggle:active { transform: scale(.94); }
+.read-toggle.done { background: var(--key); color: var(--on-key); }
+.part-body { margin: 0; font-size: 14.5px; line-height: 1.66; color: var(--text); }
+.part-visual { background: var(--fill); border-radius: 12px; padding: 11px 12px; display: flex; flex-direction: column; gap: 7px; }
+.pv-head { display: flex; justify-content: space-between; font-size: 12px; color: var(--quiet); }
+.pv-head strong { color: var(--text); font-weight: 700; }
+.stacked-bar { height: 10px; border-radius: 999px; overflow: hidden; display: flex; gap: 2px; }
+.stacked-bar .seg-lock { background: var(--accent); height: 100%; }
+.stacked-bar .seg-free { background: var(--down); height: 100%; }
+.gauge-track { height: 9px; border-radius: 999px; background: rgb(128 128 128 / .18); overflow: hidden; }
+.gauge-fill { height: 100%; border-radius: 999px; background: var(--amber); }
+.part-src { display: flex; align-items: flex-start; gap: 6px; font-size: 12px; line-height: 1.45; color: var(--quiet); }
+.part-src .glyph { width: 14px; height: 14px; margin-top: 2px; opacity: .75; }
+
+/* ===== SCHEDULE ===== */
+.next-card { background: var(--card); border-radius: 20px; padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.next-info { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.next-sub { font-size: 12px; color: var(--quiet); }
+.next-title { font-size: 16.5px; font-weight: 700; }
+.next-desc { font-size: 13px; color: var(--quiet); line-height: 1.45; }
+.next-dday { font-family: "Barlow Condensed", Pretendard, sans-serif; font-size: 26px; font-weight: 700; color: var(--amber); white-space: nowrap; flex-shrink: 0; }
+
+.sched-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.filter-strip { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0; scrollbar-width: none; min-width: 0; }
+.filter-strip::-webkit-scrollbar { display: none; }
+.chip {
+  appearance: none; border: 0; background: var(--card); color: var(--quiet);
+  font: inherit; font-size: 13px; font-weight: 600; min-height: 40px; padding: 0 13px;
+  border-radius: 999px; white-space: nowrap; cursor: pointer; flex-shrink: 0;
+  display: inline-flex; align-items: center; gap: 5px;
+}
+.chip:active { transform: scale(.96); }
+.chip.active { background: var(--key); color: var(--on-key); }
+.chip-cnt { font-size: 11.5px; opacity: .9; }
+
+.month-group { display: flex; flex-direction: column; gap: 6px; }
+.month-label { font-size: 12.5px; font-weight: 700; color: var(--quiet); padding: 6px 6px 0; }
+.events-card { background: var(--card); border-radius: 20px; padding: 6px 10px; display: flex; flex-direction: column; gap: 2px; }
+.evt-row {
+  appearance: none; border: 0; background: transparent; width: 100%; text-align: left;
+  font: inherit; color: var(--text); padding: 12px 8px; min-height: 54px; border-radius: 12px;
+  display: flex; align-items: flex-start; gap: 11px; cursor: pointer;
+}
+.evt-row:active { transform: scale(.985); background: var(--fill); }
+.evt-row.past { opacity: .45; }
+.evt-row.checked .evt-title { text-decoration: line-through; color: var(--quiet); }
+.evt-check {
+  width: 22px; height: 22px; margin-top: 2px; border-radius: 999px;
+  border: 1.5px solid var(--quiet); display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; color: transparent;
+}
+.evt-row.checked .evt-check { background: var(--key); border-color: var(--key); color: var(--on-key); }
+.evt-check .glyph { width: 13px; height: 13px; }
+.evt-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.evt-line1 { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.cat-dot { width: 7px; height: 7px; border-radius: 999px; flex-shrink: 0; }
+.evt-title { font-size: 14.5px; font-weight: 600; line-height: 1.3; }
+.evt-meta { font-size: 12.5px; color: var(--quiet); }
+.evt-note { font-size: 13px; color: var(--quiet); line-height: 1.45; }
+.evt-dday { font-size: 12px; font-weight: 700; padding: 5px 8px; border-radius: 8px; background: var(--fill); color: var(--text); white-space: nowrap; flex-shrink: 0; }
+.evt-dday.soon { color: var(--amber); background: rgb(217 119 6 / .12); }
+.evt-dday.today { background: var(--key); color: var(--on-key); }
+
+/* ===== CALC & TAX ===== */
+.calc-card { background: var(--card); border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+.calc-title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.calc-title { margin: 0; font-size: 16px; font-weight: 700; }
+.calc-note { font-size: 12px; color: var(--quiet); }
+.field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field label { font-size: 12.5px; font-weight: 600; color: var(--quiet); }
+.field input, .memo-area {
+  appearance: none; border: 0; background: var(--fill); color: var(--text);
+  font: inherit; font-size: 15px; font-weight: 600; min-height: 46px; border-radius: 12px;
+  padding: 10px 13px; width: 100%; outline: none;
+  transition: box-shadow 140ms ease-out;
+}
+.field input:focus, .memo-area:focus { box-shadow: 0 0 0 2px var(--accent); }
+.memo-area { min-height: 112px; font-weight: 400; font-size: 14.5px; line-height: 1.6; resize: vertical; }
+.range-wrap { display: flex; flex-direction: column; gap: 6px; }
+.range-wrap input[type="range"] { width: 100%; accent-color: var(--accent); min-height: 32px; cursor: pointer; }
+.range-labels { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--quiet); }
+
+.result-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.stat-tile { background: var(--fill); border-radius: 14px; padding: 12px 13px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.stat-tile-label { font-size: 12px; color: var(--quiet); }
+.stat-tile-val { font-size: 16.5px; font-weight: 700; color: var(--text); line-height: 1.35; overflow-wrap: anywhere; }
+.stat-tile-val.up { color: var(--up); }
+.stat-tile-val.down { color: var(--down); }
+.stat-tile-sub { font-size: 11.5px; color: var(--quiet); }
+.target-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.target-pill {
+  appearance: none; border: 0; background: var(--fill); color: var(--quiet);
+  font: inherit; font-size: 12.5px; font-weight: 600; min-height: 36px; padding: 0 12px;
+  border-radius: 999px; cursor: pointer;
+}
+.target-pill:active { transform: scale(.96); }
+.target-pill.active { background: var(--key); color: var(--on-key); }
+.hint-box { background: var(--accent-soft); color: var(--text); border-radius: 12px; padding: 11px 13px; font-size: 12.5px; line-height: 1.5; }
+
+/* ===== ARCHIVE ===== */
+.spark-card { background: var(--card); border-radius: 20px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+.spark-svg { width: 100%; height: 92px; display: block; }
+.archive-card { background: var(--card); border-radius: 20px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+.archive-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; min-height: 44px; background: transparent; border: 0; font: inherit; color: var(--text); text-align: left; padding: 0; width: 100%; }
+.archive-date { font-size: 14.5px; font-weight: 700; }
+.archive-badge { font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: var(--fill); color: var(--text); white-space: nowrap; }
+.archive-sum { margin: 0; font-size: 14px; line-height: 1.55; color: var(--text); }
+.archive-metrics { display: flex; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--quiet); }
+.archive-detail { display: none; flex-direction: column; gap: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+.archive-card.open .archive-detail { display: flex; }
+.archive-part { background: var(--fill); border-radius: 12px; padding: 11px 12px; }
+.archive-part strong { display: block; font-size: 13px; margin-bottom: 4px; }
+.archive-part p { margin: 0; font-size: 13px; line-height: 1.55; color: var(--quiet); }
+
+/* ===== FOOTER ===== */
+.footer-card { background: var(--card); border-radius: 20px; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.footer-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.footer-title { font-size: 13.5px; font-weight: 600; }
+.footer-sub { font-size: 12px; color: var(--quiet); }
+.action-btn {
+  appearance: none; text-decoration: none; background: var(--key); color: var(--on-key);
+  font-size: 13.5px; font-weight: 600; min-height: 44px; padding: 0 16px; border-radius: 12px;
+  display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; border: 0; cursor: pointer;
+}
+.action-btn:active { transform: scale(.97); opacity: .9; }
+.empty-msg { padding: 28px 12px; text-align: center; font-size: 14px; color: var(--quiet); }
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="glyph-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></symbol>
+<symbol id="glyph-chart-bar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20v-7M12 20V5M19 20v-10"/></symbol>
+<symbol id="glyph-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="glyph-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="glyph-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
+<symbol id="glyph-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></symbol>
+<symbol id="glyph-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+<symbol id="glyph-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></symbol>
+<symbol id="glyph-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6" width="17" height="13" rx="2.5"/><path d="M15 12.5h5.5"/></symbol>
+<symbol id="glyph-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+</defs></svg>
+
+<!-- INTRO OVERLAY -->
+<div class="intro-overlay" id="introOverlay" role="button" tabindex="0" aria-label="인트로 건너뛰기">
+  <div class="intro-emblem" aria-hidden="true">
+    <div class="intro-ring"></div>
+    <div class="intro-ring"></div>
+    <div class="intro-ring"></div>
+    <div class="intro-orbit"></div>
+    <div class="intro-core">
+      <svg width="34" height="34" viewBox="0 0 32 32" fill="none">
+        <path d="M7.5 8.5L13.5 14.3C14.89 15.63 17.11 15.63 18.5 14.3L24.5 8.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M24.5 23.5L18.5 17.7C17.11 16.37 14.89 16.37 13.5 17.7L7.5 23.5" stroke="#C4B5FD" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+  <div class="intro-kicker">XRP MARKET BRIEF</div>
+  <h1 class="intro-title">XRP 시장 요약</h1>
+  <p class="intro-tagline">오늘의 흐름과 다가올 핵심 일정을<br>차분하게 한눈에 정리했어요</p>
+  <div class="intro-chips">
+    <span class="intro-chip accent" id="introChipDate"></span>
+    <span class="intro-chip" id="introChipParts"></span>
+    <span class="intro-chip" id="introChipDates"></span>
+  </div>
+  <div class="intro-bar"><div class="intro-bar-fill"></div></div>
+  <span class="intro-skip">화면을 탭하면 바로 넘어가요</span>
+</div>
+
+<div class="wrap">
+  <!-- HERO -->
+  <section class="hero" aria-label="XRP 시장 요약">
+    <div class="hero-top">
+      <div class="hero-meta" style="flex-wrap:wrap;flex:1;min-width:0">
+        <svg class="glyph" style="width:15px;height:15px" aria-hidden="true"><use href="#glyph-clock"></use></svg>
+        <span id="updatedAt"></span><span id="oldNote"></span>
+        <span class="share-badge">공유용 · 입력값은 임시 보관</span>
+      </div>
+      <button class="hero-pill" type="button" id="replayIntroBtn" title="인트로 다시 보기">
+        <svg class="glyph" style="width:13px;height:13px" aria-hidden="true"><use href="#glyph-play"></use></svg>
+        인트로
+      </button>
+    </div>
+
+    <div class="price-row">
+      <div>
+        <div class="price-label"><span class="live-dot" id="liveDot" hidden></span><span id="priceLabel"></span></div>
+        <div class="price-main">
+          <span class="price-val num" id="heroPrice"></span>
+          <span class="price-unit">원</span>
+        </div>
+      </div>
+      <div class="deltas" id="deltas"></div>
+    </div>
+
+    <div class="verdict" id="verdictText"></div>
+
+    <div class="signal-strip" id="signals" aria-label="시장 신호 요약"></div>
+
+    <div class="compare-box" aria-label="XRP와 비트코인 등락 비교">
+      <div class="compare-head"><span>최근 변동률 비교</span><span id="compareNote"></span></div>
+      <div id="compareRows" style="display:contents"></div>
+    </div>
+
+    <div class="macro-strip">
+      <div class="macro-item"><span class="macro-label">비트코인</span><span class="macro-val num" id="macroBtc"></span></div>
+      <div class="macro-item"><span class="macro-label">미국 금리</span><span class="macro-val num" id="macroRate"></span></div>
+      <div class="macro-item"><span class="macro-label">원/달러 환율</span><span class="macro-val num" id="macroFx"></span></div>
+    </div>
+  </section>
+
+  <!-- UPDATES: shown only in the online app -->
+  <section class="app-card" id="appCard" aria-label="새 앱 버전" hidden>
+    <strong id="appTitle"></strong>
+    <p id="appNotes"></p>
+    <p id="appNote" role="status"></p>
+    <div class="app-acts"><button type="button" id="appLater">나중에</button><button type="button" id="appGo" class="go">업데이트 받기</button></div>
+  </section>
+  <section class="update-card" id="updateCard" aria-label="시장 요약 업데이트" hidden>
+    <div><span class="update-title" id="updateTitle"></span><span class="update-sub" id="updateSub" role="status"></span></div>
+    <button class="text-btn" type="button" id="updateBtn">업데이트 확인</button>
+  </section>
+
+  <!-- TABS -->
+  <nav class="tabs" role="tablist" aria-label="보기 전환">
+    <button class="tab-btn" type="button" role="tab" id="tabSummary" aria-selected="true" aria-controls="panelSummary">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-chart-bar"></use></svg>
+      요약
+    </button>
+    <button class="tab-btn" type="button" role="tab" id="tabDates" aria-selected="false" aria-controls="panelDates">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-calendar"></use></svg>
+      일정 <span class="tab-count" id="dateCount"></span>
+    </button>
+    <button class="tab-btn" type="button" role="tab" id="tabCalc" aria-selected="false" aria-controls="panelCalc">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-wallet"></use></svg>
+      계산·세금
+    </button>
+    <button class="tab-btn" type="button" role="tab" id="tabArchive" aria-selected="false" aria-controls="panelArchive">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-clock"></use></svg>
+      기록 <span class="tab-count" id="archiveCount">1</span>
+    </button>
+  </nav>
+
+  <!-- TAB 1: SUMMARY -->
+  <section class="panel active" id="panelSummary" role="tabpanel" aria-labelledby="tabSummary">
+    <div class="glance-grid" aria-label="한눈에 보기">
+      <button class="glance-tile" type="button" id="glanceNextBtn">
+        <span class="glance-label">다음 일정</span>
+        <span class="glance-val amber num" id="glanceNextDday">-</span>
+        <span class="glance-sub" id="glanceNextName">불러오는 중</span>
+      </button>
+      <div class="glance-tile" role="group" aria-label="브리핑 기준">
+        <span class="glance-label">기준일</span>
+        <span class="glance-val num" id="glanceDate"></span>
+        <span class="glance-sub" id="glanceParts"></span>
+      </div>
+      <div class="glance-tile" role="group" aria-label="읽음 현황">
+        <span class="glance-label">읽음 진행</span>
+        <span class="glance-val num" id="glanceRead">0/6</span>
+        <span class="glance-sub">임시 체크</span>
+      </div>
+    </div>
+    <div class="jump-strip" id="jumpStrip" aria-label="섹션 바로가기"></div>
+    <div class="search-box">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-search"></use></svg>
+      <input id="searchInput" type="search" placeholder="키워드 검색 (예: ETF, 금리, 과세, 환율)">
+      <button class="search-clear" type="button" id="searchClear" aria-label="검색어 지우기">
+        <svg class="glyph" style="width:14px;height:14px" aria-hidden="true"><use href="#glyph-x"></use></svg>
+      </button>
+    </div>
+    <div class="progress-card">
+      <div class="progress-left">
+        <div class="progress-label"><strong>오늘 브리핑 읽기</strong><span id="readPct">0/6 완료</span></div>
+        <div class="progress-track"><div class="progress-fill" id="readProgressBar"></div></div>
+      </div>
+      <button class="text-btn" type="button" id="markAllReadBtn">모두 읽음</button>
+    </div>
+    <div class="parts-grid" id="partsGrid"></div>
+  </section>
+
+  <!-- TAB 2: DATES -->
+  <section class="panel" id="panelDates" role="tabpanel" aria-labelledby="tabDates">
+    <div class="next-card" id="nextCard" style="display:none">
+      <div class="next-info">
+        <span class="next-sub" id="nextMeta">다가오는 일정</span>
+        <span class="next-title" id="nextTitle"></span>
+        <span class="next-desc" id="nextDesc"></span>
+      </div>
+      <span class="next-dday" id="nextDday"></span>
+    </div>
+    <div class="sched-toolbar">
+      <button class="text-btn" type="button" id="hideDoneBtn">완료 숨기기: 꺼짐</button>
+      <a class="text-btn" id="icsExportBtn" download="xrp-events-2027.ics" href="#">
+        <svg class="glyph" style="width:15px;height:15px" aria-hidden="true"><use href="#glyph-download"></use></svg>
+        캘린더(.ics) 저장
+      </a>
+    </div>
+    <div class="filter-strip" id="filterStrip" role="group" aria-label="일정 분류"></div>
+    <div id="eventsContainer" style="display:flex;flex-direction:column;gap:12px;"></div>
+  </section>
+
+  <!-- TAB 3: CALC, DCA, FX & TAX -->
+  <section class="panel" id="panelCalc" role="tabpanel" aria-labelledby="tabCalc">
+    <div class="calc-card">
+      <div class="calc-title-row">
+        <h2 class="calc-title">보유 손익 · 목표가 계산기</h2>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button class="mini-reset-btn" type="button" id="resetCalcBtn">입력 초기화</button>
+          <button class="text-btn" type="button" id="copyCalcBtn">내 수량·단가 포함 요약 보기</button>
+        </div>
+      </div>
+      <div class="field-grid">
+        <div class="field">
+          <label for="qtyInput">보유 수량 (XRP)</label>
+          <input id="qtyInput" type="number" inputmode="decimal" placeholder="예: 1000" min="0" step="any">
+        </div>
+        <div class="field">
+          <label for="avgInput">평균 단가 (원)</label>
+          <input id="avgInput" type="number" inputmode="decimal" placeholder="예: 1500" min="0" step="any">
+        </div>
+      </div>
+      <span class="basis" id="basisNote"></span>
+      <div class="result-grid">
+        <div class="stat-tile"><span class="stat-tile-label" id="curValLabel"></span><span class="stat-tile-val num" id="curValOut">-</span></div>
+        <div class="stat-tile"><span class="stat-tile-label">평가 손익</span><span class="stat-tile-val num" id="pnlOut">-</span></div>
+      </div>
+      <div class="field">
+        <label for="customTargetInput">목표가 직접 입력 또는 선택 (원)</label>
+        <div class="target-row" id="targetPills">
+          <button class="target-pill" type="button" data-p="1500">1,500</button>
+          <button class="target-pill active" type="button" data-p="2000">2,000</button>
+          <button class="target-pill" type="button" data-p="3000">3,000</button>
+          <button class="target-pill" type="button" data-p="5000">5,000</button>
+        </div>
+        <input id="customTargetInput" type="number" inputmode="decimal" placeholder="직접 입력 (예: 2500)" min="0" step="any">
+      </div>
+      <div class="stat-tile">
+        <span class="stat-tile-label" id="targetLabel">목표가 2,000원 도달 시</span>
+        <span class="stat-tile-val num" id="targetOut">수량을 입력해 주세요</span>
+      </div>
+      <div class="stat-tile" id="summaryTextBox" style="display:none;user-select:text;-webkit-user-select:text;">
+        <span class="stat-tile-label">길게 눌러 복사할 수 있어요</span>
+        <pre id="summaryTextOut" style="margin:4px 0 0;font-family:inherit;font-size:13px;line-height:1.5;white-space:pre-wrap;word-break:break-word;color:var(--text);"></pre>
+      </div>
+    </div>
+
+    <!-- FX Sensitivity -->
+    <div class="calc-card">
+      <div class="calc-title-row">
+        <h2 class="calc-title">환율 민감도 시뮬레이터</h2>
+        <span class="calc-note" id="fxBaseNote"></span>
+      </div>
+      <div class="range-wrap">
+        <div class="pv-head"><span>가정 원/달러 환율</span><strong id="fxValLabel"></strong></div>
+        <input id="fxSlider" type="range" step="5">
+        <div class="range-labels"><span id="fxLow"></span><span id="fxHigh"></span></div>
+      </div>
+      <div class="result-grid">
+        <div class="stat-tile"><span class="stat-tile-label">추정 XRP 원화가</span><span class="stat-tile-val num" id="fxXrpOut"></span></div>
+        <div class="stat-tile"><span class="stat-tile-label">내 평가액 변화</span><span class="stat-tile-val num" id="fxDeltaOut">0원</span></div>
+      </div>
+    </div>
+
+    <!-- DCA -->
+    <div class="calc-card">
+      <div class="calc-title-row">
+        <h2 class="calc-title">물타기 · 손익분기 계산기</h2>
+        <span class="calc-note">추가 매수 시뮬레이션</span>
+      </div>
+      <div class="field-grid">
+        <div class="field">
+          <label for="dcaAmtInput">추가 매수 금액 (원)</label>
+          <input id="dcaAmtInput" type="number" inputmode="decimal" placeholder="예: 500000" min="0" step="any">
+        </div>
+        <div class="field">
+          <label for="dcaPriceInput">예상 매수가 (원)</label>
+          <input id="dcaPriceInput" type="number" inputmode="decimal" min="0" step="any">
+        </div>
+      </div>
+      <div class="result-grid">
+        <div class="stat-tile">
+          <span class="stat-tile-label">새 평균 단가</span>
+          <span class="stat-tile-val num" id="dcaNewAvgOut">-</span>
+          <span class="stat-tile-sub" id="dcaNewQtySub"></span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-tile-label">본전까지 필요 상승률</span>
+          <span class="stat-tile-val num" id="dcaBeOut">-</span>
+          <span class="stat-tile-sub" id="dcaBaseSub"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2029 Tax -->
+    <div class="calc-card">
+      <div class="calc-title-row">
+        <h2 class="calc-title">2029 가상자산 세금 간편 계산기</h2>
+        <span class="calc-note">brief.json 세금 기준</span>
+      </div>
+      <div class="hint-box">
+        국내 과세는 <strong>2029년 1월 1일</strong> 시행 예정이에요. 그 전에 산 코인은 <strong>2028-12-31 시가</strong>와 <strong>실제 매수가</strong> 중 큰 금액을 취득가로 봅니다.
+      </div>
+      <div class="field-grid">
+        <div class="field">
+          <label for="taxSellInput">예상 매도가 (원)</label>
+          <input id="taxSellInput" type="number" inputmode="decimal" placeholder="예: 3500" min="0" step="any">
+        </div>
+        <div class="field">
+          <label for="taxBase2028Input">2028.12.31 예상 시가 (원)</label>
+          <input id="taxBase2028Input" type="number" inputmode="decimal" placeholder="선택 입력" min="0" step="any">
+        </div>
+      </div>
+      <div class="result-grid">
+        <div class="stat-tile">
+          <span class="stat-tile-label">적용 취득가 / 양도차익</span>
+          <span class="stat-tile-val num" id="taxGainOut">-</span>
+          <span class="stat-tile-sub" id="taxCostBasisSub"></span>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-tile-label">예상 세액 (22% 가정)</span>
+          <span class="stat-tile-val num" id="taxAmtOut">-</span>
+          <span class="stat-tile-sub">연 250만원 기본공제 후</span>
+        </div>
+      </div>
+      <span class="calc-note">수수료·다른 코인 손익·향후 세율 변경은 제외한 단순 참고용이에요.</span>
+    </div>
+
+    <!-- Memo -->
+    <div class="calc-card">
+      <div class="calc-title-row">
+        <h2 class="calc-title">내 투자 원칙 메모</h2>
+        <span class="calc-note">임시 입력 (공유 안 됨)</span>
+      </div>
+      <textarea class="memo-area" id="memoInput" placeholder="예: 1월 FOMC 전까지는 관망, 평단 대비 +30% 도달 시 분할 매도 검토..."></textarea>
+    </div>
+  </section>
+
+  <!-- TAB 4: ARCHIVE -->
+  <section class="panel" id="panelArchive" role="tabpanel" aria-labelledby="tabArchive">
+    <div class="spark-card">
+      <div class="calc-title-row">
+        <h2 class="calc-title">브리핑 가격 추이</h2>
+        <span class="calc-note" id="sparkNote">기록이 이틀 이상이면 선 그래프로 그려져요</span>
+      </div>
+      <svg class="spark-svg" id="sparkSvg" viewBox="0 0 320 92" aria-label="XRP 브리핑 가격 추이"></svg>
+    </div>
+    <div class="hint-box">
+      날짜별 <strong>brief.json</strong> 시장 요약 기록이에요. 각 날짜를 탭하면 상세 내용을 볼 수 있어요.
+    </div>
+    <div id="archiveList" style="display:flex;flex-direction:column;gap:12px;"></div>
+  </section>
+
+  <!-- FOOTER -->
+  <section class="footer-card" aria-label="안내">
+    <div class="footer-text">
+      <span class="footer-title">XRP 시장 요약 · 공유용</span>
+      <span class="footer-sub">계산기와 메모에 적은 것은 이 화면을 쓰는 동안만 남고, 닫거나 입력 초기화를 누르면 지워져요. 다른 곳으로 보내지 않아요.</span>
+      <span class="footer-sub">인공지능이 검색 결과로 정리한 글이라 틀릴 수 있고, 투자 권유가 아니에요. <span id="footerUpdate">가격과 소식은 저절로 바뀌지 않아요.</span></span>
+    </div>
+    <button class="mini-reset-btn" type="button" id="scrollTopBtn" style="min-height:44px;padding:0 14px;" aria-label="화면 맨 위로 이동">맨 위로</button>
+  </section>
+</div>
+
+<script>
+// Injected before the page script by tools/make_web.py. Never read the inputs of the page here. localStorage holds market bundles only
+(() => {
+  const KEPT = "xrp-brief-markets", MINUTE = 60000, REST = 30 * MINUTE, QUIET = 15000;
+  const PRICE = "https://api.upbit.com/v1/ticker?markets=KRW-XRP", SOCKET = "wss://api.upbit.com/websocket/v1";
+  const state = { online: true, test: false, checking: false, checkedAt: 0, note: "", app: null, appNote: "" };
+  const kept = () => { try { return JSON.parse(localStorage.getItem(KEPT)) || []; } catch { return []; } };
+  const changed = () => window.phoneChanged && phoneChanged();
+  let triedAt = 0;
+
+  // market.signed: first line is the signature for the app, the rest is the bundle. Same origin as this page, so no check of the signature here
+  async function check() {
+    if (state.checking) return;
+    state.checking = true;
+    state.note = "";
+    triedAt = Date.now();
+    changed();
+    try {
+      const res = await fetch("market.signed", { cache: "no-cache" });
+      if (!res.ok) throw new Error(res.status);
+      const raw = await res.text(), text = raw.slice(raw.indexOf("\n") + 1), answer = receiveMarket(text);
+      state.checkedAt = Date.now();
+      if (answer === "bad") state.note = "받은 요약이 올바르지 않아 쓰지 않았어요";
+      if (answer === "new") try { localStorage.setItem(KEPT, JSON.stringify([text].concat(kept()).slice(0, 30))); } catch {}
+    } catch {
+      state.note = "연결하지 못했어요. 지금 보이는 요약은 그대로 쓸 수 있어요";
+    }
+    state.checking = false;
+    changed();
+  }
+
+  // version.json is written by tools/make_web.py; the meta tag "build" is the page's own number
+  async function renew() {
+    try {
+      const live = (await (await fetch("version.json", { cache: "no-cache" })).json()).build, own = document.querySelector("meta[name=build]").content;
+      const typed = [...document.querySelectorAll("input:not([type=range]), textarea")].some(e => e.value.trim() !== "");
+      if (/^\d+$/.test(live) && Number(live) > Number(own) && !typed) location.reload();
+    } catch {}
+  }
+
+  // Upbit limits web pages to 1 REST request per 10 s and few connection attempts: keep QUIET and the retry delay above 10 s
+  let socket = null, heardAt = 0, shownAt = 0, retryAt = 0;
+  const give = price => {
+    if (!(price > 0)) return;
+    heardAt = Date.now();
+    if (heardAt - shownAt < 1000) return;
+    shownAt = heardAt;
+    if (window.livePrice) livePrice(price);
+  };
+  function connect() {
+    retryAt = Date.now() + QUIET;
+    try {
+      const s = socket = new WebSocket(SOCKET);
+      s.binaryType = "arraybuffer";
+      s.onopen = () => s.send(JSON.stringify([{ ticket: "xrp-brief" }, { type: "ticker", codes: ["KRW-XRP"] }]));
+      s.onmessage = e => {
+        try { give(JSON.parse(typeof e.data === "string" ? e.data : new TextDecoder().decode(e.data)).trade_price); } catch {}
+      };
+      s.onclose = s.onerror = () => { if (socket === s) socket = null; };
+    } catch { socket = null; }
+  }
+  async function ask() {
+    try { give((await (await fetch(PRICE)).json())[0].trade_price); } catch { if (window.livePrice) livePrice(0); }
+  }
+  let askedAt = 0;
+  function tick() {
+    const now = Date.now();
+    if (document.hidden) return;
+    if (now - heardAt > QUIET && now - askedAt > QUIET) {
+      askedAt = now;
+      ask();
+    }
+    if (socket && now - heardAt > MINUTE && now > retryAt) { socket.close(); socket = null; }
+    if (!socket && now > retryAt) connect();
+  }
+  function wake() {
+    if (document.hidden) {
+      if (socket) socket.close();
+      socket = null;
+      retryAt = 0;
+      return;
+    }
+    tick();
+    if (Date.now() - triedAt > REST) { renew(); check(); }
+  }
+
+  window.Phone = {
+    markets: () => JSON.stringify(kept()),
+    state: () => JSON.stringify(state),
+    check: () => { renew(); check(); },
+    later() {},
+    install() {},
+    saveCalendar(text) {
+      const link = document.createElement("a"), url = URL.createObjectURL(new Blob([text], { type: "text/calendar;charset=utf-8" }));
+      link.href = url;
+      link.download = "xrp-events.ics";
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), MINUTE);
+      showToast("받은 달력 파일을 열면 일정이 추가돼요");
+    }
+  };
+  addEventListener("load", () => {
+    check();
+    tick();
+    setInterval(tick, 5000);
+  });
+  document.addEventListener("visibilitychange", wake);
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+})();
+</script>
+<script>
+// Bundle format = goodMarket() here and tools/make_market.py. Never hard-code a market number elsewhere in this file
+const SEED = {
+  kind: "market", schema: 1, at: "2026-12-27T12:55:00+09:00",
+  price: 1084, fx: 1335.4, btcUsd: 49300, rate: "4.00~4.25%",
+  change: { xrp7: 3, xrp30: -16, xrp90: -47, btc30: -18, btcHigh: -61 },
+  signals: [["up", "단기 7일 반등"], ["down", "90일 하위 5% 약세"], ["warn", "미국 1월 금리 인상 확률 85%"]],
+  hike: { text: "미국 1월 금리 0.25%p 인상 확률", pct: 85, on: "12월 24일 시장 예상" },
+  escrow: { on: "12월 1일", freed: 10, locked: 7 },
+  sum: "급하게 사거나 팔아야 할 이유는 찾지 못했습니다. 시장 환경은 불리한 편이고, 바닥이라는 증거도 아직 없습니다.",
+  dates: [
+    ["2027-01-01", "09:00", "리플 물량 해제", "매달 1일에 10억 XRP가 풀리고 보통 7억은 다시 묶입니다."],
+    ["2027-01-04", "", "미국 새 의회 시작", "막힌 가상자산 법안을 다시 발의해야 합니다."],
+    ["2027-01-13", "22:30", "미국 물가 발표", "물가가 높게 나오면 금리를 더 올릴 가능성이 커집니다."],
+    ["2027-01-14", "", "한국은행 금리 결정", "원/달러 환율에 영향을 줍니다."],
+    ["2027-01-28", "04:00", "미국 금리 결정", "더 올릴지가 가장 큰 관심사입니다."],
+    ["2027-01-28", "22:30", "미국 12월 물가(PCE) 발표", "미국 연방준비제도가 중요하게 보는 물가입니다."],
+    ["2027-02-01", "", "리플 물량 해제", "다시 묶는 양이 7억보다 크게 줄면 공급 부담이 커집니다."],
+    ["2027-02-11", "22:30", "미국 물가 발표", ""],
+    ["2027-02-25", "", "한국은행 금리 결정", ""],
+    ["2027-03-01", "", "리플 물량 해제", ""],
+    ["2027-03-10", "22:30", "미국 물가 발표", ""],
+    ["2027-03-18", "03:00", "미국 금리 결정", "앞으로의 금리 전망도 함께 나옵니다."],
+    ["2027-04-01", "", "리플 물량 해제", ""],
+    ["2027-04-09", "", "한국은행 금리 결정", ""],
+    ["2027-04-13", "21:30", "미국 물가 발표", ""],
+    ["2027-04-29", "03:00", "미국 금리 결정", ""],
+    ["2027-05-01", "", "리플 물량 해제", ""],
+    ["2027-05-12", "21:30", "미국 물가 발표", ""],
+    ["2027-05-27", "", "한국은행 금리 결정", ""],
+    ["2027-06-01", "", "리플 물량 해제", ""],
+    ["2027-06-10", "03:00", "미국 금리 결정", "앞으로의 금리 전망도 함께 나옵니다."],
+    ["2027-06-10", "21:30", "미국 물가 발표", ""]
+  ],
+  parts: [
+    ["뉴스와 규제", "미국 가상자산 법안이 9월 상원에서 49 대 50으로 막혔습니다. 새 의회에서 다시 발의해야 합니다. 미국 규제 기관은 3월에 XRP를 디지털 상품으로 해석했지만, 법률이 아니라서 바뀔 수 있습니다. 국내 디지털자산기본법은 12월 3일 공청회 뒤로 심사가 멈춰 있고, 거래소 대주주 지분 제한을 두고 의견이 갈려 올해 안 통과는 어렵다는 보도가 나왔습니다.", "DLA Piper, 미국 증권거래위원회, 블록미디어, 테크M"],
+    ["수급과 ETF", "미국 XRP 현물 ETF에서 12월 1~18일에 3,612만 달러가 순유출됐습니다. 빠져나간 돈이 들어온 돈보다 그만큼 많았다는 뜻입니다. 24일에는 444만 달러가 다시 들어왔지만 상품 하나에만 들어온 돈입니다. 같은 날 한 개발자가 리플이 묶어 둔 308억 XRP를 없애자고 제안했습니다. 아직 투표가 시작되지 않았고 리플도 공식 답을 하지 않아, 호재로 보기에는 이릅니다. 12월 1일에는 10억 XRP가 풀리고 7억이 다시 묶였습니다.", "IG, KuCoin, cryptonews, Crypto Economy"],
+    ["차트와 통계", "12월 27일 오후 1시 무렵 업비트 가격은 약 1,084원으로, 7일 전보다 3% 올랐습니다. 하지만 90일 동안은 47% 내려 과거 하위 5% 수준이었습니다. 최근 1년은 비트코인과 거의 같이 움직였습니다. 2018년 고점을 다시 넘는 데는 약 7년이 걸렸습니다.", "업비트 일봉으로 직접 계산"],
+    ["금리와 비트코인", "미국이 12월 9일 금리를 4.00~4.25%로 올렸고, 11월 물가(PCE)도 3.8%로 예상보다 높았습니다. 시장은 1월에 0.25%포인트 또 올릴 확률을 약 85%로 봤습니다(12월 24일 예상). 비트코인은 12월 27일 약 4만 9,300달러로 고점보다 약 61% 낮았습니다. 원/달러 환율은 24일 1,335.4원에 마감했습니다. 달러 가격이 같아도 원화가 강해지면 원화 금액은 줄어듭니다.", "미국 연방준비제도, 미국 경제분석국, ABA, CoinGlass, 파이낸셜뉴스"],
+    ["세금", "국내 가상자산 과세는 2029년 1월 1일로 미뤄졌습니다. 12월 2일 국회를 통과했습니다. 그 전에 산 코인은 2028년 12월 31일 시가와 실제 산 가격 중 큰 금액을 취득가로 봅니다.", "법제처, 뉴스1, 파이낸셜뉴스"],
+    ["검증과 반대 의견", "과거 4년 보유의 90%가 이익이었지만 겹치지 않는 사례가 두세 번뿐이라 확률로 믿으면 안 됩니다. 반대로 나쁜 소식이 이미 가격에 반영됐을 수도 있습니다. 12월 27일까지 30일 동안 XRP는 16%, 비트코인은 18% 내렸습니다. 12월 24일 이후의 ETF 자금 흐름과 새 의회의 법안 발의 계획은 확인하지 못했습니다.", "업비트 일봉으로 다시 계산"]
+  ]
+};
+let BRIEF = SEED, ARCHIVE = [SEED];
+const textUpTo = (t, max, min = 1) => typeof t === "string" && t.length >= min && t.length <= max;
+const between = (n, low, high) => typeof n === "number" && Number.isFinite(n) && n >= low && n <= high;
+// The signature is checked in Updates.java, the content here. Texts are shown through esc() or textContent only
+function goodMarket(m) {
+  const c = m && m.change;
+  return !!m && m.kind === "market" && m.schema === 1
+    && textUpTo(m.at, 25) && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\+09:00$/.test(m.at) && Date.parse(m.at) < Date.now() + 3600000
+    && between(m.price, 1, 1e7) && between(m.fx, 500, 5000) && between(m.btcUsd, 100, 1e8) && textUpTo(m.rate, 16)
+    && !!c && ["xrp7", "xrp30", "xrp90", "btc30", "btcHigh"].every(k => between(c[k], -100, 10000))
+    && Array.isArray(m.signals) && m.signals.length <= 4 && m.signals.every(x => Array.isArray(x) && ["up", "down", "warn"].includes(x[0]) && textUpTo(x[1], 24))
+    && (m.hike === null || !!m.hike && textUpTo(m.hike.text, 40) && between(m.hike.pct, 0, 100) && textUpTo(m.hike.on, 30))
+    && (m.escrow === null || !!m.escrow && textUpTo(m.escrow.on, 20) && between(m.escrow.freed, .1, 100) && between(m.escrow.locked, 0, m.escrow.freed))
+    && textUpTo(m.sum, 200)
+    && Array.isArray(m.dates) && m.dates.length <= 40 && m.dates.every(d => Array.isArray(d) && /^\d{4}-\d\d-\d\d$/.test(d[0]) && !isNaN(Date.parse(d[0])) && /^(\d\d:\d\d)?$/.test(d[1]) && textUpTo(d[2], 30) && textUpTo(d[3], 80, 0))
+    && Array.isArray(m.parts) && m.parts.length > 0 && m.parts.length <= 8 && m.parts.every(x => Array.isArray(x) && textUpTo(x[0], 20) && textUpTo(x[1], 400) && textUpTo(x[2], 100));
+}
+
+function esc(s) { return String(s).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[ch]); }
+function highlight(text, q) {
+  const safe = esc(text);
+  if (!q) return safe;
+  const re = new RegExp(`(${q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "gi");
+  return safe.replace(re, "<mark>$1</mark>");
+}
+function getFlag(k) { try { return sessionStorage.getItem(k) === "1"; } catch { return false; } }
+function setFlag(k, on) { try { on ? sessionStorage.setItem(k, "1") : sessionStorage.removeItem(k); } catch {} }
+function getStr(k) { try { return sessionStorage.getItem(k) || ""; } catch { return ""; } }
+function setStr(k, v) { try { v ? sessionStorage.setItem(k, v) : sessionStorage.removeItem(k); } catch {} }
+const fmtUsd = n => "$" + n.toLocaleString("en-US", { maximumFractionDigits: 0 });
+const fmtFx = n => n.toLocaleString("ko-KR", { maximumFractionDigits: 1 }) + "원";
+const fmtPct = n => (n > 0 ? "+" : "") + n + "%";
+function fmtKRW(n) { return Math.round(n).toLocaleString("ko-KR") + "원"; }
+
+let toastTimer = null;
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 1900);
+}
+
+/* ===== INTRO ===== */
+const intro = document.getElementById("introOverlay");
+let introTimer = null;
+function hideIntro() {
+  if (!intro.classList.contains("hide")) {
+    intro.classList.add("hide");
+    if (introTimer) clearTimeout(introTimer);
+    // Opacity 0 alone keeps the endless animations running
+    setTimeout(() => { if (intro.classList.contains("hide")) intro.style.display = "none"; }, 450);
+    try { sessionStorage.setItem("xrp_intro_seen", "1"); } catch {}
+  }
+}
+function showIntro() {
+  intro.style.display = "flex"; intro.offsetHeight; intro.classList.remove("hide");
+  const fill = intro.querySelector(".intro-bar-fill");
+  fill.style.animation = "none"; fill.offsetHeight;
+  fill.style.animation = "barLoad 1350ms 120ms cubic-bezier(.3,.7,.3,1) forwards";
+  if (introTimer) clearTimeout(introTimer);
+  introTimer = setTimeout(hideIntro, 1700);
+}
+intro.addEventListener("click", hideIntro);
+intro.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") hideIntro(); });
+document.getElementById("replayIntroBtn").addEventListener("click", showIntro);
+try {
+  if (sessionStorage.getItem("xrp_intro_seen") === "1") { intro.classList.add("hide"); intro.style.display = "none"; }
+  else { introTimer = setTimeout(hideIntro, 1750); }
+} catch { introTimer = setTimeout(hideIntro, 1750); }
+
+/* ===== TABS ===== */
+const tabDefs = [
+  { el: document.getElementById("tabSummary"), panel: document.getElementById("panelSummary"), id: "summary" },
+  { el: document.getElementById("tabDates"), panel: document.getElementById("panelDates"), id: "dates" },
+  { el: document.getElementById("tabCalc"), panel: document.getElementById("panelCalc"), id: "calc" },
+  { el: document.getElementById("tabArchive"), panel: document.getElementById("panelArchive"), id: "archive" }
+];
+function switchTab(id) {
+  tabDefs.forEach(t => { const a = t.id === id; t.el.setAttribute("aria-selected", String(a)); t.panel.classList.toggle("active", a); });
+  try { sessionStorage.setItem("xrp_tab", id); } catch {}
+}
+tabDefs.forEach(t => t.el.addEventListener("click", () => switchTab(t.id)));
+try { const st = sessionStorage.getItem("xrp_tab"); if (st && tabDefs.some(t => t.id === st)) switchTab(st); } catch {}
+
+/* ===== SUMMARY + SEARCH ===== */
+const searchInput = document.getElementById("searchInput");
+const searchClear = document.getElementById("searchClear");
+function readKey(idx) { return `xrp_read_${BRIEF.at.slice(0, 10)}_${idx}`; }
+function partVisualHtml(title) {
+  if (title === "수급과 ETF") {
+    if (!BRIEF.escrow) return "";
+    const { on, freed, locked } = BRIEF.escrow, kept = Math.round(locked / freed * 100);
+    return `<div class="part-visual">
+      <div class="pv-head"><span>${esc(on)} 리플 에스크로</span><strong>${freed}억 해제 · ${locked}억 재잠금</strong></div>
+      <div class="stacked-bar" aria-hidden="true"><div class="seg-lock" style="width:${kept}%"></div><div class="seg-free" style="width:${100 - kept}%"></div></div>
+      <div class="pv-head"><span>재잠금 ${kept}% (${locked}억 XRP)</span><span>시장 유입 가능 ${100 - kept}% (${+(freed - locked).toFixed(2)}억)</span></div>
+    </div>`;
+  }
+  if (title === "금리와 비트코인") {
+    if (!BRIEF.hike) return "";
+    const { text, pct, on } = BRIEF.hike;
+    return `<div class="part-visual">
+      <div class="pv-head"><span>${esc(text)}</span><strong>약 ${pct}%</strong></div>
+      <div class="gauge-track" aria-hidden="true"><div class="gauge-fill" style="width:${pct}%"></div></div>
+      <div class="pv-head"><span>${esc(on)}</span></div>
+    </div>`;
+  }
+  return "";
+}
+function renderParts() {
+  const q = searchInput.value.trim();
+  searchClear.classList.toggle("show", q.length > 0);
+  const grid = document.getElementById("partsGrid");
+  let readTotal = 0;
+  const items = BRIEF.parts.map(([title, body, src], idx) => {
+    const done = getFlag(readKey(idx)); if (done) readTotal++;
+    return { title, body, src, idx, done };
+  });
+  const total = items.length;
+  document.getElementById("readPct").textContent = `${readTotal}/${total} 완료`;
+  const gr = document.getElementById("glanceRead");
+  if (gr) gr.textContent = `${readTotal}/${total}`;
+  document.getElementById("readProgressBar").style.width = `${Math.round((readTotal / total) * 100)}%`;
+  document.getElementById("markAllReadBtn").textContent = readTotal === total ? "초기화" : "모두 읽음";
+
+  const filtered = q ? items.filter(it => (it.title + " " + it.body + " " + it.src).toLowerCase().includes(q.toLowerCase())) : items;
+  if (!filtered.length) {
+    grid.innerHTML = `<div class="part-card"><div class="empty-msg">"${esc(q)}" 관련 내용이 없어요.</div></div>`;
+    return;
+  }
+  grid.innerHTML = filtered.map(it => `<article class="part-card${it.done ? " read" : ""}" id="partCard_${it.idx}">
+    <div class="part-head">
+      <h2 class="part-title">${highlight(it.title, q)}</h2>
+      <button class="read-toggle${it.done ? " done" : ""}" type="button" data-idx="${it.idx}" aria-pressed="${it.done}">
+        <svg class="glyph" style="width:14px;height:14px" aria-hidden="true"><use href="#glyph-check"></use></svg>${it.done ? "읽음" : "확인"}
+      </button>
+    </div>
+    ${partVisualHtml(it.title)}
+    <p class="part-body">${highlight(it.body, q)}</p>
+    <div class="part-src"><svg class="glyph" aria-hidden="true"><use href="#glyph-info"></use></svg><span>${highlight(it.src, q)}</span></div>
+  </article>`).join("");
+  grid.querySelectorAll(".read-toggle").forEach(btn => {
+    btn.addEventListener("click", () => { const k = readKey(btn.getAttribute("data-idx")); setFlag(k, !getFlag(k)); renderParts(); });
+  });
+}
+searchInput.addEventListener("input", renderParts);
+searchClear.addEventListener("click", () => { searchInput.value = ""; renderParts(); searchInput.focus(); });
+document.getElementById("markAllReadBtn").addEventListener("click", () => {
+  const allDone = BRIEF.parts.every((_, i) => getFlag(readKey(i)));
+  BRIEF.parts.forEach((_, i) => setFlag(readKey(i), !allDone));
+  renderParts();
+});
+
+/* ===== SCHEDULE + .ICS EXPORT ===== */
+function getCat(t) { return t.includes("리플") ? "ripple" : t.includes("한국은행") ? "bok" : t.includes("의회") ? "pol" : "us"; }
+function catColor(c) { return { ripple:"var(--cat-ripple)", bok:"var(--cat-bok)", pol:"var(--cat-pol)", us:"var(--cat-us)" }[c]; }
+function kstTodayStr() {
+  const p = new Intl.DateTimeFormat("en-CA", { timeZone:"Asia/Seoul", year:"numeric", month:"2-digit", day:"2-digit" }).formatToParts(new Date());
+  return `${p.find(x=>x.type==="year").value}-${p.find(x=>x.type==="month").value}-${p.find(x=>x.type==="day").value}`;
+}
+function dayDiff(a, b) { return Math.round((Date.parse(b+"T00:00:00Z") - Date.parse(a+"T00:00:00Z")) / 86400000); }
+function fmtDate(d, t) {
+  const [,m,day] = d.split("-");
+  const wd = ["일","월","화","수","목","금","토"][new Date(d+"T00:00:00Z").getUTCDay()];
+  return t ? `${Number(m)}월 ${Number(day)}일(${wd}) ${t}` : `${Number(m)}월 ${Number(day)}일(${wd})`;
+}
+function ddayText(d) { return d === 0 ? "D-DAY" : (d > 0 ? `D-${d}` : `D+${Math.abs(d)}`); }
+function evtKey(d, t) { return `xrp_evt_${d}_${t.replace(/\s+/g,"_")}`; }
+
+// DTSTAMP is required by RFC 5545; without it some calendars refuse the file. Lines are folded at 74 bytes
+function icsText() {
+  const utc = ms => new Date(ms).toISOString().replace(/[-:]|\.\d{3}/g, "");
+  const clean = t => t.replace(/[\\;,]/g, c => "\\" + c);
+  const fold = line => {
+    let out = "", size = 0;
+    for (const ch of line) {
+      // UTF-8 length by code point. new Blob([ch]).size took over 20 s for the whole calendar on an old WebView
+      const code = ch.codePointAt(0), n = code < 128 ? 1 : code < 2048 ? 2 : code < 65536 ? 3 : 4;
+      if (size + n > 74) { out += "\r\n "; size = 1; }
+      out += ch; size += n;
+    }
+    return out;
+  };
+  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//XRP Brief//KO", "CALSCALE:GREGORIAN"];
+  BRIEF.dates.forEach(([date, time, title, note], i) => {
+    const day = date.replace(/-/g, ""), start = Date.parse(`${date}T${time || "00:00"}:00+09:00`);
+    lines.push("BEGIN:VEVENT", `UID:xrp-brief-${day}-${i}@xrp-brief.invalid`, `DTSTAMP:${utc(Date.parse(BRIEF.at))}`);
+    if (time) lines.push(`DTSTART:${utc(start)}`, `DTEND:${utc(start + 3600000)}`);
+    else lines.push(`DTSTART;VALUE=DATE:${day}`);
+    lines.push(`SUMMARY:${clean("[XRP] " + title)}`);
+    if (note) lines.push(`DESCRIPTION:${clean(note)}`);
+    lines.push("END:VEVENT");
+  });
+  return lines.concat("END:VCALENDAR", "").map(fold).join("\r\n");
+}
+// window.Phone exists only in the Android app (MainActivity.Bridge)
+const icsBtn = document.getElementById("icsExportBtn");
+let icsUrl = "";
+function renderCalendarLink() {
+  if (icsUrl) URL.revokeObjectURL(icsUrl);
+  icsBtn.href = icsUrl = URL.createObjectURL(new Blob([icsText()], { type: "text/calendar;charset=utf-8" }));
+}
+icsBtn.addEventListener("click", e => {
+  if (window.Phone) { e.preventDefault(); Phone.saveCalendar(icsText()); return; }
+  showToast("✓ 캘린더(.ics) 파일을 준비했어요");
+});
+
+let activeCat = "all", hideDone = false;
+document.getElementById("hideDoneBtn").addEventListener("click", () => {
+  hideDone = !hideDone;
+  document.getElementById("hideDoneBtn").textContent = hideDone ? "완료 숨기기: 켜짐" : "완료 숨기기: 꺼짐";
+  renderEvents();
+});
+function renderEvents() {
+  const today = kstTodayStr();
+  const enriched = BRIEF.dates.map(([date, time, title, note]) => ({ date, time, title, note, cat:getCat(title), diff:dayDiff(today, date) }));
+  const upcoming = enriched.find(e => e.diff >= 0);
+  const nextCard = document.getElementById("nextCard");
+  if (upcoming) {
+    nextCard.style.display = "flex";
+    document.getElementById("nextMeta").textContent = `가장 가까운 일정 · ${fmtDate(upcoming.date, upcoming.time)}`;
+    document.getElementById("nextTitle").textContent = upcoming.title;
+    document.getElementById("nextDesc").textContent = upcoming.note || "";
+    document.getElementById("nextDday").textContent = ddayText(upcoming.diff);
+  }
+  const cats = [
+    ["all","전체",enriched.length],
+    ["ripple","리플 물량",enriched.filter(e=>e.cat==="ripple").length],
+    ["us","미국 금리·물가",enriched.filter(e=>e.cat==="us").length],
+    ["bok","한국은행",enriched.filter(e=>e.cat==="bok").length],
+    ["pol","의회",enriched.filter(e=>e.cat==="pol").length]
+  ];
+  const strip = document.getElementById("filterStrip");
+  strip.innerHTML = cats.map(([id,label,cnt]) => `<button class="chip${activeCat===id?" active":""}" type="button" data-cat="${id}">${label} <span class="chip-cnt">${cnt}</span></button>`).join("");
+  strip.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => { activeCat = c.getAttribute("data-cat"); renderEvents(); }));
+  let filtered = activeCat === "all" ? enriched : enriched.filter(e => e.cat === activeCat);
+  if (hideDone) filtered = filtered.filter(e => !getFlag(evtKey(e.date, e.title)));
+  const box = document.getElementById("eventsContainer");
+  if (!filtered.length) { box.innerHTML = `<div class="events-card"><div class="empty-msg">표시할 일정이 없어요.</div></div>`; return; }
+  const groups = {};
+  filtered.forEach(e => { const ym = e.date.slice(0,7); (groups[ym] = groups[ym] || []).push(e); });
+  box.innerHTML = Object.entries(groups).map(([ym, items]) => {
+    const [y,m] = ym.split("-");
+    const rows = items.map(e => {
+      const k = evtKey(e.date, e.title); const checked = getFlag(k);
+      const dClass = e.diff === 0 ? " today" : (e.diff > 0 && e.diff <= 7 ? " soon" : "");
+      return `<button class="evt-row${checked?" checked":""}${e.diff<0?" past":""}" type="button" data-key="${esc(k)}">
+        <span class="evt-check" aria-hidden="true"><svg class="glyph"><use href="#glyph-check"></use></svg></span>
+        <span class="evt-body">
+          <span class="evt-line1"><span class="cat-dot" style="background:${catColor(e.cat)}"></span><span class="evt-title">${esc(e.title)}</span></span>
+          <span class="evt-meta">${esc(fmtDate(e.date, e.time))}</span>
+          ${e.note ? `<span class="evt-note">${esc(e.note)}</span>` : ""}
+        </span>
+        <span class="evt-dday${dClass}">${esc(ddayText(e.diff))}</span>
+      </button>`;
+    }).join("");
+    return `<div class="month-group"><div class="month-label">${y}년 ${Number(m)}월</div><div class="events-card">${rows}</div></div>`;
+  }).join("");
+  box.querySelectorAll(".evt-row").forEach(row => row.addEventListener("click", () => { const k = row.getAttribute("data-key"); setFlag(k, !getFlag(k)); renderEvents(); }));
+}
+
+/* ===== CALC, FX, DCA, TAX & MEMO ===== */
+const qtyInput = document.getElementById("qtyInput");
+const avgInput = document.getElementById("avgInput");
+const customTargetInput = document.getElementById("customTargetInput");
+const fxSlider = document.getElementById("fxSlider");
+const dcaAmtInput = document.getElementById("dcaAmtInput");
+const dcaPriceInput = document.getElementById("dcaPriceInput");
+const taxSellInput = document.getElementById("taxSellInput");
+const taxBase2028Input = document.getElementById("taxBase2028Input");
+const memoInput = document.getElementById("memoInput");
+
+let targetPrice = Number(getStr("xrp_calc_target")) || 2000;
+qtyInput.value = getStr("xrp_calc_qty");
+avgInput.value = getStr("xrp_calc_avg");
+customTargetInput.value = getStr("xrp_calc_target_custom");
+dcaAmtInput.value = getStr("xrp_dca_amt");
+dcaPriceInput.value = getStr("xrp_dca_price");
+taxSellInput.value = getStr("xrp_tax_sell");
+taxBase2028Input.value = getStr("xrp_tax_base2028");
+memoInput.value = getStr("xrp_user_memo");
+
+let fxMoved = false;
+function updateCalc(byPrice) {
+  // byPrice === true only from livePrice(); the input listeners pass an Event
+  if (byPrice !== true && document.getElementById("summaryTextBox").style.display !== "none") document.getElementById("summaryTextOut").textContent = summaryText();
+  const qty = parseFloat(qtyInput.value) || 0;
+  const avg = parseFloat(avgInput.value) || 0;
+  const customT = parseFloat(customTargetInput.value) || 0;
+  const activeTarget = customT > 0 ? customT : targetPrice;
+
+  const curEl = document.getElementById("curValOut");
+  const pnlEl = document.getElementById("pnlOut");
+  document.getElementById("targetLabel").textContent = `목표가 ${activeTarget.toLocaleString("ko-KR")}원 도달 시`;
+  const targetOut = document.getElementById("targetOut");
+
+  if (qty <= 0) {
+    curEl.textContent = "-"; pnlEl.textContent = "-"; pnlEl.className = "stat-tile-val num";
+    targetOut.textContent = "수량을 입력해 주세요"; targetOut.className = "stat-tile-val num";
+  } else {
+    const curVal = qty * nowPrice();
+    curEl.textContent = fmtKRW(curVal);
+    if (avg > 0) {
+      const cost = qty * avg, diff = curVal - cost, pct = (diff / cost) * 100;
+      const sign = diff > 0 ? "+" : "";
+      pnlEl.textContent = `${sign}${fmtKRW(diff)} (${sign}${pct.toFixed(1)}%)`;
+      pnlEl.className = "stat-tile-val num " + (diff > 0 ? "up" : diff < 0 ? "down" : "");
+      const tVal = qty * activeTarget, tDiff = tVal - cost, tPct = (tDiff / cost) * 100;
+      targetOut.textContent = `${fmtKRW(tVal)} (${tDiff>0?"+":""}${tPct.toFixed(1)}%)`;
+      targetOut.className = "stat-tile-val num " + (tDiff > 0 ? "up" : tDiff < 0 ? "down" : "");
+    } else {
+      pnlEl.textContent = "평단 입력 시 표시"; pnlEl.className = "stat-tile-val num";
+      targetOut.textContent = fmtKRW(qty * activeTarget); targetOut.className = "stat-tile-val num";
+    }
+  }
+
+  // FX sensitivity
+  // fxMoved false = base rate of the bundle
+  const fx = fxMoved ? parseFloat(fxSlider.value) : BRIEF.fx;
+  document.getElementById("fxValLabel").textContent = `${Math.round(fx).toLocaleString("ko-KR")}원`;
+  const simXrp = nowPrice() * (fx / BRIEF.fx);
+  document.getElementById("fxXrpOut").textContent = fmtKRW(simXrp);
+  const fxDeltaEl = document.getElementById("fxDeltaOut");
+  if (qty > 0) {
+    const delta = (simXrp - nowPrice()) * qty;
+    fxDeltaEl.textContent = `${delta>0?"+":""}${fmtKRW(delta)}`;
+    fxDeltaEl.className = "stat-tile-val num " + (delta > 0 ? "up" : delta < 0 ? "down" : "");
+  } else {
+    const pct = ((fx / BRIEF.fx) - 1) * 100;
+    fxDeltaEl.textContent = `${pct>0?"+":""}${pct.toFixed(1)}%`;
+    fxDeltaEl.className = "stat-tile-val num " + (pct > 0 ? "up" : pct < 0 ? "down" : "");
+  }
+
+  // DCA
+  const dcaAmt = parseFloat(dcaAmtInput.value) || 0;
+  const dcaTyped = dcaPriceInput.value.trim() !== "" || dcaPriceInput.validity.badInput, dcaPrice = dcaTyped ? parseFloat(dcaPriceInput.value) || 0 : nowPrice();
+  const dcaNewAvgEl = document.getElementById("dcaNewAvgOut");
+  const dcaNewQtySub = document.getElementById("dcaNewQtySub");
+  const dcaBeEl = document.getElementById("dcaBeOut");
+  if (qty > 0 && avg > 0 && dcaAmt > 0 && dcaPrice > 0) {
+    const addQty = dcaAmt / dcaPrice, totalQty = qty + addQty;
+    const newAvg = ((qty * avg) + dcaAmt) / totalQty;
+    const needPct = ((newAvg - nowPrice()) / nowPrice()) * 100;
+    dcaNewAvgEl.textContent = fmtKRW(newAvg);
+    dcaNewQtySub.textContent = `+${addQty.toFixed(1)} → 총 ${totalQty.toFixed(1)} XRP`;
+    const even = Math.abs(needPct) < .05;
+    dcaBeEl.textContent = even ? "본전" : needPct < 0 ? "수익 구간" : `+${needPct.toFixed(1)}%`;
+    dcaBeEl.className = "stat-tile-val num " + (even ? "" : needPct < 0 ? "up" : "down");
+  } else {
+    dcaNewAvgEl.textContent = "-"; dcaNewQtySub.textContent = dcaTyped && dcaPrice <= 0 ? "매수가는 0원보다 크게 입력해 주세요" : ""; dcaBeEl.textContent = "-"; dcaBeEl.className = "stat-tile-val num";
+  }
+
+  // 2029 Tax
+  const sellP = parseFloat(taxSellInput.value) || 0;
+  const base2028 = parseFloat(taxBase2028Input.value) || 0;
+  const taxGainOut = document.getElementById("taxGainOut");
+  const taxCostBasisSub = document.getElementById("taxCostBasisSub");
+  const taxAmtOut = document.getElementById("taxAmtOut");
+  // avg is required; base2028 = 0 means not entered
+  if (qty > 0 && sellP > 0 && avg > 0) {
+    const costBasis = Math.max(avg, base2028);
+    const gain = (sellP - costBasis) * qty;
+    const taxable = Math.max(0, gain - 2500000);
+    const tax = taxable * 0.22;
+    taxGainOut.textContent = `${gain>0?"+":""}${fmtKRW(gain)}`;
+    taxGainOut.className = "stat-tile-val num " + (gain > 0 ? "up" : gain < 0 ? "down" : "");
+    taxCostBasisSub.textContent = `적용 취득가 ${fmtKRW(costBasis)} (${base2028 > avg ? "2028 시가" : base2028 > 0 ? "실제 평단" : "평균단가만 적용한 가정치"})`;
+    taxAmtOut.textContent = tax > 0 ? fmtKRW(tax) : "0원 (공제 범위)";
+  } else {
+    const lacksAvg = qty > 0 && sellP > 0;
+    taxGainOut.textContent = "-"; taxGainOut.className = "stat-tile-val num";
+    taxCostBasisSub.textContent = lacksAvg ? "위 평균 단가 입력칸을 채워 주세요" : "수량·평단·매도가 입력 시 계산";
+    taxAmtOut.textContent = lacksAvg ? "평균 단가 필요" : "-";
+  }
+}
+
+function summaryText() {
+  const qty = parseFloat(qtyInput.value) || 0, avg = parseFloat(avgInput.value) || 0, typed = parseFloat(customTargetInput.value) || 0, t = typed > 0 ? typed : targetPrice;
+  return [
+    `[XRP 시장 요약 · ${BRIEF.at.slice(0, 10)} 기준]`,
+    live ? `가격: ${fmtFx(live.price)} (업비트 ${liveTime()})` : `기준가: ${fmtFx(BRIEF.price)} (실시간 갱신 없음)`,
+    qty > 0 ? `보유 수량: ${qty} XRP (${live ? "평가액" : "기준일 평가액"} ${fmtKRW(qty * nowPrice())})` : `보유 수량: 미입력`,
+    avg > 0 ? `평균 단가: ${fmtKRW(avg)}` : `평균 단가: 미입력`,
+    `목표가 ${fmtKRW(t)}` + (qty > 0 ? ` → 예상 ${fmtKRW(qty * t)}` : "")
+  ].join("\n");
+}
+document.getElementById("copyCalcBtn").addEventListener("click", () => {
+  const box = document.getElementById("summaryTextBox"), show = box.style.display === "none";
+  document.getElementById("summaryTextOut").textContent = show ? summaryText() : "";
+  box.style.display = show ? "flex" : "none";
+  if (show) showToast("길게 눌러서 복사하실 수 있어요");
+});
+
+qtyInput.addEventListener("input", () => { setStr("xrp_calc_qty", qtyInput.value.trim()); updateCalc(); });
+avgInput.addEventListener("input", () => { setStr("xrp_calc_avg", avgInput.value.trim()); updateCalc(); });
+fxSlider.addEventListener("input", () => { fxMoved = true; updateCalc(); });
+customTargetInput.addEventListener("input", () => {
+  setStr("xrp_calc_target_custom", customTargetInput.value.trim());
+  document.getElementById("targetPills").querySelectorAll(".target-pill").forEach(b => b.classList.remove("active"));
+  updateCalc();
+});
+dcaAmtInput.addEventListener("input", () => { setStr("xrp_dca_amt", dcaAmtInput.value.trim()); updateCalc(); });
+dcaPriceInput.addEventListener("input", () => { setStr("xrp_dca_price", dcaPriceInput.value.trim()); updateCalc(); });
+taxSellInput.addEventListener("input", () => { setStr("xrp_tax_sell", taxSellInput.value.trim()); updateCalc(); });
+taxBase2028Input.addEventListener("input", () => { setStr("xrp_tax_base2028", taxBase2028Input.value.trim()); updateCalc(); });
+memoInput.addEventListener("input", () => { setStr("xrp_user_memo", memoInput.value); });
+
+document.getElementById("targetPills").querySelectorAll(".target-pill").forEach(btn => {
+  const p = Number(btn.getAttribute("data-p"));
+  btn.classList.toggle("active", !customTargetInput.value && p === targetPrice);
+  btn.addEventListener("click", () => {
+    targetPrice = p; customTargetInput.value = "";
+    setStr("xrp_calc_target", String(p)); setStr("xrp_calc_target_custom", "");
+    document.getElementById("targetPills").querySelectorAll(".target-pill").forEach(b => b.classList.toggle("active", b === btn));
+    updateCalc();
+  });
+});
+
+/* ===== ARCHIVE + SPARKLINE ===== */
+function renderSparkline() {
+  const svg = document.getElementById("sparkSvg");
+  const pts = [...ARCHIVE].reverse();
+  const note = document.getElementById("sparkNote");
+  if (pts.length === 1) {
+    note.textContent = "기록이 이틀 이상이면 선 그래프로 그려져요";
+    svg.innerHTML = `
+      <line x1="20" y1="48" x2="300" y2="48" stroke="currentColor" stroke-opacity="0.14" stroke-dasharray="4 4"/>
+      <circle cx="160" cy="48" r="6" fill="var(--accent)"/>
+      <circle cx="160" cy="48" r="12" fill="var(--accent)" opacity="0.18"/>
+      <text x="160" y="26" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">${pts[0].price.toLocaleString("ko-KR")}원</text>
+      <text x="160" y="76" text-anchor="middle" fill="var(--quiet)" font-size="11">${esc(pts[0].at.slice(5,10))}</text>
+    `;
+    return;
+  }
+  note.textContent = `${pts.length}일 기록 비교 중`;
+  const prices = pts.map(p => p.price);
+  const min = Math.min(...prices), max = Math.max(...prices), span = Math.max(1, max - min);
+  const coords = pts.map((p, i) => {
+    const x = 24 + (i / (pts.length - 1)) * 272;
+    const y = 66 - ((p.price - min) / span) * 42;
+    return [x, y, p];
+  });
+  const line = coords.map(c => `${c[0].toFixed(1)},${c[1].toFixed(1)}`).join(" ");
+  svg.innerHTML = `
+    <polyline points="${line}" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    ${coords.map(([x,y,p]) => `<circle cx="${x}" cy="${y}" r="4" fill="var(--accent)"/><text x="${x}" y="84" text-anchor="middle" fill="var(--quiet)" font-size="10">${esc(p.at.slice(5,10))}</text>`).join("")}
+  `;
+}
+
+function renderArchive() {
+  document.getElementById("archiveCount").textContent = String(ARCHIVE.length);
+  renderSparkline();
+  const list = document.getElementById("archiveList");
+  list.innerHTML = ARCHIVE.map((item, i) => `
+    <article class="archive-card${i === 0 ? " open" : ""}">
+      <button class="archive-head" type="button" data-idx="${i}">
+        <span class="archive-date">${esc(item.at.slice(0, 16).replace("T", " "))}</span>
+        <span class="archive-badge num">${Number(item.price).toLocaleString("ko-KR")}원</span>
+      </button>
+      <p class="archive-sum">${esc(item.sum)}</p>
+      <div class="archive-metrics">
+        <span>BTC ${fmtUsd(item.btcUsd)}</span><span>·</span>
+        <span>환율 ${fmtFx(item.fx)}</span><span>·</span>
+        <span>미국 금리 ${esc(item.rate)}</span>
+      </div>
+      <div class="archive-detail">
+        ${item.parts.map(([t, b]) => `<div class="archive-part"><strong>${esc(t)}</strong><p>${esc(b)}</p></div>`).join("")}
+      </div>
+    </article>
+  `).join("");
+  list.querySelectorAll(".archive-head").forEach(btn => {
+    btn.addEventListener("click", () => btn.closest(".archive-card").classList.toggle("open"));
+  });
+}
+
+
+/* ===== GLANCE STRIP, JUMP PILLS & RESET ===== */
+function renderGlance() {
+  const jumpStrip = document.getElementById("jumpStrip");
+  if (jumpStrip) {
+    jumpStrip.innerHTML = BRIEF.parts.map(([title], idx) =>
+      `<button class="jump-pill" type="button" data-jump="${idx}">${esc(title)}</button>`
+    ).join("");
+    jumpStrip.querySelectorAll("[data-jump]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (searchInput.value.trim()) { searchInput.value = ""; renderParts(); }
+        const el = document.getElementById(`partCard_${btn.dataset.jump}`);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+  }
+
+  const nowKst = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Seoul" }));
+  nowKst.setHours(0, 0, 0, 0);
+  const upcoming = BRIEF.dates
+    .map(ev => {
+      const [y, m, d] = ev[0].split("-").map(Number);
+      const diff = Math.round((new Date(y, m - 1, d) - nowKst) / 86400000);
+      return { ev, diff };
+    })
+    .filter(x => x.diff >= 0)
+    .sort((a, b) => a.diff - b.diff)[0];
+  const nd = document.getElementById("glanceNextDday");
+  const nn = document.getElementById("glanceNextName");
+  if (upcoming && nd && nn) {
+    nd.textContent = upcoming.diff === 0 ? "D-DAY" : `D-${upcoming.diff}`;
+    nn.textContent = upcoming.ev[2];
+  } else if (nd && nn) {
+    nd.textContent = "종료";
+    nn.textContent = "예정 일정 없음";
+  }
+}
+document.getElementById("glanceNextBtn").addEventListener("click", () => switchTab("dates"));
+
+(function initReset() {
+  const resetBtn = document.getElementById("resetCalcBtn");
+  if (resetBtn) {
+    resetBtn.addEventListener("click", () => {
+      [qtyInput, avgInput, customTargetInput, dcaAmtInput, taxSellInput, taxBase2028Input, memoInput].forEach(el => {
+        if (el) el.value = "";
+      });
+      if (dcaPriceInput) dcaPriceInput.value = "";
+      fxMoved = false;
+      renderFxRange();
+      // summaryTextOut keeps qty and average price until it is cleared here
+      document.getElementById("summaryTextOut").textContent = "";
+      document.getElementById("summaryTextBox").style.display = "none";
+      targetPrice = 2000;
+      ["xrp_calc_qty", "xrp_calc_avg", "xrp_calc_target", "xrp_calc_target_custom", "xrp_dca_amt", "xrp_dca_price", "xrp_tax_sell", "xrp_tax_base2028", "xrp_user_memo"].forEach(k => {
+        try { sessionStorage.removeItem(k); } catch {}
+      });
+      document.querySelectorAll(".target-pill").forEach(btn => btn.classList.toggle("active", Number(btn.dataset.p) === 2000));
+      updateCalc();
+      showToast("입력값을 초기화했어요");
+    });
+  }
+})();
+
+const scrollTopBtn = document.getElementById("scrollTopBtn");
+if (scrollTopBtn) {
+  scrollTopBtn.addEventListener("click", () => { window.scrollTo({ top: 0, behavior: "smooth" }); });
+}
+
+/* ===== MARKET BUNDLE ===== */
+function renderFxRange() {
+  const low = Math.floor(BRIEF.fx * .9 / 5) * 5, high = Math.ceil(BRIEF.fx * 1.12 / 5) * 5;
+  fxSlider.min = low; fxSlider.max = high;
+  if (!fxMoved) fxSlider.value = BRIEF.fx;
+  document.getElementById("fxLow").textContent = `${low.toLocaleString("ko-KR")}원 (원화 강세)`;
+  document.getElementById("fxHigh").textContent = `${high.toLocaleString("ko-KR")}원 (원화 약세)`;
+}
+// Inputs, notes, search and open tab must survive a new bundle: no reload, no change of input values here
+function renderMarket() {
+  const set = (id, text) => { document.getElementById(id).textContent = text; }, m = BRIEF, c = m.change;
+  const day = m.at.slice(0, 10), dots = day.replace(/-/g, ". ") + ".", old = Math.floor((Date.now() - Date.parse(m.at)) / 86400000);
+  set("introChipDate", dots); set("introChipParts", `시장 요약 ${m.parts.length}건`); set("introChipDates", `주요 일정 ${m.dates.length}건`);
+  set("updatedAt", `${dots} ${m.at.slice(11, 16)} 요약`);
+  set("oldNote", old >= 2 ? ` (${old}일 전)` : "");
+  set("verdictText", m.sum);
+  document.getElementById("deltas").innerHTML = [["7일", c.xrp7], ["30일", c.xrp30], ["90일", c.xrp90]].map(([t, n]) => `<span class="delta delta-${n < 0 ? "down" : "up"}">${t} ${fmtPct(n)}</span>`).join("") + `<span class="deltas-note">변동률은 ${Number(day.slice(5, 7))}월 ${Number(day.slice(8))}일 ${m.at.slice(11, 16)} 기준</span>`;
+  document.getElementById("signals").innerHTML = m.signals.map(([k, t]) => `<span class="signal-pill"><span class="sig-dot sig-${k}"></span>${esc(t)}</span>`).join("");
+  const rows = [["XRP 30일", c.xrp30], ["BTC 30일", c.btc30], ["XRP 90일", c.xrp90], ["BTC 고점대비", c.btcHigh]], most = Math.max(1, ...rows.map(x => Math.abs(x[1])));
+  document.getElementById("compareRows").innerHTML = rows.map(([t, n]) => `<div class="compare-row"><span class="compare-name">${t}</span><div class="compare-track"><div class="compare-fill ${n < 0 ? "neg" : "pos"}" style="width:${Math.round(Math.abs(n) / most * 100)}%"></div></div><span class="compare-val num">${fmtPct(n)}</span></div>`).join("");
+  set("compareNote", `${Number(day.slice(5, 7))}월 ${Number(day.slice(8))}일 기준`);
+  set("macroBtc", fmtUsd(m.btcUsd)); set("macroRate", m.rate); set("macroFx", fmtFx(m.fx));
+  set("dateCount", m.dates.length); set("glanceDate", `${day.slice(5, 7)}.${day.slice(8)}`); set("glanceParts", `핵심 요약 ${m.parts.length}건`);
+  set("fxBaseNote", `기준 ${fmtFx(m.fx)}/$ (${Number(day.slice(5, 7))}. ${Number(day.slice(8))}.)`);
+  renderPrice(); renderFxRange(); renderCalendarLink(); renderGlance(); renderParts(); renderEvents(); updateCalc(); renderArchive();
+}
+
+/* ===== LIVE PRICE (online app only) ===== */
+// live = { price, at (ms, phone clock) } or null. Older than 60 s = shown as "last price" with its time, still used for the calculators. Never store it in BRIEF
+let live = null;
+const nowPrice = () => live ? live.price : BRIEF.price;
+const liveTime = () => new Date(live.at).toLocaleTimeString("ko-KR", { hour: "numeric", minute: "2-digit" });
+function renderPrice() {
+  const set = (id, text) => { const e = document.getElementById(id); if (e.textContent !== text) e.textContent = text; }, day = BRIEF.at.slice(0, 10), fresh = live && Date.now() - live.at < 60000 && Date.now() >= live.at, price = fmtFx(nowPrice());
+  document.getElementById("liveDot").hidden = !fresh;
+  set("heroPrice", nowPrice().toLocaleString("ko-KR", { maximumFractionDigits: 1 }));
+  set("priceLabel", fresh ? "업비트 실시간" : live ? `업비트 ${liveTime()} 가격 (연결 끊김)` : `업비트 ${Number(day.slice(5, 7))}월 ${Number(day.slice(8))}일 ${BRIEF.at.slice(11, 16)} 가격`);
+  set("curValLabel", live ? "현재 평가액" : "기준일 평가액");
+  set("basisNote", fresh ? `업비트 실시간 · 1 XRP ${price}` : live ? `업비트 ${liveTime()} · 1 XRP ${price} · 연결 끊김` : `${day.replace(/-/g, ".")} 기준 · 1 XRP ${price} · 실시간 갱신 없음`);
+  set("dcaBaseSub", `${live ? "현재가" : "기준가"} ${price} 대비`);
+  dcaPriceInput.placeholder = `비우면 ${nowPrice()}`;
+}
+window.livePrice = price => {
+  const changed = between(price, .01, 1e7) && price !== nowPrice(), first = !live;
+  if (between(price, .01, 1e7)) live = { price, at: Date.now() };
+  renderPrice();
+  if (changed || first && live) updateCalc(true);
+};
+
+/* ===== UPDATES (online app only) ===== */
+// Called from Updates.java after the signature check. Anything but "new" keeps the last good bundle
+window.receiveMarket = text => {
+  let m;
+  try { m = JSON.parse(text); } catch { return "bad"; }
+  if (!goodMarket(m)) return "bad";
+  if (Date.parse(m.at) <= Date.parse(BRIEF.at)) return "old";
+  BRIEF = m;
+  ARCHIVE = [m].concat(ARCHIVE).slice(0, 30);
+  renderMarket();
+  phoneChanged();
+  showToast("새 시장 요약으로 바꿨어요");
+  return "new";
+};
+function loadKept() {
+  let kept = [];
+  try { kept = JSON.parse(Phone.markets()).map(t => { try { return JSON.parse(t); } catch { return null; } }).filter(goodMarket); } catch {}
+  const seen = {};
+  ARCHIVE = kept.concat(SEED).filter(m => !seen[m.at] && (seen[m.at] = true)).sort((a, b) => Date.parse(b.at) - Date.parse(a.at)).slice(0, 30);
+  BRIEF = ARCHIVE[0];
+}
+// state: { online, test, checking, checkedAt (ms, 0 = never), note, app: null | { name, notes }, appNote }
+window.phoneChanged = () => {
+  let st = {};
+  try { st = JSON.parse(Phone.state()); } catch {}
+  const at = id => document.getElementById(id), time = ms => new Date(ms).toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "numeric", minute: "2-digit" });
+  at("updateCard").hidden = !st.online;
+  at("appCard").hidden = !st.app;
+  if (!st.online) return;
+  at("updateTitle").textContent = `요약 작성: ${BRIEF.at.slice(5, 16).replace("-", ". ").replace("T", ". ")}${st.test ? " (시험판)" : ""}`;
+  at("updateSub").textContent = st.checking ? "새 요약을 확인하고 있어요" : st.note || (st.checkedAt ? `마지막 확인: ${time(st.checkedAt)}` : "아직 확인하지 않았어요");
+  at("updateBtn").disabled = !!st.checking;
+  at("footerUpdate").textContent = "맨 위 가격은 업비트 실시간이고, 요약 글은 새로 올라오면 바뀌어요. 적은 금액과 메모는 보내지 않아요.";
+  if (!st.app) return;
+  at("appTitle").textContent = `새 버전 ${st.app.name}이 나왔어요`;
+  at("appNotes").textContent = st.app.notes;
+  at("appNote").textContent = st.appNote || "";
+};
+document.getElementById("updateBtn").addEventListener("click", () => Phone.check());
+document.getElementById("appGo").addEventListener("click", () => Phone.install());
+document.getElementById("appLater").addEventListener("click", () => Phone.later());
+
+if (window.Phone && Phone.markets) loadKept();
+renderMarket();
+if (window.Phone && Phone.state) phoneChanged();
+</script>
+</body>
+</html>
