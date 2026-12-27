@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-H/48nefmXxNp0PfoAy29CIQ2MpICYOxmTkohX8ymu/g=' 'sha256-O/Tfe0/D+3oz7I2LKXLJCqSclxxQTzFSUi2cF3NmfOo='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.upbit.com wss://api.upbit.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-J5O/nE8dQIvgnE5MxOWxoeYMeNyP7ygeqnrt+maDNX0=' 'sha256-lblvk9jXYsPiUWadYqUlKY4afUa8bcD8DG74C+K2nWE='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.upbit.com wss://api.upbit.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="20261227084822">
+<meta name="build" content="20261227090528">
 <meta name="theme-color" content="#130F15" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#F4F2F6" media="(prefers-color-scheme: light)">
 <meta property="og:title" content="XRP 시장 요약">
@@ -252,11 +252,12 @@ mark { background: var(--accent-soft); color: var(--text); border-radius: 4px; p
 .compare-fill.pos { background: #FF9EA8; }
 .compare-val { text-align: right; font-weight: 700; color: #FFFFFF; white-space: nowrap; }
 
-.macro-strip { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1.15fr); gap: 8px; }
+.macro-strip { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.25fr) minmax(0, 1.1fr); gap: 8px; }
 .macro-item { background: rgb(255 255 255 / .09); border-radius: 12px; padding: 10px 11px; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .macro-label { font-size: 11.5px; color: rgb(255 255 255 / .72); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .macro-val { font-size: 14.5px; font-weight: 700; color: #FFFFFF; white-space: nowrap; }
-@media (max-width: 359px) { .macro-strip { gap: 6px; } .macro-item { padding: 9px 7px; } .macro-val { font-size: 12.5px; } .macro-label { font-size: 11px; letter-spacing: -.03em; } }
+@media (max-width: 389px) { .macro-strip { gap: 6px; } .macro-item { padding: 10px 8px; } .macro-val { font-size: 13px; } }
+@media (max-width: 359px) { .macro-item { padding: 9px 6px; } .macro-val { font-size: 12px; } .macro-label { font-size: 11px; letter-spacing: -.03em; } }
 
 /* ===== SEGMENTED TABS ===== */
 .tabs { background: var(--card); border-radius: 16px; padding: 5px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; }
@@ -513,6 +514,7 @@ mark { background: var(--accent-soft); color: var(--text); border-radius: 4px; p
       <div class="deltas" id="deltas"></div>
     </div>
 
+    <p class="deltas-note" id="textNote" style="margin:0" hidden></p>
     <div class="verdict" id="verdictText"></div>
 
     <div class="signal-strip" id="signals" aria-label="시장 신호 요약"></div>
@@ -527,6 +529,7 @@ mark { background: var(--accent-soft); color: var(--text); border-radius: 4px; p
       <div class="macro-item"><span class="macro-label">미국 금리</span><span class="macro-val num" id="macroRate"></span></div>
       <div class="macro-item"><span class="macro-label">원/달러 환율</span><span class="macro-val num" id="macroFx"></span></div>
     </div>
+    <p class="deltas-note" id="macroNote" style="margin:0" hidden></p>
   </section>
 
   <!-- UPDATES: shown only in the online app -->
@@ -784,8 +787,8 @@ mark { background: var(--accent-soft); color: var(--text); border-radius: 4px; p
 <script>
 // Injected before the page script by tools/make_web.py. Never read the inputs of the page here. localStorage holds market data only
 (() => {
-  const KEPT = "xrp-brief-markets", LAST = "xrp-brief-price", MINUTE = 60000, REST = 30 * MINUTE, GAP = 11000;
-  const PRICE = "https://api.upbit.com/v1/ticker?markets=KRW-XRP", SOCKET = "wss://api.upbit.com/websocket/v1";
+  const KEPT = "xrp-brief-markets", LAST = "xrp-brief-price", PAST = "xrp-brief-past", MINUTE = 60000, REST = 30 * MINUTE, GAP = 11000;
+  const UPBIT = "https://api.upbit.com/v1/", SOCKET = "wss://api.upbit.com/websocket/v1";
   const state = { online: true, test: false, checking: false, checkedAt: 0, note: "", app: null, appNote: "" };
   const kept = () => { try { return JSON.parse(localStorage.getItem(KEPT)) || []; } catch { return []; } };
   const changed = () => window.phoneChanged && phoneChanged();
@@ -822,21 +825,22 @@ mark { background: var(--accent-soft); color: var(--text); border-radius: 4px; p
   }
 
   // Remaining-Req group=origin, min=6: REST and WebSocket handshakes share one budget per origin and address, also across reloads, hence the time in localStorage. Two at once = 429
-  let socket = null, heardAt = 0, shownAt = 0, savedAt = 0, failed = false, waiting = 0;
+  let socket = null, heardAt = 0, shownAt = 0, savedAt = 0, failed = false, waiting = 0, bitcoin = 0;
   const last = () => { try { return JSON.parse(localStorage.getItem(LAST)) || {}; } catch { return {}; } };
   const save = part => { try { localStorage.setItem(LAST, JSON.stringify({ ...last(), ...part })); } catch {} };
-  const give = price => {
+  const give = (market, price) => {
     if (!(price > 0)) return;
     const now = heardAt = Date.now();
-    if (now - savedAt > 3000) { savedAt = now; save({ price, at: now }); }
-    waiting = price;
+    if (market === "KRW-XRP") waiting = price; else if (market === "KRW-BTC") bitcoin = price;
+    if (market === "KRW-XRP" && now - savedAt > 3000) { savedAt = now; save({ price, at: now }); }
     show();
   };
   function show() {
-    if (!waiting || Date.now() - shownAt < 1000 || !window.livePrice) return;
+    if (!(waiting || bitcoin) || Date.now() - shownAt < 1000 || !window.livePrice) return;
     shownAt = Date.now();
-    livePrice(waiting);
-    waiting = 0;
+    if (waiting) livePrice(waiting);
+    if (bitcoin) liveBitcoin(bitcoin);
+    waiting = bitcoin = 0;
   }
   function connect() {
     heardAt = Date.now();
@@ -845,27 +849,54 @@ mark { background: var(--accent-soft); color: var(--text); border-radius: 4px; p
     try {
       const s = socket = new WebSocket(SOCKET);
       s.binaryType = "arraybuffer";
-      s.onopen = () => s.send(JSON.stringify([{ ticket: "xrp-brief" }, { type: "ticker", codes: ["KRW-XRP"] }]));
+      s.onopen = () => s.send(JSON.stringify([{ ticket: "xrp-brief" }, { type: "ticker", codes: ["KRW-XRP", "KRW-BTC"] }]));
       s.onmessage = e => {
         heard = true;
-        try { give(JSON.parse(typeof e.data === "string" ? e.data : new TextDecoder().decode(e.data)).trade_price); } catch {}
+        try { const t = JSON.parse(typeof e.data === "string" ? e.data : new TextDecoder().decode(e.data)); give(t.code, t.trade_price); } catch {}
       };
       s.onclose = s.onerror = () => lost(s);
     } catch { socket = null; failed = true; }
   }
   async function ask() {
     failed = false;
-    try { give((await (await fetch(PRICE)).json())[0].trade_price); } catch { if (window.livePrice) livePrice(0); }
+    try { (await (await fetch(UPBIT + "ticker?markets=KRW-XRP,KRW-BTC")).json()).forEach(t => give(t.market, t.trade_price)); } catch { if (window.livePrice) livePrice(0); }
   }
+  // Needed: closes of 7, 30 and 90 days ago by UTC date. The candle of the current day is still open and is left out
+  const COINS = { xrp: "KRW-XRP", btc: "KRW-BTC" };
+  let past = { xrp: {}, btc: {} };
+  const lacks = coin => [7, 30, 90].some(n => !(past[coin][new Date(Date.now() - n * 86400000).toISOString().slice(0, 10)] > 0));
+  const learn = p => {
+    past = { xrp: { ...past.xrp, ...p.xrp }, btc: { ...past.btc, ...p.btc } };
+    if (window.pastPrices) pastPrices(past);
+  };
+  async function readPast() {
+    try { learn(JSON.parse(localStorage.getItem(PAST)) || {}); } catch {}
+    try {
+      learn(await (await fetch("past.json", { cache: "no-cache" })).json());
+      localStorage.setItem(PAST, JSON.stringify(past));
+    } catch {}
+    pastRead = true;
+  }
+  async function askPast(coin) {
+    try {
+      const days = {}, today = new Date().toISOString().slice(0, 10);
+      (await (await fetch(UPBIT + `candles/days?market=${COINS[coin]}&count=95`)).json()).forEach(d => { const day = d.candle_date_time_utc.slice(0, 10); if (day < today && d.trade_price > 0) days[day] = d.trade_price; });
+      learn({ [coin]: days });
+      localStorage.setItem(PAST, JSON.stringify(past));
+    } catch {}
+  }
+  let pastRead = false;
   function tick() {
     const now = Date.now();
     if (document.hidden) return;
     show();
     if (socket && now - heardAt > MINUTE) { const old = socket; socket = null; old.close(); }
     const askedAt = last().askedAt || 0;
-    if (socket || now - askedAt < GAP && now >= askedAt) return;
+    if (now - askedAt < GAP && now >= askedAt) return;
+    const coin = socket && pastRead ? Object.keys(COINS).find(lacks) : null;
+    if (socket && !coin) return;
     save({ askedAt: now });
-    if (failed) ask(); else connect();
+    if (coin) askPast(coin); else if (failed) ask(); else connect();
   }
   function wake() {
     if (document.hidden) {
@@ -875,7 +906,7 @@ mark { background: var(--accent-soft); color: var(--text); border-radius: 4px; p
       return;
     }
     tick();
-    if (Date.now() - triedAt > REST) { renew(); check(); }
+    if (Date.now() - triedAt > REST) { renew(); check(); readPast(); }
   }
 
   window.Phone = {
@@ -896,6 +927,7 @@ mark { background: var(--accent-soft); color: var(--text); border-radius: 4px; p
   addEventListener("load", () => {
     const { price, at } = last();
     if (navigator.onLine && price > 0 && Date.now() - at < MINUTE && Date.now() >= at) livePrice(price);
+    readPast();
     check();
     tick();
     setInterval(tick, 1000);
@@ -1500,21 +1532,17 @@ function renderFxRange() {
 }
 // Inputs, notes, search and open tab must survive a new bundle: no reload, no change of input values here
 function renderMarket() {
-  const set = (id, text) => { document.getElementById(id).textContent = text; }, m = BRIEF, c = m.change;
+  const set = (id, text) => { document.getElementById(id).textContent = text; }, m = BRIEF;
   const day = m.at.slice(0, 10), dots = day.replace(/-/g, ". ") + ".", old = Math.floor((Date.now() - Date.parse(m.at)) / 86400000);
   set("introChipDate", dots); set("introChipParts", `시장 요약 ${m.parts.length}건`); set("introChipDates", `주요 일정 ${m.dates.length}건`);
   set("updatedAt", `${dots} ${m.at.slice(11, 16)} 요약`);
   set("oldNote", old >= 2 ? ` (${old}일 전)` : "");
   set("verdictText", m.sum);
-  document.getElementById("deltas").innerHTML = [["7일", c.xrp7], ["30일", c.xrp30], ["90일", c.xrp90]].map(([t, n]) => `<span class="delta delta-${n < 0 ? "down" : "up"}">${t} ${fmtPct(n)}</span>`).join("") + `<span class="deltas-note">변동률은 ${Number(day.slice(5, 7))}월 ${Number(day.slice(8))}일 ${m.at.slice(11, 16)} 기준</span>`;
   document.getElementById("signals").innerHTML = m.signals.map(([k, t]) => `<span class="signal-pill"><span class="sig-dot sig-${k}"></span>${esc(t)}</span>`).join("");
-  const rows = [["XRP 30일", c.xrp30], ["BTC 30일", c.btc30], ["XRP 90일", c.xrp90], ["BTC 고점대비", c.btcHigh]], most = Math.max(1, ...rows.map(x => Math.abs(x[1])));
-  document.getElementById("compareRows").innerHTML = rows.map(([t, n]) => `<div class="compare-row"><span class="compare-name">${t}</span><div class="compare-track"><div class="compare-fill ${n < 0 ? "neg" : "pos"}" style="width:${Math.round(Math.abs(n) / most * 100)}%"></div></div><span class="compare-val num">${fmtPct(n)}</span></div>`).join("");
-  set("compareNote", `${Number(day.slice(5, 7))}월 ${Number(day.slice(8))}일 기준`);
-  set("macroBtc", fmtUsd(m.btcUsd)); set("macroRate", m.rate); set("macroFx", fmtFx(m.fx));
+  set("macroRate", m.rate); set("macroFx", fmtFx(m.fx));
   set("dateCount", m.dates.length); set("glanceDate", `${day.slice(5, 7)}.${day.slice(8)}`); set("glanceParts", `핵심 요약 ${m.parts.length}건`);
   set("fxBaseNote", `기준 ${fmtFx(m.fx)}/$ (${Number(day.slice(5, 7))}. ${Number(day.slice(8))}.)`);
-  renderPrice(); renderFxRange(); renderCalendarLink(); renderGlance(); renderParts(); renderEvents(); updateCalc(); renderArchive();
+  renderPrice(); renderChanges(); renderFxRange(); renderCalendarLink(); renderGlance(); renderParts(); renderEvents(); updateCalc(); renderArchive();
 }
 
 /* ===== LIVE PRICE (online app only) ===== */
@@ -1532,11 +1560,43 @@ function renderPrice() {
   set("dcaBaseSub", `${live ? "현재가" : "기준가"} ${price} 대비`);
   dcaPriceInput.placeholder = `비우면 ${nowPrice()}`;
 }
+// past = { xrp: { "YYYY-MM-DD": close }, btc: {...} }, keys = UTC date of Upbit's daily candle (starts 09:00 KST). bitcoin = last KRW-BTC price or 0
+let past = { xrp: {}, btc: {} }, bitcoin = 0;
+const changeOf = (coin, days, price) => {
+  const before = past[coin][new Date(Date.now() - days * 86400000).toISOString().slice(0, 10)];
+  return price > 0 && before > 0 ? Math.round((price / before - 1) * 1000) / 10 : null;
+};
+function renderChanges() {
+  const set = (id, text) => { const e = document.getElementById(id); if (e.textContent !== text) e.textContent = text; }, put = (id, html) => { const e = document.getElementById(id); if (e.dataset.shown !== html) e.innerHTML = e.dataset.shown = html; };
+  const c = BRIEF.change, day = `${Number(BRIEF.at.slice(5, 7))}월 ${Number(BRIEF.at.slice(8, 10))}일`, when = `${day} ${BRIEF.at.slice(11, 16)}`, one = n => (n > 0 ? "+" : "") + n.toFixed(1) + "%";
+  const x = live ? [7, 30, 90].map(n => changeOf("xrp", n, live.price)) : [null], b = [30, 90].map(n => changeOf("btc", n, bitcoin)), now = x.every(n => n !== null), both = now && b.every(n => n !== null);
+  const show = now ? one : fmtPct, values = now ? x : [c.xrp7, c.xrp30, c.xrp90];
+  put("deltas", ["7일", "30일", "90일"].map((t, i) => `<span class="delta delta-${values[i] < 0 ? "down" : "up"}">${t} ${show(values[i])}</span>`).join("") + (now ? "" : `<span class="deltas-note">변동률은 ${when} 기준</span>`));
+  const rows = both ? [["XRP 30일", x[1]], ["BTC 30일", b[0]], ["XRP 90일", x[2]], ["BTC 90일", b[1]]] : [["XRP 30일", c.xrp30], ["BTC 30일", c.btc30], ["XRP 90일", c.xrp90], ["BTC 고점대비", c.btcHigh]], most = Math.max(1, ...rows.map(r => Math.abs(r[1])));
+  put("compareRows", rows.map(([t, n]) => `<div class="compare-row"><span class="compare-name">${t}</span><div class="compare-track"><div class="compare-fill ${n < 0 ? "neg" : "pos"}" style="width:${Math.round(Math.abs(n) / most * 100)}%"></div></div><span class="compare-val num">${both ? one(n) : fmtPct(n)}</span></div>`).join(""));
+  set("compareNote", both ? "업비트 가격으로 계산" : `${day} 기준`);
+  set("macroBtc", bitcoin ? Math.round(bitcoin / 10000).toLocaleString("ko-KR") + "만원" : fmtUsd(BRIEF.btcUsd));
+  document.getElementById("textNote").hidden = !now;
+  set("textNote", `아래 글과 신호는 ${when} 요약이에요`);
+  document.getElementById("macroNote").hidden = !bitcoin;
+  set("macroNote", `금리와 환율은 ${day} 요약 기준`);
+}
+window.liveBitcoin = price => {
+  if (!between(price, 1, 1e11) || price === bitcoin) return;
+  bitcoin = price;
+  renderChanges();
+};
+window.pastPrices = p => {
+  const good = m => !!m && typeof m === "object" && Object.keys(m).every(k => /^\d{4}-\d\d-\d\d$/.test(k) && between(m[k], .01, 1e11));
+  if (!p || !good(p.xrp) || !good(p.btc)) return;
+  past = { xrp: { ...past.xrp, ...p.xrp }, btc: { ...past.btc, ...p.btc } };
+  renderChanges();
+};
 window.livePrice = price => {
   const changed = between(price, .01, 1e7) && price !== nowPrice(), first = !live;
   if (between(price, .01, 1e7)) live = { price, at: Date.now() };
   renderPrice();
-  if (changed || first && live) updateCalc(true);
+  if (changed || first && live) { renderChanges(); updateCalc(true); }
 };
 
 /* ===== UPDATES (online app only) ===== */
