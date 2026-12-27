@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UnKgJMlGCFPkb1kC46xG4DfZFTkuhD9BTH+5+aWIEbo='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'self' https://api.upbit.com wss://api.upbit.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oYHmZqnBZH8mh6OwaKz962OQNz0uEQYxa/YHDQGZVx8='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'self' https://api.upbit.com wss://api.upbit.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="20261227115500">
+<meta name="build" content="20261227120818">
 <meta name="theme-color" content="#211823" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f3eef6" media="(prefers-color-scheme: light)">
 <meta property="og:title" content="XRP 시장 요약">
@@ -110,6 +110,22 @@ details p { padding-bottom: 12px; line-height: 1.65; }
 #calendarNote:not(:empty) { margin-top: 8px; }
 .plain { display: block; width: 100%; margin-top: 16px; min-height: 48px; font-size: .9375rem; background: var(--soft); border: 1px solid var(--box); border-radius: 14px; }
 
+.grid { display: grid; grid-template-columns: 1fr 1fr; grid-gap: 10px; margin-top: 14px; }
+.grid button { display: flex; flex-direction: column; align-items: flex-start; text-align: left; min-height: 132px; padding: 16px; background: none; border: 1px solid var(--box); border-radius: 20px; }
+.grid svg { width: 26px; height: 26px; margin-bottom: auto; fill: none; stroke: var(--mark); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.grid b { margin-top: 12px; font-size: 1.0625rem; line-height: 1.35; } .grid .muted { line-height: 1.4; }
+.grid .wide, .grid .row { grid-column: 1 / -1; } .grid .wide { min-height: 146px; background: var(--accent); color: var(--on); border: 0; } .grid .wide b { font-size: 1.5rem; } .grid .wide .muted { color: var(--on); } .grid .wide svg { stroke: var(--on); }
+.sub { display: flex; align-items: center; margin: -6px 0 6px -12px; font-size: 1.375rem; }
+.back { width: 44px; height: 44px; padding: 10px; background: none; border: 0; } .back svg { display: block; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.big { margin-top: 18px; font-size: 2.75rem; font-weight: 700; line-height: 1.1; color: var(--hero); }
+.chips { display: grid; grid-template-columns: repeat(4, 1fr); grid-gap: 8px; margin: 14px 0; } .three { grid-template-columns: repeat(3, 1fr); }
+.chips button { min-height: 44px; padding: 0; font-size: .9375rem; background: var(--soft); border: 1px solid var(--box); border-radius: 12px; } .chips button[aria-pressed="true"] { background: var(--accent); color: var(--on); border-color: transparent; font-weight: 700; }
+.main { display: block; width: 100%; min-height: 50px; font-weight: 700; color: var(--on); background: var(--accent); border: 0; border-radius: 14px; } .main:disabled { opacity: .45; } #alertNote:not(:empty) { margin-top: 8px; }
+.list { margin: 16px 0 10px; } .list li { display: flex; justify-content: space-between; align-items: center; padding: 11px 0; border-top: 1px solid var(--line); } .list b { display: block; font-size: 1.1875rem; line-height: 1.35; } .list li > :last-child { flex: none; margin-left: 12px; text-align: right; }
+.list li > button { padding: 0 14px; text-align: center; } .list button { min-width: 64px; min-height: 40px; font-size: .875rem; background: var(--soft); border: 1px solid var(--box); border-radius: 12px; } #cases b { color: var(--hero); font-size: 1.5rem; }
+.views.flat { margin: 6px 0 0; } #goal details { margin-top: 18px; border-bottom: 1px solid var(--line); } #tax h2 { margin-top: 22px; }
+.sources { padding-bottom: 12px; font-size: .8125rem; } .sources li { display: flex; justify-content: space-between; padding: 5px 0; color: var(--ink-2); } .sources b { flex: none; margin-left: 12px; color: var(--ink); }
+#ring { position: fixed; z-index: 8; top: calc(10px + env(safe-area-inset-top)); left: 12px; right: 12px; display: flex; align-items: center; justify-content: space-between; max-width: 696px; margin: 0 auto; padding: 12px 12px 12px 18px; border-radius: 18px; background: var(--accent); color: var(--on); font-weight: 700; } #ring button { flex: none; min-height: 44px; margin-left: 12px; padding: 0 16px; font-weight: 700; color: var(--accent); background: var(--on); border: 0; border-radius: 12px; }
 #intro { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 9; display: flex; flex-direction: column; justify-content: center; background: var(--page); animation: introEnd .4s 5s forwards; } #intro.done { opacity: 0; pointer-events: none; transition: opacity .35s; }
 #intro svg { display: block; width: 100%; max-width: 560px; overflow: visible; } #intro path { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 1 2; stroke-dashoffset: 1; animation: introWave .85s .1s cubic-bezier(.5, .1, .3, 1) forwards; }
 #intro circle { fill: var(--hero); transform-box: fill-box; transform-origin: center; transform: scale(0); animation: introDot .3s .85s forwards; }
@@ -125,6 +141,7 @@ details p { padding-bottom: 12px; line-height: 1.65; }
   <b>XRP 시장 요약</b>
   <p class="muted">시세를 받는 중</p>
 </div>
+<div id="ring" role="alert" hidden><p></p><button>확인</button></div>
 <main>
   <section id="home" class="page" aria-label="홈">
     <div class="top"><b>XRP</b><p id="status" class="muted" role="status">연결 중</p></div>
@@ -137,8 +154,42 @@ details p { padding-bottom: 12px; line-height: 1.65; }
     <dl class="spans"><div><dt>7일</dt><dd id="d7">-</dd></div><div><dt>30일</dt><dd id="d30">-</dd></div><div><dt>90일</dt><dd id="d90">-</dd></div></dl>
     <dl class="facts"><div><dt id="highName">오늘 최고</dt><dd id="high">-</dd></div><div><dt id="lowName">오늘 최저</dt><dd id="low">-</dd></div><div><dt>비트코인</dt><dd id="btc">-</dd></div><div><dt>비트코인 30일</dt><dd id="btc30">-</dd></div></dl>
   </section>
+  <section id="tool" class="page" hidden>
+    <h1>도구</h1>
+    <div class="grid">
+      <button data-open="brief" class="wide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17H6zM9 8h6M9 12h6M9 16h3"/></svg><b>시장 요약</b><span id="nextDay" class="muted">매일 아침 새로 쓰는 정리</span></button>
+      <button data-open="alert"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17v-6a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21h4"/></svg><b>가격 알림</b><span id="alertCount" class="muted">정한 가격에 알려주기</span></button>
+      <button data-open="goal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4h12l-2.5 4L18 12H6"/></svg><b>목표 금액</b><span class="muted">단기와 2030년 전망</span></button>
+      <button data-open="tax" class="row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-3-2-3 2-3-2-3 2zM9 8.5h6M9 12.5h6"/></svg><b>세금 계산</b><span class="muted">2029년부터 낼 세금</span></button>
+    </div>
+  </section>
+  <section id="alert" class="page" hidden>
+    <h1 class="sub"><button class="back" aria-label="뒤로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>가격 알림</h1>
+    <p class="muted">웹페이지라서 닫아 두면 폰이 울리지 않습니다. 열어 둔 동안에는 바로 알려주고, 닫아 둔 사이에 닿았으면 다음에 열 때 알려줍니다.</p>
+    <p id="aim" class="big" role="status">-</p>
+    <p id="aimRate" class="muted"></p>
+    <div class="chips"><button data-rate="-10">-10%</button><button data-rate="-5">-5%</button><button data-rate="5">+5%</button><button data-rate="10">+10%</button><button data-step="-10">-10원</button><button data-step="-1">-1원</button><button data-step="1">+1원</button><button data-step="10">+10원</button></div>
+    <button id="alertOn" class="main">이 가격에 알림 켜기</button>
+    <p id="alertNote" class="muted" role="status"></p>
+    <ul id="alerts" class="list"></ul>
+  </section>
+  <section id="goal" class="page" hidden>
+    <h1 class="sub"><button class="back" aria-label="뒤로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>목표 금액</h1>
+    <div class="views flat" role="group" aria-label="전망 기간"><button data-look="Short">단기 (2027년 말)</button><button data-look="Long">장기 (2030년 말)</button></div>
+    <ul id="cases" class="list"></ul>
+    <p id="lookNote" class="muted"></p>
+    <details><summary>어떤 전망을 참고했나요</summary><p id="lookHow" class="muted"></p><ul id="lookSources" class="sources"></ul><p class="muted">2026년 12월 27일에 찾은 보도 내용입니다. 맞는다는 보장이 없고 투자 권유도 아닙니다. 스탠다드차타드도 2026년 말 목표를 8달러에서 2.8달러로 낮춘 적이 있습니다.</p></details>
+  </section>
+  <section id="tax" class="page" hidden>
+    <h1 class="sub"><button class="back" aria-label="뒤로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>세금 계산</h1>
+    <p>국내 과세는 2029년 1월 1일에 시작할 예정입니다. 2028년까지 판 이익에는 세금이 없습니다.</p>
+    <h2>2029년부터 한 해 이익이 이만큼이면</h2>
+    <div id="gains" class="chips three"></div>
+    <dl id="taxRows" class="nums"></dl>
+    <p class="muted">한 해 이익에서 250만원을 뺀 나머지의 22%입니다. 2029년 전에 산 코인은 2028년 12월 31일 가격과 실제 산 가격 중 큰 쪽을 산 가격으로 봅니다. 다른 코인의 이익은 합쳐서 계산되며, 법이 바뀌면 달라집니다. 참고로만 봐 주세요.</p>
+  </section>
   <section id="brief" class="page" hidden>
-    <h1>시장 요약</h1>
+    <h1 class="sub"><button class="back" aria-label="뒤로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>시장 요약</h1>
     <p id="age" class="muted">요약을 받는 중입니다.</p>
     <button id="retry" class="plain" hidden>다시 시도</button>
     <p id="sum"></p>
@@ -158,7 +209,7 @@ details p { padding-bottom: 12px; line-height: 1.65; }
   </section>
   <nav id="tabs" aria-label="화면">
     <button data-page="home"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>홈</button>
-    <button data-page="brief"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17H6zM9 8h6M9 12h6M9 16h3"/></svg>시장 요약</button>
+    <button data-page="tool"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg>도구</button>
     <button data-page="days"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>일정</button>
   </nav>
 </main>
@@ -296,6 +347,7 @@ function draw() {
   setText("high", day ? one(day.high) + "원" : "-"); setText("low", day ? one(day.low) + "원" : "-");
   setText("btc", bitcoin ? num(bitcoin / 1e4) + "만원" : "-");
   putChange("btc30", changeOf("BTC", 30));
+  checkAlerts(); drawAlerts(); drawGoal();
   if (!$("home").hidden) drawChart(bars[unit]);
 }
 
@@ -475,14 +527,114 @@ function drawBrief() {
       + (ways ? `<div class="way"><i class="good">호재</i>${plainText(ways[1])}</div><div class="way"><i class="bad">악재</i>${plainText(ways[2])}</div>` + (ways[3] ? `<p class="muted">${plainText(ways[3])}</p>` : "") : why ? `<p>${plainText(why)}</p>` : "") + "</li>";
   }).join("") || "<li>새 일정을 기다리는 중입니다.</li>";
   $("calendar").hidden = !coming.length;
+  setText("nextDay", coming.length ? `다음 볼 날짜: ${dayText(Date.parse(coming[0][0] + "T00:00:00+09:00"))} ${coming[0][2]}` : "매일 아침 새로 쓰는 정리");
 }
+// One history entry below home at most two deep: home > tool > brief/alert/goal/tax
+const TABS = ["home", "tool", "days"], TOOLS = ["brief", "alert", "goal", "tax"];
+let here = "home";
 function show(id) {
-  ["home", "brief", "days"].forEach(p => $(p).hidden = p !== id);
-  document.querySelectorAll("[data-page]").forEach(b => b.setAttribute("aria-pressed", b.dataset.page === id));
+  here = id;
+  TABS.concat(TOOLS).forEach(p => $(p).hidden = p !== id);
+  document.querySelectorAll("[data-page]").forEach(b => b.setAttribute("aria-pressed", b.dataset.page === (TOOLS.includes(id) ? "tool" : id)));
   $(id).scrollTop = 0;
+  if (id === "alert") aim = 0;
   draw();
 }
-document.querySelectorAll("[data-page]").forEach(b => b.onclick = () => show(b.dataset.page));
+function go(id) {
+  if (id === here) return;
+  history[here === "home" || TOOLS.includes(id) ? "pushState" : "replaceState"]({ id }, "");
+  show(id);
+}
+document.querySelectorAll("[data-page]").forEach(b => b.onclick = () => go(b.dataset.page));
+document.querySelectorAll("[data-open]").forEach(b => b.onclick = () => go(b.dataset.open));
+document.querySelectorAll(".back").forEach(b => b.onclick = () => history.back());
+addEventListener("popstate", e => { const id = e.state && e.state.id; show(TABS.concat(TOOLS).includes(id) ? id : "home"); });
+
+// ---- Price alerts ----
+// alert = { price, up, made, edge, done, at }. edge = high (or low) of the running hour when it was made, so that a price reached earlier in that hour does not count
+const MOST = 5;
+let aim = 0, alerts = (store.get("xrp-brief-alerts") || []).filter(a => a && a.price > 0 && a.made > 0).slice(0, 20), rung = [];
+const present = () => bars.H1.length ? bars.H1[bars.H1.length - 1].close : 0;
+function checkAlerts() {
+  const open = alerts.filter(a => !a.done);
+  if (!open.length || !bars.H1.length) return;
+  const first = bars.H1[0].t, list = bars.D.filter(c => c.t + DAY <= first).map(c => ({ ...c, ms: DAY })).concat(bars.H1.map(c => ({ ...c, ms: HOUR })));
+  open.forEach(a => {
+    const beyond = v => a.up ? v >= a.price : v <= a.price;
+    const hit = list.find(c => c.t + c.ms > a.made && beyond(a.up ? c.high : c.low) && (c.t > a.made || c.ms === HOUR && !beyond(a.edge)));
+    if (!hit) return;
+    a.done = true; a.at = hit.t; a.live = socketLive && Date.now() < hit.t + HOUR && beyond(present());
+    rung.push(a);
+  });
+  if (!rung.length) return;
+  store.set("xrp-brief-alerts", alerts);
+  const a = rung[0];
+  document.querySelector("#ring p").textContent = `XRP가 ${one(a.price)}원까지 ${a.up ? "올랐습니다" : "내렸습니다"}` + (a.live ? "" : ` (${dayText(a.at)} ${clock(a.at).replace(":00", "시")}쯤)`);
+  if ($("ring").hidden) { $("ring").hidden = false; if (navigator.vibrate) navigator.vibrate([200, 100, 200]); }
+}
+document.querySelector("#ring button").onclick = () => { rung.shift(); $("ring").hidden = true; checkAlerts(); draw(); };
+function drawAlerts() {
+  const open = alerts.filter(a => !a.done), price = present();
+  setText("alertCount", open.length ? `${open.length}개 켜짐` : "정한 가격에 알려주기");
+  if (here !== "alert") return;
+  const target = aim || Math.round(price);
+  setText("aim", price ? num(target) + "원" : "가격을 받는 중");
+  setText("aimRate", price ? `지금 ${one(price)}원보다 ${target === price ? "같은 가격" : pct((target / price - 1) * 100)}`.replace("원보다 같은", "원과 같은") : "");
+  $("alertOn").disabled = !price || target === price || open.length >= MOST;
+  const html = alerts.slice().reverse().map((a, i) => `<li><span><b>${one(a.price)}원</b><span class="muted">${a.done ? `${dayText(a.at)}에 닿았습니다` : a.up ? "까지 오르면 알려줍니다" : "까지 내리면 알려줍니다"}</span></span><button data-off="${alerts.length - 1 - i}">${a.done ? "지우기" : "끄기"}</button></li>`).join("");
+  if ($("alerts").dataset.shown !== html) $("alerts").innerHTML = $("alerts").dataset.shown = html;
+}
+document.querySelectorAll("[data-rate]").forEach(b => b.onclick = () => { aim = Math.max(1, Math.round(present() * (1 + b.dataset.rate / 100))); setText("alertNote", ""); draw(); });
+document.querySelectorAll("[data-step]").forEach(b => b.onclick = () => { aim = Math.max(1, (aim || Math.round(present())) + Number(b.dataset.step)); setText("alertNote", ""); draw(); });
+$("alertOn").onclick = () => {
+  const last = bars.H1[bars.H1.length - 1], price = present(), target = aim || Math.round(price), up = target > price;
+  if (alerts.some(a => !a.done && a.price === target)) { setText("alertNote", "이미 있는 알림입니다."); return; }
+  alerts = alerts.filter(a => !a.done).concat({ price: target, up, made: Date.now(), edge: barStart(Date.now(), UNITS.H1) === last.t ? (up ? last.high : last.low) : price });
+  store.set("xrp-brief-alerts", alerts);
+  setText("alertNote", `${num(target)}원까지 ${up ? "오르면" : "내리면"} 알려드립니다.` + (alerts.length >= MOST ? ` 알림은 ${MOST}개까지 켤 수 있습니다.` : ""));
+  aim = 0;
+  draw();
+};
+$("alerts").onclick = e => { const i = e.target.dataset.off; if (i === undefined) return; alerts.splice(Number(i), 1); store.set("xrp-brief-alerts", alerts); setText("alertNote", ""); draw(); };
+
+// ---- Targets ----
+// Researched 2026-12-27 from press coverage, not from the original reports. Short = mean of two articles; Long = lowest / middle / highest after dropping the two extremes
+const CASES = { High: "낙관", Mid: "평균", Low: "비관" }, OUTLOOK = {
+  Short: { end: Date.parse("2027-12-31T23:59:59+09:00"), when: "2027년 말", High: 2.15, Mid: 1.22, Low: .48, how: "같은 매체가 며칠 간격으로 낸 두 기사의 낙관, 기본, 비관 값을 각각 평균했습니다.",
+    sources: [["24/7 Wall St. (2026년 12월 21일)", "$0.45 / 1.12 / 2.24"], ["24/7 Wall St. (2026년 12월 25일)", "$0.51 / 1.32 / 2.06"], ["스탠다드차타드 (넣지 않음, 규제 법안 통과가 조건)", "$7"]] },
+  Long: { end: Date.parse("2030-12-31T23:59:59+09:00"), when: "2030년 말", High: 10, Mid: 3, Low: .6, how: "전망 6개에서 가장 낮은 것과 높은 것을 하나씩 뺐습니다. 남은 네 개의 최고가 낙관, 가운데 두 개의 평균이 평균, 최저가 비관입니다.",
+    sources: [["비트와이즈 비관 (2025년 4월, 뺌)", "$0.13"], ["모틀리풀 (2026년 9월)", "$0.60"], ["모틀리풀 (2026년 11월)", "$2"], ["모틀리풀 (2026년 10월)", "$4"], ["24/7 Wall St. (2026년 6월, $8~12)", "$10"], ["스탠다드차타드 (2026년 2월, 뺌)", "$28"]] },
+};
+let look = "Short", sourcesFor = "";
+function drawGoal() {
+  if (here !== "goal") return;
+  const data = OUTLOOK[look], price = present(), fx = brief ? brief.fx : 0;
+  document.querySelectorAll("[data-look]").forEach(b => b.setAttribute("aria-pressed", b.dataset.look === look));
+  const html = Object.keys(CASES).map(k => {
+    const won = data[k] * fx, rate = price && fx ? (won / price - 1) * 100 : null;
+    return `<li><span>${CASES[k]}<span class="muted" style="display: block">$${data[k].toFixed(2)}</span></span><span><b>${fx ? num(won) + "원" : "환율을 받는 중"}</b><span class="${rate === null ? "" : tone(rate)}">${rate === null ? "" : "지금보다 " + pct(rate)}</span></span></li>`;
+  }).join("");
+  if ($("cases").dataset.shown !== html) $("cases").innerHTML = $("cases").dataset.shown = html;
+  setText("lookNote", (Date.now() > data.end ? `${data.when}이 지난 전망입니다. ` : "") + (fx ? `1XRP 가격입니다. 1달러를 ${one(fx)}원으로 계산했습니다(${dayText(Date.parse(brief.at))} 요약의 환율).` : "1XRP 가격입니다."));
+  if (sourcesFor === look) return;
+  sourcesFor = look;
+  setText("lookHow", data.how);
+  $("lookSources").innerHTML = data.sources.map(([name, value]) => `<li><span>${plainText(name)}</span><b>${plainText(value)}</b></li>`).join("");
+}
+document.querySelectorAll("[data-look]").forEach(b => b.onclick = () => { look = b.dataset.look; draw(); });
+
+// ---- Tax ----
+// Korean law as of December 2026: from 2029-01-01, 22 % (local tax included) of the yearly gain above 2.5 million won
+const TAX_FREE = 25e5, TAX_RATE = .22, GAINS = [["200만", 2e6], ["500만", 5e6], ["1,000만", 1e7], ["3,000만", 3e7], ["5,000만", 5e7], ["1억", 1e8]];
+let gain = 1e7;
+$("gains").innerHTML = GAINS.map(([t, n]) => `<button data-gain="${n}">${t}원</button>`).join("");
+function drawTax() {
+  const due = Math.max(0, gain - TAX_FREE) * TAX_RATE;
+  document.querySelectorAll("[data-gain]").forEach(b => b.setAttribute("aria-pressed", Number(b.dataset.gain) === gain));
+  $("taxRows").innerHTML = [["한 해 이익", num(gain) + "원"], ["세금이 붙는 이익", num(Math.max(0, gain - TAX_FREE)) + "원"], ["낼 세금", due ? num(due) + "원" : "없음"], ["세금을 뺀 이익", num(gain - due) + "원"]].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
+}
+document.querySelectorAll("[data-gain]").forEach(b => b.onclick = () => { gain = Number(b.dataset.gain); drawTax(); });
+drawTax();
 
 // iCalendar (RFC 5545): times in UTC, lines folded at 74 bytes
 function icsText() {
@@ -559,6 +711,7 @@ function start() {
   const kept = store.get("xrp-brief-hours"), old = store.get("xrp-brief-latest");
   if (kept && Array.isArray(kept.bars) && kept.bars.length && kept.at <= Date.now()) { addHours(kept.at, kept.bars); if (Date.now() - kept.at < FRESH) hoursAt = kept.at; }
   if (goodMarket(old)) { brief = old; drawBrief(); }
+  history.replaceState({ id: "home" }, "");
   show("home");
   check(); loadPast(); tick(); setInterval(tick, 1000);
   const wait = () => { const passed = performance.now() - from; if (passed > 4000 || passed > 1400 && hoursAt) close(); else setTimeout(wait, 100); };
