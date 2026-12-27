@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-J5O/nE8dQIvgnE5MxOWxoeYMeNyP7ygeqnrt+maDNX0=' 'sha256-lblvk9jXYsPiUWadYqUlKY4afUa8bcD8DG74C+K2nWE='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.upbit.com wss://api.upbit.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hpNu18Mn3OuLyYPAmso1IY5CfH1fSSWpYDFfZyjovPY=' 'sha256-lblvk9jXYsPiUWadYqUlKY4afUa8bcD8DG74C+K2nWE='; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.upbit.com wss://api.upbit.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="20261227090528">
+<meta name="build" content="20261227101423">
 <meta name="theme-color" content="#130F15" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#F4F2F6" media="(prefers-color-scheme: light)">
 <meta property="og:title" content="XRP 시장 요약">
@@ -794,7 +794,7 @@ mark { background: var(--accent-soft); color: var(--text); border-radius: 4px; p
   const changed = () => window.phoneChanged && phoneChanged();
   let triedAt = 0;
 
-  // market.signed: first line is the signature for the app, the rest is the bundle. Same origin as this page, so no check of the signature here
+  // market.json is written every morning without the signing key, so it is not the market.signed of the app. Same origin as this page; goodMarket() checks the content
   async function check() {
     if (state.checking) return;
     state.checking = true;
@@ -802,9 +802,9 @@ mark { background: var(--accent-soft); color: var(--text); border-radius: 4px; p
     triedAt = Date.now();
     changed();
     try {
-      const res = await fetch("market.signed", { cache: "no-cache" });
+      const res = await fetch("market.json", { cache: "no-cache" });
       if (!res.ok) throw new Error(res.status);
-      const raw = await res.text(), text = raw.slice(raw.indexOf("\n") + 1), answer = receiveMarket(text);
+      const text = JSON.stringify(await res.json()), answer = receiveMarket(text);
       state.checkedAt = Date.now();
       if (answer === "bad") state.note = "받은 요약이 올바르지 않아 쓰지 않았어요";
       if (answer === "new") try { localStorage.setItem(KEPT, JSON.stringify([text].concat(kept()).slice(0, 30))); } catch {}
