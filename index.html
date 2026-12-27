@@ -3,12 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lqIKZZWGMA/yOn+17Bb8egyVdu9cVRlTsPdP1+zJ/ao='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'self' https://api.upbit.com wss://api.upbit.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/5FhmxxpgRG+dn/Ur78ybVP6JqZQcwBH5Euegs9Ivc8=' 'sha256-JyAEGvbQWRtrrvA9awBwAu3RD/B3aWh1JWEkfJxGnFs='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'self' https://api.upbit.com wss://api.upbit.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="20261227122801">
-<meta name="theme-color" content="#211823" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f3eef6" media="(prefers-color-scheme: light)">
+<meta name="build" content="20261227123852">
+<meta name="theme-color" content="#211823">
 <meta property="og:title" content="XRP 시장 요약">
 <meta property="og:description" content="XRP 실시간 가격과 시장 요약, 볼 일정">
 <meta property="og:image" content="https://thdrjsdn98.github.io/xrp-brief-update/icon-512.png">
@@ -16,6 +15,24 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <title>XRP 시장 요약</title>
+<script>
+// settings = { mode: "auto"|"day"|"night", size: 100|112|125, unit: "H1"|"H4"|"D"|"W" } in localStorage "xrp-brief-settings"
+const settings = { mode: "auto", size: 100, unit: "H1" }, light = matchMedia("(prefers-color-scheme: light)");
+try {
+  const kept = JSON.parse(localStorage.getItem("xrp-brief-settings")) || {};
+  if (["auto", "day", "night"].includes(kept.mode)) settings.mode = kept.mode;
+  if ([100, 112, 125].includes(kept.size)) settings.size = kept.size;
+  if (["H1", "H4", "D", "W"].includes(kept.unit)) settings.unit = kept.unit;
+} catch {}
+function applyLook() {
+  const day = settings.mode === "day" || settings.mode === "auto" && light.matches, root = document.documentElement;
+  root.className = day ? "bright" : "";
+  root.style.fontSize = settings.size === 100 ? "" : settings.size + "%";
+  document.querySelectorAll("meta[name=theme-color]").forEach(m => m.content = day ? "#f3eef6" : "#211823");
+}
+applyLook();
+light.addEventListener("change", applyLook);
+</script>
 <style>
 /* Numerals and Latin letters: Barlow Semi Condensed, Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow), SIL Open Font License 1.1 (https://scripts.sil.org/OFL). Subset of the 500 and 700 weights. */
 @font-face { font-family: "Barlow Semi Condensed"; font-weight: 500; size-adjust: 105%; unicode-range: U+0021-007E, U+00B7, U+00D7, U+2022, U+2212; src: url(data:font/woff2;base64,d09GMgABAAAAAC+kABEAAAAAabQAAC9EAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGmobmhgcTgZgAIFECIEgCZwVEQgKgYoE9UkBNgIkA4M8C4FgAAQgBYNKByAMgVYbb10HxNuHFKA7cMTAepkUUcFqLP7/vyW3Rgh2A7TqB5mEdGg0CCYRFCTU4dCG3DjUSHdT++LZ2Puq2oNbGFPpK11apRZOqb2fjEG+tN/DcFgs4W0LKQ6pUHnoUcP8X90ru/LP9Oofmh/R4+8jT7HhKzqkFplUXLqOIN7rQsQSX9WGvSyRxVbt0hK84WIwE0EsPvw5oiDJykfZjajoWw1U6feO0Ngnuf7/29TuffD/zB8ZWEFUkBSQ7CzJTrxE8oS0yhKUObOIHXBRIZZpd7nrbJTO/usZjcC2gCyDDLIlWZKBJMteL2np0b59wP7/H2MSAmUYxFe79w8puiClKLvyEG1aKwPsTg1iJA0egiVBFzyIBzxixIl4TSwV0fREpXLWq/jft6dilqwlmFVmmQm5l2zTLWJy9/DTQ1PSlVBUw7RnlQITIIkQsVxcxSWnhAx4BsQAIcOvm2YroeVa5E28ismLSNNw7V8L7ItqchZ12J204vxDO191l1gsgcGIBzYaf7/Xlo6pqBJWYJQJ39MGyIA6MoImKPnWV9RXlHnqqq81pq8yOK5qvVCryBdGrs2WptuAezTxCIuS+y1KFdkGYTGOLJ4g3PO/DSgAYB4UmLOxfizc+MTwf6Zq7f+zAL2UHAinSDpSpnNRKV2M1XXXp24xs4PdmQEgYJcBIAwdBDgAFHUiQJ8fCDggPT2IcqIupUQRipSDgkMI1aUYqxSbwl15Re3Wj2VWQQxpk5soQaR9zuzeb6LmdOene3kEESkSJLh7jGkVLNnWNTJK64JKcvffbxAQUAMAgNAQBMHhESIZoebuLpmyoWrYUA35UG1cqC4+VI8EKiaHGlNBLWigUhTUxzRDEUASoGD3j5FKZPS315MHkdEYAIv/UQC/vp84iBAAARAlVA8jYVQ/c5+IofoAoGbDLqhBuQZtuk003VyLYTgrdghuUgH6uBYjEPniqHwZaygqX/82y6HyVWRbS2RNbxVwB0S3K9M+N/aFOIJArJdzBKo8SuexjQGGweKPXYWLtPgHgnkopFET1EdgPJ9khUDZpMKSVQvQt14xcqFfwPD9QuqADXrDYoqCh7BNgnIAOpcTQLml9fhxhSbfmpFyEkaZnaULu97DOG2ZP67JTJOF6ObEYOsjYv5SfMSp7tXQSvAfixWUDYXc1vNEJRUaHUuGTHkEtCiaV6wCprqcOhzxEoqwTVkeUc/djgVKmGKrWSemJvxWPtbow0O/eISJJ9jJ9yFZVRqN4PrBCsEjCkJUc+WO5JBQATWhF2hs2Cywgtw+tOvpCOwKD3O9mqKwiFEkhhgWYgQ4zk36M3WOnfVm3tNC5JZ9S9PYLORhWY9AXLvEY1j1y07er4eaI2mrdiqWAdr96QB2c72kZBajIj7JfwC0P4n3DcoTW+7/xvBUkSLHmRl0PcSAbRCcoQ2QIr1Ua1Ynnqpb7M/1IMsMyoSW+wh702/fqaiPZOI2r3T/hH2I002tZvm64T7/rRPsn4EQsMeu+lq/Q2D/Hcq1H6TDUSnlbdYYVjsBLAd4rE95alcoGewJwK3xOQrFmpbvtwOrxA5JEFkTyx4WqAq3YPS9r48bej/FRMDHKPNqff/h7h88PUUvguI4DgO8AYAo2A23sn48I+/fWkAMWanO1NwsRN1qM/tBtX4M6V679LhsP+vee2t/2kMSUMocaV19HuQ/B7sDYEBdngzf8TGAlgtuUtlkkMmhMJXu0obBSHTu62utvN+F9JkAwbhwR9M7gwM4kvMMFoSwgWaIK2gjFqYlB6sTPFvN5tOzIjxS98b4HFEvFNWBJRmgPM6Jusr7VjnK61uJzEqDhP+igTJlAI0LXJTJJYVCzQtlPirdS2ejbPZReFJiggvZJLUcGHkBLhwyCpC8HzB6m8IBITGKqowrBvAxY4RiCtDC+kFAAx5ShS4JUHJlvrPK6O01xUT3E795uZ0Z3y0hAkkEOvcQAW1Ig/Jg/wP8rEXaUwoL/yK2gsZK91HA6f1/nDCrbsOc0vKf7ok6PSDbvL1GY87xvKS52lbQCahCvTGQ8HzQeGV6/9Pv0PARbSZLDEmZwegBQJq+LayaZT8g9C1TO1/TJgX11RCUzWUXxif4TS1wcSFYrQAupMQwp8Gio5MpJSULxsTBgX/jdnkEiJwQ1D98ON9HCn2YwdFHisjgEh8w9OFGPmjso5n46KZqBKrG0BgKfEudEAaEhMMIKelQKihT2DJHyuq+SqqFwuMnQkSUHj5gSGhC8zlHMDxqSqz8nu2BD5yC53/SZ+PeWfEvBt7XxlV6wUnt4u92CNvfonZxsa2vdnXTM7u0utif1boT7VcC6s+vaY1XFZsEhn7h829gNh/zfSNYmDL5IlVNCxWiZiY5AvWm1HBAhfmZRTyTQjNQS2hUVRUs/Z8xAbZpQfg7mm+tobtTBqzGEHtAqVNQRvl/z7lbH/UzBvJ3miG4wa6dz7RpIEDYRcK9q4t085O7DnkZvXOTu78SQOwmGmo5uJmfIVjdhoIqxqUiGx9w+4dex4STzJg51Wsx01xPueKJ+uY+EqyhZuGS0mpWPuew+LLAZ0cPteqtrsW/hD8vBHsgOAbBtPM/3GY1KtesW68mVaoltQhJKVMhbHo6Qh2UpnaKUQ/VUSXVUxc10CDVUB/VUieZYH3ljP+Tixdgb3pk/1OfTyVVjrsIoav/dZRuIoCkOXNDJUuZNAQDKHb1+lLzblz2rxwpPfFy7Ly/i4GMGXgdusq8cQN1bwPC7feAbAPxcxxyfv0EGumfJASlB3JqrAV2wIV0GhDyRO9AAK8OHSjEinXgwPU5t3iHfBsWOUZf6GLbl3D0ApSHI4bsoGynGuxq1NCREUaP3vCRzeU36tLY+SMuRyVPfGOp5WglwLNwpo2jlC2wPC5RZSAjCA7Hu6yGa8Zfr8DK9yZWhd1BF8J+sOBC93+EnnyT3xmeXd2IYnKw+Tm8eVYuaFGqESc+ZrjIXM7h8NcRPOT8rVaBsoi69ACy/JPkkMeiasc0oAGZA+BFAK7vhFVtk0insHOabnQZwM7jhpc21TopSKrqAboJcCheHXhwl8Ei1TIlcjdQyj0kihtrOzPVQTC6QZBDRRx4xqFKB40S9OtY8LU7AN+36bKTs/d3q1nm4yFY2Qtx16R9DaJWGcVtIGmswwVanYMIlNhqQJ0N0oZL7oUB3yfQwRDkay6B2HcogWUuUTm4YdLGdNIoqmK6sdOsq4ymtCCern9rwwcq1eEUlGnFSYpZChaRu9lvrmUmd+C6ZSm8DRRmi4ELX7DD6IwoRKIIooi6HahUrRHnypzg3Zb1WyNW31oHDYWO7OPT7kUOOp42w6DGdTL+a8y9WnQMXyjda2AYJTPNjc43TNLZbzAYOX/cYLgXBxMbh6Gw744+hzKUkYOFjb2wcXApauxTs7rbKDDbR7YpS0Cah5Gq2BANX7RH1ItAloXBxSyLEQvBwudvGfNFet9Kd2AkaEBA/YI9ZxUa+6OBfquGyxpx5EYLYEkHhMBJQ1SfLlsVVEC7hwGme+5CdQ/FwVfPsPVpI0i7rq+OgUW3yHtvD9uOU8AmFHtqhG/nxjN1cFBQbRVQIwTqhEKDcNAkDFzCQ4sI0CYidIgEXVJaOIK4Y0oIdeMwCFcg78ljjM1jnG0cz8/sk20Gnt+3kAeClmpTjT2X9L5KS+yhh3009NEwQMMQDQdoGKFhjIYJGg7RMlPwfPzCLD+iXrktVdX2sE0WOQ3hyBweO592v3yLLMDcZ+emJU1LmW8cJo0NYGnep4s6sR+ArbDoF16XuuG96hpMjdQ4MJOBv8ifXIHQCvY5J0BSorqT08K5AABcLsp0ybSq8VskB89zX4sYcMFfQQ5rVPfmHTYzIiC2v6v4AIVKzguuhkHAT57sWv7WoR9DicOpycLF7puNkqXbb1P+FoCD2hplcWLYsSJLddIKW2d56szzeQNzOezlimoEgh5YYtTkx3NMcXEdzplNeUYOlamm+sy7uEzO/rKY9CKPy9UrY/YzN6lJGGMt4Jlq9teiyZCMma/mwngSjkxVpJemjaDM3gbmlsnryUbupCAhtowuifORRE3cQbAiCgnBSZ5ZKzjauoaPLCLY6uMLisn8dMM2xy7KILsHlDX1ZfgEwFQy7W3oR3kVKp4Xa6wHydKFGF5UCG25taOM6cq6Mc99Jj3ww6dvzAf8WcZ6p6biAUdHCpSysqUh1l9j2DX7GnheqzJXu+WZ8+wh983uis8pNLzsNb4Atsl25CVwmNmbaKQ9hXkzIw8CK8xjcOXCidJgsX8sQX6ZBqAvtnQez5VMc8m/h1IeCw/LPLDvFP1YpprRYvaK8zJtbNT0WZUW7i/EtmUb8UAzpj4rPdfJMgQ+DFaT32mwzu1bpp735+dR9hoFpBbFmuzHTnFwgZu1wekKV9zLfrOZ8wRhHcVNJe8pGuDegM8IMODPQBgQIPRJAYwIEM9AmBDyU5xLiCdjRgOyMxHmNCC/o4RiQQOKMxGWNGSZM/pIhTZQnYGwRoC6TwpigwDNGQhbBNWWDr2kw1rozkTY01B9RBEONGA4E+FIY+kYRYYb1WQsCmf0TNGVM9OzBj17fh8CCAsv2tILrAZk0sa1x8SNx1RbxF5xx19h7wUOXuA4IOsVTx4Lzx4LLx4LrxzBzQvcvcBjQDbCp8fGl8fGt8fGD0fw9QI/L5l/IvxXDrojIGw0bKQ8/yDWWFXfgjQEt7s72rL/ermeQLBIAwBfAwD/A/wQ9APmB8gAG6g+AEqR4IdH6k5aX62f1QvnwVovz1bJhFPUgQLMtlEJLbRDUblWfOrWXELT2IoyUtWgMwtkNzGHnqlaiqt2lU29VR+PO16seMa8Z4TaJLH7sixbkbzu27ZnDYu8fNx3FoeeqtZGZ6qTMa8V20ZiVfcfFqrToW3exRRZ7TYoJl+9EyVqozFf1Ovye+pxII8rsX5Nbxqpy7tGrmp5Vdp3FQ9tVEgxuFnIDSnWZbm0kA7CkerKNNairWocN3/Xnjh0iWIGCIwhlwYc43n3L5A+i8kFbMUThR37MorktIXjAvkMgQWsQdzMM/JaXIEAcK2hkLbTIkh1DkfixOP0jrP/yFClCzgHZUeUkYii2kApXwOQsJFGGVQHmRMmjUGNTt+VvU1EIglaCisXotgce6Bjk5CfqAYRn2vHhwYla7NsqcTNgrRIUFnbPyVwvZDMomppWC0LBdN5z9SohExvgDRID2uCU1+dE9wBgpY+iN6gPTMzaMdB77khnJPRvVrbcw4cbwZPs6m83IZhSrcpoPWmiQNrtFVZjTLourKZtJCmabxQ01X0ylzaY+/9tXfruCv/I7D77uoloC7ibvZYwIHSUiXIRar2RYJ2UqNARy/renqGdoEmsQXarJ8WLMjRTxcIhX6tCVq/2qumj9S4t6gIRkcVA/7oAnF4ARAbs1QQe2Apx8NCuj9kHgXMtndghpF66dSPEXtDBApZsWXHUyx+7bcw0ufaATF6SnKdejGdACDmYU+KggYNKeqISHYGVJGmnm0ydvUeUPGxkY3N47h+teleMPUe8dsIYGTWl9fyIZxtkQYPqC+khiUdBp3GA2QMmvRV6hYPhD6kqCk/hXP4xL8HNl5piQ/0ArEjq3CebsPuBB4JqtDZd64hqKHXdwvWw+beo5l3LTfhKo1C+NWjIFwtd99BWjBVMCKLmCsCEi/sENH+fKmUFoQq4BzXD94NBKJtLdG4z/QRZLp2LiMzP9kBDXxP8KJxUE1AarLjDwMSSOFaie9pUvVp0NDzMyP1k2jFwaFK8WLyLvPyHOw7LkVmR9Xx1IJo48uIAjD4gb/XKrO/pzFUvyNSGUTNqHn1Sd+E/N9RcZhxvPESsT/LWtPTxraJ1MOhMTj/C+0RowpFVn6iRUbHygvwDgKH2XpQdGY/tjoqiwGH2rwsfHXpleAuWkK+0HlW5WxHjXmZfTXDpjqSLe+qR+V7PEleLVgZUpP1YNXlAprm0Qj1c2tQHTGz2cPjeCtkMQpL8pF2vfO8gW2zK2z2aL7J8T1U9P4P0QY/PsMn18xZ0t1LbDwsjXOzJmcfpRxsR1VwZijS1nzHOLV6XV/8G5GTyCrKYs6HoQVCBWJJn3oQSRDiTaJVys2aBMX64xufMu+ltAYAYipy4zjSW2oXrIxrkBqyV5InmJZhsZi8CBERRCw7vKQ5235TziwaL5x3Bqbxw9RkAScCVmHu5yiFTfnLIkxwvegW0awE5mzYfrBkB2TskE9R9n754j7I+kk5OZmnIZOVCHKZ+Q0ROnk5Ow/DhTa+JIpCX3/KHIb2ITn5//1FY1ADDVYOm5m3h8mqXiJWsQKfYjPC53M/PfAg+Ok+IhY875LwM3PUPZJbhjtbCEsuxRvtAytUtdA8zaPSuAcigy9oeGqLuGd+mNvWfG+0RUGk3zFOX9v2SQX1r8zT4b9DnRdoKm9vRxURVjSaRztQqH85JCsPlTJ5xds5Um0o3RlPfFL93BPDHI9ChoW1xIE3ZWMHoJKtmhm2QQmNRuLKeucPZinYF7ppo1Ise4MPW4rRDW8x85BMGQ+CN2QkzhA1KyL4SlRzBr/VwHClTe4hF5ZKd/WImREZkeqhBIDGNxnw4x3rZIWVVfm5htaW3GLD+nOEycbujBws+ZWPdA6+ZummpTm+l6Skj63vW+JTi+UfJAhOVg/L8O5kKNhz6ILC42TLTdeO6Fh7EW2cRBlhcqV9hY+oA3OkB4DZZ8FiplXfUgwZfBFYBc0yYpgqxLNvBlAVbRWSq+O7dgtEDdbeTU1kzhCpwmslef3dtkri3h3f+vbkuEL4KZBFDM1/caqtbdJAP7qVTyhGWJ8te+2fsEiP3RLd38UwbVmTwN3iqfj7r8vaGuIM4cqWKTbvjKnTxM1TGdkOf8PJSyXeeYtG+/UEwndpNVKaFz5H69XkGZPDkOAXzWmyjreBNzcB8jfBSlDiddjWQ1D+56gd8fPhyxlTw8UEpTV6oTjxOyHZN0wpXTkEmPZ2uo8njrzIEtLO0MY+xYj+ww1rOpwxWHjlVl4pn4hYCOWbrhtQJl6n8ErFc25vc2ogYdM3NpOG6rA427LIVYmDNnUSmWqyHz4v1W6tSctAyo8m94OFjWn3FPYGa61ANGJonrahaa1irqO7ioZZL8Nc7iQMfENTziQCxmg+8PTRXLKJzH3mKEbA+F8firAnMBHS0EcxNNWj+X96XLrhY5iOQfhG60BTqq9G7nZdUVfYvMfAZ8D6qWNa/Qmq/3DWGaPR6qQmAHAX2ET9+4wFLdVQqmucPNjSMmkgRdCqQBiHcAz1X5Y5HZT9s18ZVCG8WMqwUalmjcMQ5DbyvcbBnlpTbbp2Gt+rKgcTkbnJSRebzE7NRABGF1/phiIArgJ7CUIHhC8l+EoTydnC0q8xh/yyVxNqL8KLtgxUBISzigpOMiYNpkypV1mzo1lN1ZnznyfN1z7SUw4nZaOczmvsK11jN/SAHV471a7WiQOtphXP0YKILUvNX1KHiCocdwuFyvCp0XlLGeP7asOjqYj2A83J1f72eppfj6S1jepS2ZzrwoCp0dsWPVFBD+hezcGwT5eiOO4BVaTklCNb7K5h4TfcYclLJgUAR8OlU/nvPscQ5IJ/VzU29XU/g8nwT3sV24X/Ko5RP+2qGwBYeSM+oMrnkyAl399m4ThyPT2Rx5Pd4H1ALFD6ZofEfjaucaeztdZhlzigdTJ9hctjKja5fAa9MHArjC6vvnjR852DqbrO/qqlAPBpwvGb4LrQbXEajBaXejoA94FNVztea6R0zXZ5vKI/MFoNUgrZ6ppRj8Xl9obzaaJKx71nKHVrtaVuA/V9bUUbpZPkGN4HgFTeTb1e2TFQ5yltTgrwGUqcIGM/dIPrwDZ7LXxIzlPNKHqJ0aKkKkz5EIYgzNG4rWbdkRLeV0saPgpqVGFD5UBzytGsoqrNbAjDEGZr/jEuWpW845P7vBK/pjigqx7f0WK4+hx0QrgfgPqTXZ9gBzhbHBReYSxQVIvz9uSIhyanl9IL1/RwMHLbaRueIafwUu6F1LoOyiGxgI1h2AJ2Lhmn+cDFo7lkhfD53D1HcQaZgETvrZfecssuU0gXdohoe2To6Du6wmRu56NI2yMsDkoLDVmnYhkZYjNQnEEkScmcv1GAzvpbUkrS7P3jGHYqCgkym8zZsOBjBLYAcnoRTpBJQjotn6aami8lymn+rDOLkGBqHS4ogF5GoYhAMWxsbDlz4DAp8OSPVtlBuiFcoea/Qi4mYH2UcKX88fLeyoZKADhFryiE+8IETAJQiTe2RyLZzzo1CicAUc1JReFF8eJnbU77MDMUDjgiFKrBhMnzr/tbXFlYeDF3S/WTgdCDuRaec+9bj4JPZ7ktjizvxMOMtgT09XutaehJJyOhjuguI7khRMPoOXh+bKxEMspXprdW+f6WRGMdJLk+BOAIwbyOeMQcTdmPTxGmQfVRezjACg3bnRu4W5ZIzSQLx68jf5WFL69z8qyDfweCb2Z5HZZMdyM7dP152QLP6I0yRaPLG2uOjvSElZQuSvjSlZGKjkZaRJiCMAMAjthbKlN0jvIqBAA8DQCb5eVJDNf6CA0LgBoEa6YGgH2CZPYBQI0DVZTj4Af9fDt7gNEZljn8tzU+NK49yt63HqJuWqW6EY+64pmYkDXO76qNkN7maEUL4a6MuYJrWUIsnyM3SXT/FgajPdUmKuDlFhb+o/tGA56oiyc5vkOP8o5MTle6bb2+a/jqjJZwSW1Ex+FqORxZyPHkqyPwAQ5D0Vj5HOa8tiIXcaADjlKfVTFhpx7jEESSknB9KdHLPRfToDtfvyIq6QZq0tZMdFkAJ8gEIU3TssWR5kxU8wkKaz7s1oJH6hIJCJ/KrXpDKr2t9A7tcEmiHnz9tuJhQtb8suKfsAJxhV8oq9ZPe6Dx1x85wkgnSN8Eu2Me6U0nY1GxqaRnps83k/S1JWLi8pKqiI4KVZVICss9tLZSbaL4pdKIeMOLy0SYGv/WZL8HAkzI8oQd4QAzVPlCKPDU/olCfvn6p4Kht/Y6eZa5jdG/F/zJX8eVRZqlS7hbNjjtw6xQOGCP6lENJkIc4bI3MzxWR5b3zWDg70Erz7muqQQNt+WODpMHb5ujEm06Z4lQH3B+iKEFiVDZalpb2AYhDEBIzzdKJHc4OSdbGh45BV+rPE3ReKIl7sIg9EMIuL9Iw9c42TtaG5hO/l+qi9ZohYF7AdYBkCFHCjITuLjF76eCOgA0GQy25gqToAwmQd0LGlSBvw3aAhOyhGFvbTzS5I5b06t6TSGnq1zeU9J1D2gGKyGR6kQxtL4zl6xA+Cuw9n5EVOcP5c6+j0cyQubG6jEMi9fnkl6lPZnSEykR8o/Imn2PSNG79kREj0Y2NSzNM4jXPDIz1jy2MDpZzvA3HUAAzov8jCq6HXtMxRNAqYMoQJMfBgXyNxPpcqDqBev3IQAbH9EMJiHROB5lYg3jc8m4aNfDnswsr9ztz3fSZVzoJ6gbbsTCPofJC6ELwgBB3RmG6+AZW6baT/b3pdz1567UQF+9e1UpZfkubVi7S6VazSdfrSre9Bwj7vStCWEiZgtPTc81EeluLWd/OY209R08A0Ing5p/ONAe6XUqDUUKycgCCKMQFqGx3uZyc5VSWaGvi48vcXYten1zkOuzCwJVZmdZa2Sks3EsgyvKpCZfFQsvbJivMrx6Zi9/DKHBgK5HRIi2PcvKwB4xg2ZwR1efq5e99j1p+ZQFPccPdZqOffoKmUNGRtaJk3m+lSFr3xCagZ0AYC0WrL1DCo3ncuzUIqaryR8INJWNcdeNwggyCkl+1uTLItG9ydUy6eCET0XC/+9mkzEIV0BYxf4G/MsA8rm3dIsF1qTpF+/5TKvuCNOZ8gVcdfaxbBtiS3S1VCXam2PZDK+F0Qp6oUxSMhcTsvpdpQmHNLFGptq19oJAeGDdKrW8b8KbvJE3F5vGKd6oRUXY28CKCuTn2HQIJ0DoAezX66VksuYUYrWnmqopq7VGn2gyG4vsb7jdYuFyk7G7p0plMFUo62fqDSuFYrfmDQftt+XBF0dmjM2fefTtgP/U0Gpu/u6hM7uKZSd3neU7QieKSr6qsVqq9Tv5ltJkV3NlMi3y7kW/FCY4DwZOk3Swf3ds9o9RcctX/npg3Z4Sed/CN/rCy4tbREXrs1xO+26yL3iM82BdXR/yX+Ml5bNhj9lKZf8R+5XF6HNEAoOTnjCqGaSXmHjKO/boQxulzVnr+HX1M6L9DqW/uMhwQqyrwlytVG1tclxp9dRNpuHsUv2T/zb7AsF0aLRzgNNNyw0u/k3c/3TvBpXt5VmOMeEOG9t3PqP9DF3g09edfcM46jVes7yHtJDGxGOYIHu0497Q5r1C7tauG+VuC4fKWoJMd+1oDFSAtFmkddJdsZgxqUcq7W/FxQXqWTLiAau0RsThyqXyHhG6an0f+l4Ztb9oymhPSzgcbA2OcW9TlCZ6H3p5p5Z1rY4qKpQoqktWYgKW+ZkCV4VvjLN6hlQxe95dsfjXCX0y8bi23wt99hTTKsXn/OAZ2Lfacvyso7zm6U2zRJrrDDZbvb7NZrZZrJO12h81366v7/i0qmKDoUIx7XmbabkqE466xDLip1XB34eG/ggce/JxV/DVUzu4nBPHhnfKJft2fug5Ui/IZJ9Ms3FPndBfOCZzj5FFOVKFf9GkkLOSjt9hKZ6s5HSBMZ75mt0b736zo0TSOPG+7LdOkl80c8IdsZ3UVVUB4TdE7hmhoL7JJZW5Ge2xLi5nKD9/iMOdxrXsr8ZzrhC5l+YDiqIsKRX992D2Emf6mLQgt/dy+nAhind8VN5TsmJ8zCUtAXKFoWTsrdWGcyp7Oqsr020VxWcDVx9cyi+BcxIf7vSTlBKdW/x+rdbvFcRnKOvl7VsBBzAhs9nIxOliATp1c7camYC5GRp2prBuSrOJKcQGIZRAONh8kiaTi6YXdrsiAKQJB6ZUuA5CPw1krgC4OSjo0DeJvZsgwwh7DXJ2AHzRg7LWRXwmWOZvTFsEzAnnOzvPuYU0kLXCN2IqW3HpmBSDI76l8sbTGRQhpbUQ/nLFMvvTPlXY/NXc+ZZv1WE9UUYzZEnjui9mzdRdkR6xi8O5B//QzyKWLxtntV5TRXyM0J6ymO5Lr2xrGhdMuVS0Y3g9NMP1wzvlH08d57tK2Bre2GHRk6qlp5kY89Ry1XMFw2N5Nsj4lNIF321uW1fBc8qh3Z2nl6qeFAEXnUsGp36sOEF2IycVl6x1Jg13AZwL4cug0Z0A3ALWRSn1isy74GyucnYROpUTPz1XxGcgNxN+zfByoDHfUJSV8G/ALKrnZYJ8h6tfNbZtiIyJ+XcYXsIYvNTSnPdmV01rCKoB4llreYjX1BG4pfMhDN5cdTqtRt3S7u9Nibzk0yhjoYoG0wZdWpmOhrqFRlSnI2xZdq214zcGldEacUvQLsIp3ReaoAXCzQBsgt9hk7YFtmhbYWt6s5Q/5s6dB79Oyht/jhB1d4tEXV0i3HG5iKDDdMic3ranh7YcTU5nbcAZRJCYKFlUXi7siZVJaGnXvOE0w8tIb89Iv0C9jceE30p06ut5Z/Z8ZxUfzZygWTlF8qtHrWDbZp9TsbOGP307+ZspBuobiVqgUiydLiWdpHT5dJxB2otsUx4K0NGWKsXS4V0eqdQjl4mL7pHIZG6pxC2TSzxuqUy0yy+edExCamjt+tyXCiUScWGhVyKlJKFr3Z0Sj0wmIVIhTVKKsgG9REK12xRfP77CjWOmrghGFlWzdCObmnqCwsAvoj7dwNO8NbroaJh3zmVUqq8d7m5wCVJFq8bzXqcVIjpXRgXnyXOC1p4+YyC2IlS3kpHKGxG2ju+xelXl7AUiAMQtmRhNK+/lWasWRYKrUjw+7B88fLy2WX1X2UMbyKDjWLaAlft+bl5zd3c4iTSvjf2vtiUBnaiiV10UiZLuzuruqnKvr/ldoYjy8d2SYGNtJNpWV1bqqT8uyKzq/a3AX/CBNV4zb7Ip1oBhp8w6F1XTvEOc05AWCc88XSA6LpIJXxNlGP1zuJjm3DeRLK7sLIhDCsII/DqB13rjchkldC9GJ3UMX6A/i0E6CIO1z+nbIBEP4OdNmjYt+/+3IrF9U/q+XbfnRiT4BC6TgBKfUTyIb7x/KjwHdAogB/BrlXlE/JFGEf7tZHdhNX7RV+QqOLSJn8/PRdUjJuwINIAY7oPIsVlehWxyrt0EmmE7RAO1VbAU05JGsVTnXVoIzMV6UGUX5LFZge7oAjjGkx5cr5PeMAwepwsxLWsUKYiY0CqYiukViKAEcH4DVS8JbKTNzwEYIsnCYDVYKpIWRrfF0Q1PEXYZhfsTN1Sg7qjLRlwoKPaGNNUoBiAQpfQA8F24H5uFqnVh1rS5NL3wLzwhLW8UHj7DYijSVKfISPLcv/EViLjQKzhM3XpCHyOUIkNoC7kpJulFdkKJQUcHvE53GCUPcjLHlml2UnMJHAeTHloCoIJ8r+pQHgKUAlZOGAlSS8bJaXNQu4npLMj4c9bvdy0JMmCHMCpkKiJNgfaIMTiMUtViBjhBFjiCigxorZSlOg2FYbWilN4pBISwEjrmbyJixsi5bkXYfE6OskfStaeDpaVNiWkKeKqydBG0ddNsZXbNTqMGA3p0Ck+CjAZNRro8dWVUx1gWYHWtVheYkSxIUN9QrJcEyg4U4HCeTCaypU96EHTblnEOeQa5uEZg/gAX3V2i40rlBRfDNFv+CGgoduMMpugEMbDDTNpF7oOMrZEP9vjJmsIOJcB1nRKQvBxADdXzzLc5w6vtug4XzeAKnaPEV9MtnJAbZWiWILBKqglKCXnXJC6nAjBCsorWmWD3N7kdNFQ1gploGx345dV6NVmU3wFtuHF0HmOTgEIV6QBI3wREtOSMR3XRfp2+ll8v10dbTkTp/HMvp4hXcaeaVFgcooReh1KLmZsSY0RJmAeeU7cYzxBwskUJlgidK7ErnDgG4ixOZyNEGPhhMMjKaVmD+7ordZrWMoFLxx1DBnd4QTd9dDMbNDxzA3eJyMV4XQh1pomp0JXvitKmjYM0D6NlI7muiLJBUelAjZapQM6RV4/HsJKnWZuNnmEaxpPYTYXl5TQtKFygu29AH8t0ouh+AiB7irRpZOM25gUknYLBqoM9kbQARuwEgaqabEEYAmEaLscJAvhhkkh+PGreIwgTFNLSNewl3FfIaVEyAqc3iJXyMYa5X838i4J2Uaw4oI5jJPgYNdRIMdWUZz5Owg1BBWiWiPAcyGv0w0CeKgT2HJjNYF/UXVHe3IijgT8X04pGMWwRGjtINmppSiBIo6ocQA9emgUJcerr2+nZd0WN0TfkUj8xyyK52Z2e8/yi7QpTrgHyVG1iVEOBtD6kKZr33uJ1VeZuFOCaZhdrHueJXWFTP8nK2op61bjDmC4ir120gYHM3HyicB+EAYKkoQ1iul/v3kLp7Fzf9s++Kxz/FXkpxaDuDIyvOaeJUQrBcKKEMNNNsSt0ADlWAyMafNpSWtH41XJSSSsrg7HcEzphdWpJicE6/jCwWXmr3g/mcqXbdis7sgedFiyY8UkvT72gRCJRaCmmBavpxLocvgF5qqWTFqoJoyiyeTO5eYDeeWX1cmooKDwQMwGQ+xC5b0A1jKbhzlujaOhXSwkxHE5HmQBo6U8DQljVroOxCAD9jD2lpeTSukcnzaMGd6O5znSukAWZlp3r2CIEO3Dz5zkCIchk6JVzqVxynvlOuvJEN0PRZkmTo7on8BylzOwSzz37mMm5438T7BscAxbUty+rWLyJYZRxacnGdU84bTvdKx7GSTy0SwOl1UsakJxT17wNBehHB2uk/u41fycarFB0dbCVumxw6YQFBbUNp9M0LFMtjEhUs9Zx5nTT7F1VLJ9WgXjNFclrlDaVxVxw2Tis9VqNqlUK2MptDWmyUazXxPwI1eQDnUZTAh2Kx3mNGhA0cgE44L04XIXRbBT3jROOGA7Ow6Dhcm7sc2ds1p89p9nl4Dzzx56tiMaCwtk/umqI6JcgQi1qHyGwT0V+mnJnHkppZXrlEc/DjmilPkUFgwfzPqwIkK1SHpg/Oo6jIIvC/F1aniAkJ5F66KypDgIFHwNQkYVZfg42MFaqVc/XSg8XjTSrvuDS1+R6o0qa7d1Xc/3w4uxgPZu4DZfmDh2iYXSoJhhTiQxQhsw3pOVayE729GGyHSmkAlsus+B5kTWrIud7fm/nLdwWzO9Zh++VUft5/nwYLaS/p6/vpPHpXnV+T7TtI5YTRPpX+A78/v9prBpFFSDEHQBICYLzfkZTHa99H6N39JMSRA5jgZ21D1GVO+hGVC46DzRqpn6MIK6Sega75Gg7Lfm9mlwQzK+Ew1tjrU2gGtSuALjO0c1QhOYUUQREy2gxGVUhewTZUBq6Az//t4DNrioOZe8CQhEtiY6XoavTEOZ18X/PL9HyPS5NNq5v62ffFZHMlKfntSgMJqKUvpoJUCqVQvK8buNPfvU5E31hEa1Bfp02P/Xxj7z3+vnN9f3L4mS7ufAvgyzwLzy9vOo6O6jf7rA6xskWzuFOI7eRbvLMOJ7cnQDEtH4/AUqOOuQ4V9N/vYz9aMwwOU1PwzE9VcgurhCP6lMmd/gj04OYJ1jVajiiYRfZ6VkgFJLXeuQ2rYtnetRQvfDTUJfwuD1h7dRn3p43u+o5lH2lPV6qu3DhEgYY6vFqyoBd404kc4dnHnUDDo3QGiaf6nQRU9fCBFJednY68W4KN/WEAEacHiVAMX92eriZjYODXOiygeCioIOqdxAVIMaqxIeX+eeZXxk1qg2ExR+uGSV7wjv0xRTU958Zt/oQDKknmiZJh6Dw55tCgCP6fp2lBy9IAmYctijZ0pgE0+P5LRHyKQAO7Cxlaz4WMD1jc2tGFXoig7OPgCwP2eWaFGnq/EbhtkRLOUq/onQJv3atuPVQzdkQc4yxLU43zGC7HQ47HWB7tb0sToYHw81y3kk6cdBvu44NDYMbB690cLBJZovksomWF4RNkwDruLZ3OjetvuRJvbsdvZt4UmEGl8z7HAW5Sd6XkxiJYOgjxBjuQAixRAxxntXpM3CSi+YViTOL7ikrDmaXwhLsDpkJzSOldruiIbYM2H1j9/XPfxa347ZJHMWDeBApG9j56Y+uDmd+1xBNI2E3DrKem3jxpAftyt9sNLcwRBlHDAaq+E3GT+IM76XBcPnCmzR4cvdY0hdh3ppsPPNawRcdjRD8WIKnrkQ03K4QFMBP33+evLPparb/UsTvA/C/+Pe/HxddYlzclFRWsG2GIKIAgPC/VIlrD0ylL9Xvm/NwGyByJmc4gpPBOIKiC0cedK+TzTTqqO9V8ZcTuNHum53jBCYcHV6oHCJXA5DlZDdiKD64+qPiHhb+/Kk5o5HeYEivr/ldEfSdky5b9J151yzz43TLvHuOPcDKrf1+fObYJRzOXcdttIcp/oML/MCbV8XeExS55XfHphfkzia5vaLaOZkN4faXVXq8rht1xaA/dLsi66q0s/K6Zt5HOj22fOBDXOAE23iEhzjFPH/sEXK31OuiQDKAnCRV3pN4LmGUhqBZ8mYmY6uwodMSc4UegpnxtHR8fN2Bo78gJx62NaMfG/Y5DyW3EI+YCL/7yDtHuCUT3GLTTB+548SQxZmQxS7vogUFPGwimh9hoAIxayB48ZQAGCB6D45skwjwDgQdRGxsPIhS/esgziNXmxnwIN7zmomuG0GWjcc4480wUY8u3SYT0FLTMBKo1LEj7tY6i/5A/jQCCRNL0Wur9KK4y5RCdeshJqlKRs1gMV4rt1BR6dIDy5+ijVI6iQHL12v8M6q08RhPzjFeoSOQ6CGQNzeoXYfESaIdVPQl3mOKU5Sj6CpV/8vmaChR1EysKpVzq4MqDvxc7zxnCVZT7VQPuEnQLnua7vEV7492f0p7sPrr3+LqU7gjfGMH8r+FTPP1O8TWrzGzQo/H1qHzKOTr2ZFsR9ho9ejpQos52hL22VZZ5acN11p/Nn9Xg0UwD4YaOIoMIwM4+UHRtD9Agcu7gC89D7fF33ejcIHEx/5WQl+Ay517t+luxO+lCjR3/6cOL9P3TS7kDj0WdtlmWeo+uPV7Lj4P9vodbSr8kL8gYPoSAA==) format("woff2"); }
@@ -23,17 +40,18 @@
 :root {
   color-scheme: dark;
   --page: #211823; --menu: #3a2b3d; --menu-ink: #cdbccb; --ink: #f8eff3; --ink-2: #bba9b9; --hero: #ffe2c2; --line: #ffffff1c; --box: #ffffff24; --soft: #ffffff10; --float: #3d2d41f5;
-  --accent: #ffbd73; --on: #2a1a10; --mark: #ffbd73; --up: #ff8a92; --down: #86b5ff; --up-soft: #ff8a9226; --down-soft: #86b5ff26; --mark-soft: #ffbd732b; --chosen: #ffbd7345; --chosen-ink: #ffe2c2; --line-now: #ffbd73; --card: #ffffff08; --sea: #6fd3b0; --warn: #f3e27a;
+  --accent: #ffbd73; --on: #2a1a10; --mark: #ffbd73; --up: #ff8a92; --down: #86b5ff; --up-soft: #ff8a9226; --down-soft: #86b5ff26; --mark-soft: #ffbd732b; --chosen: #ffbd7345; --chosen-ink: #ffe2c2; --rise-rgb: 230, 62, 80; --fall-rgb: 56, 118, 236; --line-now: #ffbd73; --card: #ffffff08; --sea: #6fd3b0; --warn: #f3e27a;
   --rise: #ff6670; --fall: #5f9dff; --grid: #ffffff14; --grid-2: #ffffff36; --pick: #6a5570;
   --ma5: #ff7fe0; --ma10: #9aa0ff; --ma20: #ffd166; --ma60: #ff935c; --ma120: #b9aab8;
 }
-@media (prefers-color-scheme: light) { :root {
+/* The class "bright" is set by the small script below: chosen in the settings, or following the phone */
+:root.bright {
   color-scheme: light;
   --page: #f3eef6; --menu: #ded2e4; --menu-ink: #5c4a61; --ink: #2a1c2e; --ink-2: #69586d; --hero: #3b2242; --line: #2a1c2e1f; --box: #2a1c2e30; --soft: #2a1c2e0d; --float: #fffffff5;
-  --accent: #ffb765; --on: #2a1a10; --mark: #97500a; --up: #c21f38; --down: #1c5bc7; --up-soft: #c21f380f; --down-soft: #1c5bc70f; --mark-soft: #ffb76545; --chosen: #ffb76580; --chosen-ink: #2a1a10; --line-now: #c9731c; --card: #ffffff73; --sea: #178a63; --warn: #7a6400;
+  --accent: #ffb765; --on: #2a1a10; --mark: #97500a; --up: #c21f38; --down: #1c5bc7; --up-soft: #c21f380f; --down-soft: #1c5bc70f; --mark-soft: #ffb76545; --chosen: #ffb76580; --chosen-ink: #2a1a10; --rise-rgb: 226, 70, 84; --fall-rgb: 60, 120, 224; --line-now: #c9731c; --card: #ffffff73; --sea: #178a63; --warn: #7a6400;
   --rise: #d8303f; --fall: #2467d6; --grid: #2a1c2e14; --grid-2: #2a1c2e45; --pick: #69586d;
   --ma5: #c026a8; --ma10: #5b62e6; --ma20: #b87800; --ma60: #dc5518; --ma120: #8a7c8d;
-} }
+}
 * { box-sizing: border-box; }
 html, body { height: 100%; }
 body { margin: 0; background: var(--page); color: var(--ink); line-height: 1.5; word-break: keep-all; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%;
@@ -91,9 +109,10 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 .signals li { margin: 0 3px 6px; padding: 4px 12px; border-radius: 99px; background: var(--soft); border: 1px solid var(--box); font-size: .875rem; }
 .signals li::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 7px; vertical-align: 1px; background: var(--warn); }
 .signals .up { color: inherit; } .signals .down { color: inherit; } .signals .up::before { background: var(--rise); } .signals .down::before { background: var(--fall); }
-.nums { margin: 14px 0 6px; } .nums div { display: flex; justify-content: space-between; align-items: baseline; padding: 9px 0; border-top: 1px solid var(--line); }
+.nums { margin: 10px 0 6px; } .nums div { display: flex; justify-content: space-between; align-items: baseline; padding: 9px 0; border-top: 1px solid var(--line); }
 .nums dt { font-size: .9375rem; color: var(--ink-2); } .nums dt span { display: block; } .nums dd { font-size: 1.0625rem; font-weight: 700; text-align: right; }
-#parts { margin-top: 20px; border-bottom: 1px solid var(--line); } details { border-top: 1px solid var(--line); }
+#brief h2 { margin: 26px 0 0; } #brief h2 + .muted { margin-top: 2px; } #calendar { margin-top: 10px; } #set h2 { margin: 24px 0 0; } #set h1 + h2 { margin-top: 14px; } #set .views { margin-top: 8px; } #set .views + .muted { margin-top: 6px; } #set .plain { margin-top: 10px; } #updateNote:not(:empty) { margin-top: 8px; } #set .care { margin-top: 26px; }
+#parts { margin-top: 10px; border-bottom: 1px solid var(--line); } details { border-top: 1px solid var(--line); }
 summary { display: flex; justify-content: space-between; align-items: center; min-height: 56px; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
 summary::-webkit-details-marker { display: none; }
 summary::after { content: ""; width: 7px; height: 7px; margin-right: 4px; border: solid var(--ink-2); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
@@ -119,15 +138,15 @@ details p { padding-bottom: 12px; line-height: 1.65; }
 .grid .wide, .grid .row { grid-column: 1 / -1; } .grid .wide { min-height: 158px; background: var(--accent); color: var(--on); border: 0; } .grid .wide b { font-size: 1.5rem; } .grid .wide .muted { color: var(--on); } .grid .wide svg { stroke: var(--on); } .grid .wide .sign { background: #ffffff4d; } .grid .wide b, .grid .wide .muted { position: relative; } .grid .wide .waves { position: absolute; right: 0; bottom: 34px; width: 58%; height: 76px; stroke: #fff; stroke-width: 1; opacity: .75; } .grid .waves circle { fill: #fff; stroke: none; }
 .sub { display: flex; align-items: center; margin: -6px 0 6px -12px; font-size: 1.375rem; }
 .back { width: 44px; height: 44px; padding: 10px; background: none; border: 0; } .back svg { display: block; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.big { margin-top: 18px; font-size: 2.75rem; font-weight: 700; line-height: 1.1; color: var(--hero); }
 .chips { display: grid; grid-template-columns: repeat(4, 1fr); grid-gap: 8px; margin: 14px 0; } .three { grid-template-columns: repeat(3, 1fr); }
 .chips button { min-height: 44px; padding: 0; font-size: .9375rem; background: var(--soft); border: 1px solid var(--box); border-radius: 12px; } .chips button[aria-pressed="true"] { background: var(--accent); color: var(--on); border-color: transparent; font-weight: 700; }
-.main { display: block; width: 100%; min-height: 50px; font-weight: 700; color: var(--on); background: var(--accent); border: 0; border-radius: 14px; } .main:disabled { opacity: .45; } #alertNote:not(:empty) { margin-top: 8px; }
 .list { margin: 16px 0 10px; } .list li { display: flex; justify-content: space-between; align-items: center; padding: 11px 0; border-top: 1px solid var(--line); } .list b { display: block; font-size: 1.1875rem; line-height: 1.35; } .list li > :last-child { flex: none; margin-left: 12px; text-align: right; }
-.list li > button { padding: 0 14px; text-align: center; } .list button { min-width: 64px; min-height: 40px; font-size: .875rem; background: var(--soft); border: 1px solid var(--box); border-radius: 12px; } #cases b { color: var(--hero); font-size: 1.5rem; }
+#cases b { color: var(--hero); font-size: 1.5rem; }
+.turn { display: flex; align-items: center; } .turn h2 { flex: 1; font-size: 1.25rem; } .turn button { width: 44px; height: 44px; padding: 11px; margin-left: 8px; background: var(--soft); border: 1px solid var(--box); border-radius: 50%; } .turn button:disabled { opacity: .35; } .turn svg { display: block; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-gap: 5px; margin: 14px 0; text-align: center; } .cal i { font-style: normal; font-size: .75rem; color: var(--ink-2); } .cal span { padding: 6px 0; font-size: .8125rem; color: var(--ink-2); }
+.cal button { min-height: 48px; padding: 0; line-height: 1.25; border: 0; border-radius: 12px; background: var(--soft); } .cal button i { display: block; } .cal b { font-size: min(.8125rem, 3.4vw); letter-spacing: -.02em; } .cal .rise { background: rgba(var(--rise-rgb), var(--deep)); } .cal .fall { background: rgba(var(--fall-rgb), var(--deep)); } .cal button i, .cal button b { color: var(--ink); } .cal button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--page), 0 0 0 4px var(--mark); }
 .views.flat { margin: 6px 0 0; } #goal details { margin-top: 18px; border-bottom: 1px solid var(--line); } #tax h2 { margin-top: 22px; }
 .sources { padding-bottom: 12px; font-size: .8125rem; } .sources li { display: flex; justify-content: space-between; padding: 5px 0; color: var(--ink-2); } .sources b { flex: none; margin-left: 12px; color: var(--ink); }
-#ring { position: fixed; z-index: 8; top: calc(10px + env(safe-area-inset-top)); left: 12px; right: 12px; display: flex; align-items: center; justify-content: space-between; max-width: 696px; margin: 0 auto; padding: 12px 12px 12px 18px; border-radius: 18px; background: var(--accent); color: var(--on); font-weight: 700; } #ring button { flex: none; min-height: 44px; margin-left: 12px; padding: 0 16px; font-weight: 700; color: var(--accent); background: var(--on); border: 0; border-radius: 12px; }
 #intro { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 9; display: flex; flex-direction: column; justify-content: center; background: var(--page); animation: introEnd .4s 5s forwards; } #intro.done { opacity: 0; pointer-events: none; transition: opacity .35s; }
 #intro svg { display: block; width: 100%; max-width: 560px; overflow: visible; } #intro path { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 1 2; stroke-dashoffset: 1; animation: introWave .85s .1s cubic-bezier(.5, .1, .3, 1) forwards; }
 #intro circle { fill: var(--hero); transform-box: fill-box; transform-origin: center; transform: scale(0); animation: introDot .3s .85s forwards; }
@@ -143,7 +162,6 @@ details p { padding-bottom: 12px; line-height: 1.65; }
   <b>XRP 시장 요약</b>
   <p class="muted">시세를 받는 중</p>
 </div>
-<div id="ring" role="alert" hidden><p></p><button>확인</button></div>
 <main>
   <section id="home" class="page" aria-label="홈">
     <div class="top"><b>XRP</b><svg viewBox="0 36 84 32" aria-hidden="true"><path d="M3 60C13 52 22 45 32 49C44 54 56 60 74 43"/><circle cx="76" cy="41" r="6"/></svg><p id="status" class="muted" role="status">연결 중</p></div>
@@ -160,20 +178,18 @@ details p { padding-bottom: 12px; line-height: 1.65; }
     <h1>도구</h1>
     <div class="grid">
       <button data-open="brief" class="wide"><svg class="waves" viewBox="0 0 210 86" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M0 76.0C5 75.2 20 75.0 30 71.0C40 67.0 49 58.2 58 52.0C67 45.8 77 36.7 86 34.0C95 31.3 103 33.3 112 36.0C121 38.7 131 48.3 140 50.0C149 51.7 156 49.7 164 46.0C172 42.3 180 32.3 188 28.0C196 23.7 208 21.3 212 20.0M0 76.0C5 75.3 20 75.2 30 71.6C40 68.0 49 60.0 58 54.3C67 48.6 77 39.9 86 37.4C95 35.0 103 36.8 112 39.4C121 42.0 131 51.3 140 53.1C149 55.0 156 53.8 164 50.6C172 47.4 180 38.3 188 34.0C196 29.7 208 26.1 212 24.6M0 76.0C5 75.4 20 75.4 30 72.1C40 68.9 49 61.8 58 56.6C67 51.4 77 43.1 86 40.9C95 38.6 103 40.3 112 42.9C121 45.4 131 54.2 140 56.3C149 58.3 156 57.9 164 55.1C172 52.4 180 44.3 188 40.0C196 35.7 208 31.0 212 29.1M0 76.0C5 75.5 20 75.6 30 72.7C40 69.9 49 63.6 58 58.9C67 54.1 77 46.4 86 44.3C95 42.2 103 43.8 112 46.3C121 48.8 131 57.2 140 59.4C149 61.7 156 62.0 164 59.7C172 57.5 180 50.3 188 46.0C196 41.7 208 35.8 212 33.7M0 76.0C5 75.5 20 75.8 30 73.3C40 70.8 49 65.4 58 61.1C67 56.9 77 49.6 86 47.7C95 45.8 103 47.2 112 49.7C121 52.2 131 60.1 140 62.6C149 65.0 156 66.0 164 64.3C172 62.5 180 56.3 188 52.0C196 47.7 208 40.6 212 38.3M0 76.0C5 75.6 20 76.0 30 73.9C40 71.8 49 67.2 58 63.4C67 59.6 77 52.9 86 51.1C95 49.4 103 50.7 112 53.1C121 55.6 131 63.1 140 65.7C149 68.3 156 70.1 164 68.9C172 67.6 180 62.3 188 58.0C196 53.7 208 45.4 212 42.9M0 76.0C5 75.7 20 76.1 30 74.4C40 72.7 49 69.0 58 65.7C67 62.4 77 56.1 86 54.6C95 53.0 103 54.2 112 56.6C121 59.0 131 66.0 140 68.9C149 71.7 156 74.2 164 73.4C172 72.6 180 68.3 188 64.0C196 59.7 208 50.2 212 47.4M0 76.0C5 75.8 20 76.3 30 75.0C40 73.7 49 70.8 58 68.0C67 65.2 77 59.3 86 58.0C95 56.7 103 57.7 112 60.0C121 62.3 131 69.0 140 72.0C149 75.0 156 78.3 164 78.0C172 77.7 180 74.3 188 70.0C196 65.7 208 55.0 212 52.0"/><circle cx="136" cy="16" r="6"/></svg><svg class="next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><svg class="sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17H6zM9 8h6M9 12h6M9 16h3"/></svg><b>시장 요약</b><span id="nextDay" class="muted">매일 아침 새로 쓰는 정리</span></button>
-      <button data-open="alert"><svg class="next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><svg class="sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17v-6a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21h4"/></svg><b>가격 알림</b><span id="alertCount" class="muted">정한 가격에 알려주기</span></button>
+      <button data-open="month"><svg class="next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><svg class="sign" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg><b>가격 달력</b><span class="muted">날마다 오르내린 정도</span></button>
       <button data-open="goal"><svg class="next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><svg class="sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4h12l-2.5 4L18 12H6"/></svg><b>목표 금액</b><span class="muted">단기와 2030년 전망</span></button>
       <button data-open="tax" class="row"><svg class="next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><svg class="sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-3-2-3 2-3-2-3 2zM9 8.5h6M9 12.5h6"/></svg><b>세금 계산</b><span class="muted">2029년부터 낼 세금</span></button>
     </div>
   </section>
-  <section id="alert" class="page" hidden>
-    <h1 class="sub"><button class="back" aria-label="뒤로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>가격 알림</h1>
-    <p class="muted">웹페이지라서 닫아 두면 폰이 울리지 않습니다. 열어 둔 동안에는 바로 알려주고, 닫아 둔 사이에 닿았으면 다음에 열 때 알려줍니다.</p>
-    <p id="aim" class="big" role="status">-</p>
-    <p id="aimRate" class="muted"></p>
-    <div class="chips"><button data-rate="-10">-10%</button><button data-rate="-5">-5%</button><button data-rate="5">+5%</button><button data-rate="10">+10%</button><button data-step="-10">-10원</button><button data-step="-1">-1원</button><button data-step="1">+1원</button><button data-step="10">+10원</button></div>
-    <button id="alertOn" class="main">이 가격에 알림 켜기</button>
-    <p id="alertNote" class="muted" role="status"></p>
-    <ul id="alerts" class="list"></ul>
+  <section id="month" class="page" hidden>
+    <h1 class="sub"><button class="back" aria-label="뒤로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>가격 달력</h1>
+    <div class="turn"><h2 id="monthName"></h2><button id="monthPrev" aria-label="이전 달"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button id="monthNext" aria-label="다음 달"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    <p id="monthSum" class="muted"></p>
+    <div id="monthDays" class="cal"></div>
+    <dl id="monthDay" class="nums" hidden></dl>
+    <p id="monthHint" class="muted">날짜를 누르면 그날의 가격이 나옵니다. 하루는 업비트와 같이 오전 9시에 바뀝니다.</p>
   </section>
   <section id="goal" class="page" hidden>
     <h1 class="sub"><button class="back" aria-label="뒤로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>목표 금액</h1>
@@ -196,23 +212,40 @@ details p { padding-bottom: 12px; line-height: 1.65; }
     <button id="retry" class="plain" hidden>다시 시도</button>
     <p id="sum"></p>
     <ul id="signals" class="signals"></ul>
+    <h2 id="datesTitle" hidden>볼 날짜</h2>
+    <p id="datesHint" class="muted" hidden>한국 시간입니다. 호재와 악재는 결과가 그렇게 나왔을 때의 이야기입니다.</p>
+    <ul id="dates"></ul>
+    <button id="allDates" class="plain" hidden></button>
+    <button id="calendar" class="plain" hidden>폰 달력에 넣기</button>
+    <p id="calendarNote" class="muted" role="status"></p>
+    <h2 id="numsTitle" hidden>주요 숫자</h2>
     <dl id="nums" class="nums"></dl>
+    <h2 id="partsTitle" hidden>자세한 글</h2>
     <div id="parts"></div>
     <p class="care muted">인공지능이 공개 자료를 정리한 글이라 틀릴 수 있습니다. 투자 권유가 아니니 참고로만 봐 주세요.</p>
   </section>
-  <section id="days" class="page" hidden>
-    <h1>일정</h1>
-    <p class="muted">한국 시간입니다. 호재와 악재는 결과가 그렇게 나왔을 때의 이야기입니다.</p>
-    <p id="daysNote" style="margin-top: 14px" hidden>일정을 받지 못했습니다. 인터넷 연결을 확인해 주세요.</p>
-    <button id="daysRetry" class="plain" hidden>다시 시도</button>
-    <ul id="dates"></ul>
-    <button id="calendar" class="plain" hidden>폰 달력에 넣기</button>
-    <p id="calendarNote" class="muted" role="status"></p>
+  <section id="set" class="page" hidden>
+    <h1>설정</h1>
+    <h2>화면 모드</h2>
+    <div class="views flat" role="group" aria-label="화면 모드"><button data-set="mode" data-value="day">주간</button><button data-set="mode" data-value="night">야간</button><button data-set="mode" data-value="auto">자동</button></div>
+    <p class="muted">자동은 폰의 다크 모드 설정을 따라갑니다.</p>
+    <h2>글자 크기</h2>
+    <div class="views flat" role="group" aria-label="글자 크기"><button data-set="size" data-value="100">보통</button><button data-set="size" data-value="112">크게</button><button data-set="size" data-value="125">더 크게</button></div>
+    <h2>처음 보이는 차트</h2>
+    <div class="views flat" role="group" aria-label="처음 보이는 차트"><button data-set="unit" data-value="H1">1시간</button><button data-set="unit" data-value="H4">4시간</button><button data-set="unit" data-value="D">일</button><button data-set="unit" data-value="W">주</button></div>
+    <h2>업데이트</h2>
+    <p id="versions" class="muted"></p>
+    <button id="checkNow" class="plain">지금 확인</button>
+    <p id="updateNote" class="muted" role="status"></p>
+    <h2>저장된 것 지우기</h2>
+    <p class="muted">위에서 고른 설정과 저장해 둔 시세, 요약을 이 폰에서 지웁니다. 개인정보는 처음부터 저장하지 않습니다.</p>
+    <button id="erase" class="plain">모두 지우기</button>
+    <p class="care muted">가격은 업비트, 요약은 인공지능이 정리한 공개 자료입니다. 틀릴 수 있으며 투자 권유가 아닙니다.</p>
   </section>
   <nav id="tabs" aria-label="화면">
     <button data-page="home"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>홈</button>
     <button data-page="tool"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg>도구</button>
-    <button data-page="days"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>일정</button>
+    <button data-page="set"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/></svg>설정</button>
   </nav>
 </main>
 <script>
@@ -230,7 +263,7 @@ const short = n => n >= 1e8 ? one(n / 1e8) + "억" : n >= 1e7 ? num(n / 1e4) + "
 const UNITS = { H1: { ms: HOUR }, H4: { ms: 4 * HOUR }, D: { ms: DAY }, W: { ms: 7 * DAY, shift: 4 * DAY } };
 const barStart = (t, { ms, shift = 0 }) => Math.floor((t - shift) / ms) * ms + shift;
 const bars = { H1: [], H4: [], D: [], W: [] };
-let layers = [], btcDays = {}, bitcoin = 0, unit = "H1", socketLive = false, priceAt = 0;
+let layers = [], btcDays = {}, bitcoin = 0, unit = settings.unit, socketLive = false, priceAt = 0;
 const join = (old, fresh) => { const m = new Map(old.map(c => [c.t, c])); fresh.forEach(c => m.set(c.t, c)); return [...m.values()].sort((a, b) => a.t - b.t); };
 function group(list, u) {
   const out = [];
@@ -326,8 +359,9 @@ function tick() {
 
 // ---- Home ----
 let drawnAt = 0;
+const present = () => bars.H1.length ? bars.H1[bars.H1.length - 1].close : 0;
 function changeOf(coin, days) {
-  const list = bars.D, price = coin === "XRP" ? (bars.H1.length ? bars.H1[bars.H1.length - 1].close : 0) : bitcoin, t = barStart(coin === "XRP" ? priceAt : Date.now(), UNITS.D) - days * DAY;
+  const list = bars.D, price = coin === "XRP" ? present() : bitcoin, t = barStart(coin === "XRP" ? priceAt : Date.now(), UNITS.D) - days * DAY;
   const before = coin === "XRP" ? (list.find(c => c.t === t) || {}).close : btcDays[t];
   return price > 0 && before > 0 ? (price / before - 1) * 100 : null;
 }
@@ -349,7 +383,7 @@ function draw() {
   setText("high", day ? one(day.high) + "원" : "-"); setText("low", day ? one(day.low) + "원" : "-");
   setText("btc", bitcoin ? num(bitcoin / 1e4) + "만원" : "-");
   putChange("btc30", changeOf("BTC", 30));
-  checkAlerts(); drawAlerts(); drawGoal();
+  drawMonth(); drawGoal();
   if (!$("home").hidden) drawChart(bars[unit]);
 }
 
@@ -493,7 +527,8 @@ function setupChart() {
 
 // ---- Market summary and dates ----
 // market.json is written every morning by a scheduled session; same limits as check_market.py
-let brief = null, drawnDay = 0;
+let brief = null, drawnDay = 0, everyDate = false;
+const SHORT = 5;
 const textUpTo = (t, max, min = 1) => typeof t === "string" && t.length >= min && t.length <= max;
 const between = (n, low, high) => typeof n === "number" && Number.isFinite(n) && n >= low && n <= high;
 function goodMarket(m) {
@@ -511,7 +546,8 @@ function goodMarket(m) {
 }
 const comingDates = () => brief.dates.filter(([d]) => koreanDay(Date.parse(d + "T00:00:00+09:00")) >= koreanDay(Date.now()));
 function drawBrief() {
-  $("retry").hidden = $("daysNote").hidden = $("daysRetry").hidden = !!brief || !checkedAt;
+  $("retry").hidden = !!brief || !checkedAt;
+  ["datesTitle", "datesHint", "numsTitle", "partsTitle"].forEach(id => $(id).hidden = !brief);
   drawnDay = koreanDay(Date.now());
   if (!brief) return;
   const at = Date.parse(brief.at), today = koreanDay(Date.now()), age = today - koreanDay(at);
@@ -524,23 +560,26 @@ function drawBrief() {
   $("nums").innerHTML = rows.map(([k, v, note]) => `<div><dt>${plainText(k)}${note ? `<span class="muted">${plainText(note)}</span>` : ""}</dt><dd>${plainText(v)}</dd></div>`).join("");
   $("parts").innerHTML = brief.parts.map(([title, text, from], i) => `<details${i ? "" : " open"}><summary>${plainText(title)}</summary><p>${plainText(text)}</p><p class="muted">출처: ${plainText(from)}</p></details>`).join("");
   const coming = comingDates();
-  $("dates").innerHTML = coming.map(([d, time, title, why]) => {
+  $("dates").innerHTML = (everyDate ? coming : coming.slice(0, SHORT)).map(([d, time, title, why]) => {
     const t = Date.parse(d + "T00:00:00+09:00"), left = koreanDay(t) - today, ways = /^호재: (.+?) \/ 악재: (.+?)(?:\. (.+))?$/.exec(why);
     return `<li><div class="day"><b>${plainText(title)}</b><span>${left === 0 ? "오늘" : left === 1 ? "내일" : left + "일 뒤"}</span></div><div class="muted">${dayText(t)} ${"일월화수목금토"[kst(t).getUTCDay()]}요일${time ? " " + clock(Date.parse(`${d}T${time}:00+09:00`)) : ""}</div>`
       + (ways ? `<div class="way"><i class="good">호재</i>${plainText(ways[1])}</div><div class="way"><i class="bad">악재</i>${plainText(ways[2])}</div>` + (ways[3] ? `<p class="muted">${plainText(ways[3])}</p>` : "") : why ? `<p>${plainText(why)}</p>` : "") + "</li>";
   }).join("") || "<li>새 일정을 기다리는 중입니다.</li>";
+  $("allDates").hidden = coming.length <= SHORT;
+  setText("allDates", everyDate ? "줄여 보기" : `일정 ${coming.length}개 모두 보기`);
   $("calendar").hidden = !coming.length;
   setText("nextDay", coming.length ? `다음 볼 날짜: ${dayText(Date.parse(coming[0][0] + "T00:00:00+09:00"))} ${coming[0][2]}` : "매일 아침 새로 쓰는 정리");
 }
-// One history entry below home at most two deep: home > tool > brief/alert/goal/tax
-const TABS = ["home", "tool", "days"], TOOLS = ["brief", "alert", "goal", "tax"];
+$("allDates").onclick = () => { everyDate = !everyDate; drawBrief(); if (!everyDate) $("datesTitle").scrollIntoView(); };
+// One history entry below home at most two deep: home > tool > brief/month/goal/tax
+const TABS = ["home", "tool", "set"], TOOLS = ["brief", "month", "goal", "tax"];
 let here = "home";
 function show(id) {
   here = id;
   TABS.concat(TOOLS).forEach(p => $(p).hidden = p !== id);
   document.querySelectorAll("[data-page]").forEach(b => b.setAttribute("aria-pressed", b.dataset.page === (TOOLS.includes(id) ? "tool" : id)));
   $(id).scrollTop = 0;
-  if (id === "alert") aim = 0;
+  if (id === "month") { monthAt = null; dayAt = 0; }
   draw();
 }
 function go(id) {
@@ -553,52 +592,33 @@ document.querySelectorAll("[data-open]").forEach(b => b.onclick = () => go(b.dat
 document.querySelectorAll(".back").forEach(b => b.onclick = () => history.back());
 addEventListener("popstate", e => { const id = e.state && e.state.id; show(TABS.concat(TOOLS).includes(id) ? id : "home"); });
 
-// ---- Price alerts ----
-// alert = { price, up, made, edge, done, at }. edge = high (or low) of the running hour when it was made, so that a price reached earlier in that hour does not count
-const MOST = 5;
-let aim = 0, alerts = (store.get("xrp-brief-alerts") || []).filter(a => a && a.price > 0 && a.made > 0).slice(0, 20), rung = [];
-const present = () => bars.H1.length ? bars.H1[bars.H1.length - 1].close : 0;
-function checkAlerts() {
-  const open = alerts.filter(a => !a.done);
-  if (!open.length || !bars.H1.length) return;
-  const first = bars.H1[0].t, list = bars.D.filter(c => c.t + DAY <= first).map(c => ({ ...c, ms: DAY })).concat(bars.H1.map(c => ({ ...c, ms: HOUR })));
-  open.forEach(a => {
-    const beyond = v => a.up ? v >= a.price : v <= a.price;
-    const hit = list.find(c => c.t + c.ms > a.made && beyond(a.up ? c.high : c.low) && (c.t > a.made || c.ms === HOUR && !beyond(a.edge)));
-    if (!hit) return;
-    a.done = true; a.at = hit.t; a.live = socketLive && Date.now() < hit.t + HOUR && beyond(present());
-    rung.push(a);
-  });
-  if (!rung.length) return;
-  store.set("xrp-brief-alerts", alerts);
-  const a = rung[0];
-  document.querySelector("#ring p").textContent = `XRP가 ${one(a.price)}원까지 ${a.up ? "올랐습니다" : "내렸습니다"}` + (a.live ? "" : ` (${dayText(a.at)} ${clock(a.at).replace(":00", "시")}쯤)`);
-  if ($("ring").hidden) { $("ring").hidden = false; if (navigator.vibrate) navigator.vibrate([200, 100, 200]); }
+// ---- Price calendar ----
+// Uses bars.D (about 600 days). month = year * 12 + month in Korean time; a day runs from 09:00 to 09:00
+let monthAt = null, dayAt = 0;
+const monthOf = t => kst(t).getUTCFullYear() * 12 + kst(t).getUTCMonth();
+// Drops alerts stored by the page before 2026-12-27
+localStorage.removeItem("xrp-brief-alerts");
+function drawMonth() {
+  if (here !== "month" || bars.D.length < 2) return;
+  const list = bars.D, first = monthOf(list[1].t), last = monthOf(list[list.length - 1].t), month = monthAt === null ? last : Math.max(first, Math.min(last, monthAt));
+  const days = list.map((c, i) => ({ ...c, rate: i ? (c.close / list[i - 1].close - 1) * 100 : 0 })).filter((c, i) => i && monthOf(c.t) === month);
+  setText("monthName", `${Math.floor(month / 12)}년 ${month % 12 + 1}월`);
+  $("monthPrev").disabled = month <= first; $("monthNext").disabled = month >= last;
+  const before = list[list.findIndex(c => c.t === days[0].t) - 1].close, whole = (days[days.length - 1].close / before - 1) * 100, count = f => days.filter(c => f(Number(c.rate.toFixed(1)))).length;
+  setText("monthSum", `오른 날 ${count(n => n > 0)}일, 내린 날 ${count(n => n < 0)}일, 한 달 동안 ${pct(whole)}`);
+  const start = Date.UTC(Math.floor(month / 12), month % 12, 1), size = new Date(Date.UTC(Math.floor(month / 12), month % 12 + 1, 0)).getUTCDate();
+  const html = [..."일월화수목금토"].map(d => `<i>${d}</i>`).join("") + "<span></span>".repeat(new Date(start).getUTCDay()) + Array.from({ length: size }, (_, i) => {
+    const c = days.find(d => d.t === start + i * DAY), rate = c && Number(c.rate.toFixed(1));
+    if (!c) return `<span>${i + 1}</span>`;
+    return `<button data-day="${c.t}" aria-pressed="${c.t === dayAt}" class="${rate > 0 ? "rise" : rate < 0 ? "fall" : ""}" style="--deep: ${(.14 + Math.min(1, Math.abs(rate) / 8) * .5).toFixed(2)}" aria-label="${dayText(c.t)} ${pct(rate)}"><i>${i + 1}</i><b>${rate > 0 ? "+" : ""}${rate.toFixed(1)}</b></button>`;
+  }).join("");
+  if ($("monthDays").dataset.shown !== html) $("monthDays").innerHTML = $("monthDays").dataset.shown = html;
+  const day = days.find(c => c.t === dayAt), live = dayAt === list[list.length - 1].t;
+  $("monthDay").hidden = !day;
+  if (day) $("monthDay").innerHTML = [[dayText(day.t) + (live ? " (오늘)" : ""), pct(day.rate, 2)], [live ? "지금 가격" : "마감 가격", one(day.close) + "원"], ["시작 가격", one(day.open) + "원"], ["최고 가격", one(day.high) + "원"], ["최저 가격", one(day.low) + "원"]].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
 }
-document.querySelector("#ring button").onclick = () => { rung.shift(); $("ring").hidden = true; checkAlerts(); draw(); };
-function drawAlerts() {
-  const open = alerts.filter(a => !a.done), price = present();
-  setText("alertCount", open.length ? `${open.length}개 켜짐` : "정한 가격에 알려주기");
-  if (here !== "alert") return;
-  const target = aim || Math.round(price);
-  setText("aim", price ? num(target) + "원" : "가격을 받는 중");
-  setText("aimRate", price ? `지금 ${one(price)}원보다 ${target === price ? "같은 가격" : pct((target / price - 1) * 100)}`.replace("원보다 같은", "원과 같은") : "");
-  $("alertOn").disabled = !price || target === price || open.length >= MOST;
-  const html = alerts.slice().reverse().map((a, i) => `<li><span><b>${one(a.price)}원</b><span class="muted">${a.done ? `${dayText(a.at)}에 닿았습니다` : a.up ? "까지 오르면 알려줍니다" : "까지 내리면 알려줍니다"}</span></span><button data-off="${alerts.length - 1 - i}">${a.done ? "지우기" : "끄기"}</button></li>`).join("");
-  if ($("alerts").dataset.shown !== html) $("alerts").innerHTML = $("alerts").dataset.shown = html;
-}
-document.querySelectorAll("[data-rate]").forEach(b => b.onclick = () => { aim = Math.max(1, Math.round(present() * (1 + b.dataset.rate / 100))); setText("alertNote", ""); draw(); });
-document.querySelectorAll("[data-step]").forEach(b => b.onclick = () => { aim = Math.max(1, (aim || Math.round(present())) + Number(b.dataset.step)); setText("alertNote", ""); draw(); });
-$("alertOn").onclick = () => {
-  const last = bars.H1[bars.H1.length - 1], price = present(), target = aim || Math.round(price), up = target > price;
-  if (alerts.some(a => !a.done && a.price === target)) { setText("alertNote", "이미 있는 알림입니다."); return; }
-  alerts = alerts.filter(a => !a.done).concat({ price: target, up, made: Date.now(), edge: barStart(Date.now(), UNITS.H1) === last.t ? (up ? last.high : last.low) : price });
-  store.set("xrp-brief-alerts", alerts);
-  setText("alertNote", `${num(target)}원까지 ${up ? "오르면" : "내리면"} 알려드립니다.` + (alerts.length >= MOST ? ` 알림은 ${MOST}개까지 켤 수 있습니다.` : ""));
-  aim = 0;
-  draw();
-};
-$("alerts").onclick = e => { const i = e.target.dataset.off; if (i === undefined) return; alerts.splice(Number(i), 1); store.set("xrp-brief-alerts", alerts); setText("alertNote", ""); draw(); };
+[["monthPrev", -1], ["monthNext", 1]].forEach(([id, step]) => $(id).onclick = () => { monthAt = (monthAt === null ? monthOf(bars.D[bars.D.length - 1].t) : monthAt) + step; dayAt = 0; drawMonth(); });
+$("monthDays").onclick = e => { const b = e.target.closest("[data-day]"); if (!b) return; dayAt = Number(b.dataset.day) === dayAt ? 0 : Number(b.dataset.day); drawMonth(); };
 
 // ---- Targets ----
 // Researched 2026-12-27 from press coverage, not from the original reports. Short = mean of two articles; Long = lowest / middle / highest after dropping the two extremes
@@ -639,6 +659,32 @@ function drawTax() {
 document.querySelectorAll("[data-gain]").forEach(b => b.onclick = () => { gain = Number(b.dataset.gain); drawTax(); });
 drawTax();
 
+// ---- Settings ----
+// settings and applyLook() are defined in the small script in the head
+function drawSettings() {
+  document.querySelectorAll("[data-set]").forEach(b => b.setAttribute("aria-pressed", String(settings[b.dataset.set]) === b.dataset.value));
+  const built = document.querySelector("meta[name=build]").content.replace(/^(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)(\d\d)$/, "$1-$2-$3T$4:$5:$6Z"), when = t => isNaN(t) ? "" : `${dayText(t)} ${clock(t)}`;
+  setText("versions", `화면: ${when(Date.parse(built))}` + (brief ? `, 시장 요약: ${when(Date.parse(brief.at))}` : ""));
+}
+document.querySelectorAll("[data-set]").forEach(b => b.onclick = () => {
+  const { set, value } = b.dataset;
+  settings[set] = set === "size" ? Number(value) : value;
+  store.set("xrp-brief-settings", settings);
+  if (set === "unit") { unit = value; view.span = 0; view.hover = null; }
+  applyLook(); drawSettings(); draw();
+});
+$("checkNow").onclick = async () => {
+  setText("updateNote", "확인하는 중입니다.");
+  renew();
+  setText("updateNote", await check() ? "지금 화면과 요약이 가장 새것입니다." : "확인하지 못했습니다. 인터넷 연결을 확인해 주세요.");
+};
+let sure = 0;
+$("erase").onclick = () => {
+  if (Date.now() - sure > 5000) { sure = Date.now(); setText("erase", "한 번 더 누르면 지워집니다"); setTimeout(() => setText("erase", "모두 지우기"), 5000); return; }
+  Object.keys(localStorage).filter(k => k.startsWith("xrp-brief-") && k !== "xrp-brief-asked").forEach(k => localStorage.removeItem(k));
+  location.reload();
+};
+
 // iCalendar (RFC 5545): times in UTC, lines folded at 74 bytes
 function icsText() {
   const utc = ms => new Date(ms).toISOString().replace(/[-:]|\.\d{3}/g, "");
@@ -678,14 +724,17 @@ const FILES = "";
 let checkedAt = 0, hiddenAt = 0;
 async function check() {
   checkedAt = Date.now();
+  let reached = false;
   try {
     const m = await (await fetch(FILES + "market.json", { cache: "no-cache" })).json();
     if (goodMarket(m) && !(brief && Date.parse(m.at) <= Date.parse(brief.at))) { brief = m; store.set("xrp-brief-latest", m); }
+    reached = true;
   } catch {}
   if (!brief) setText("age", "요약을 받지 못했습니다. 인터넷 연결을 확인해 주세요.");
-  drawBrief();
+  drawBrief(); drawSettings();
+  return reached;
 }
-$("retry").onclick = $("daysRetry").onclick = () => { setText("age", "요약을 받는 중입니다."); setText("daysNote", "일정을 받는 중입니다."); check().then(() => setText("daysNote", "일정을 받지 못했습니다. 인터넷 연결을 확인해 주세요.")); };
+$("retry").onclick = () => { setText("age", "요약을 받는 중입니다."); check(); };
 async function renew() {
   try {
     const live = (await (await fetch(FILES + "version.json", { cache: "no-cache" })).json()).build, own = document.querySelector("meta[name=build]").content;
@@ -715,6 +764,7 @@ function start() {
   if (kept && Array.isArray(kept.bars) && kept.bars.length && kept.at <= Date.now()) { addHours(kept.at, kept.bars); if (Date.now() - kept.at < FRESH) hoursAt = kept.at; }
   if (goodMarket(old)) { brief = old; drawBrief(); }
   history.replaceState({ id: "home" }, "");
+  drawSettings();
   show("home");
   check(); loadPast(); tick(); setInterval(tick, 1000);
   const wait = () => { const passed = performance.now() - from; if (passed > 4000 || passed > 1400 && hoursAt) close(); else setTimeout(wait, 100); };
