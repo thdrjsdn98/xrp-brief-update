@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CMWkpFD1bOD2yOnKE7rGcUUB4vWeagDqXVWBhnMi7Zs=' 'sha256-SBIwDjDZiGKfpNUj4vlut9qexaTZib3DkT6xdnajMXg='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'self' https://api.upbit.com wss://api.upbit.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CMWkpFD1bOD2yOnKE7rGcUUB4vWeagDqXVWBhnMi7Zs=' 'sha256-V+u6oJ2mwT/gjxZFBaUAQOROCKvEPojJcYe68xrJY2k='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'self' https://api.upbit.com wss://api.upbit.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="20261228001051">
+<meta name="build" content="20261228010634">
 <meta name="theme-color" content="#211823">
 <meta property="og:title" content="XRP 시장 요약">
 <meta property="og:description" content="XRP 실시간 가격과 시장 요약, 볼 일정">
@@ -156,6 +156,7 @@ details p { padding-bottom: 12px; line-height: 1.65; }
 @keyframes introWave { to { stroke-dashoffset: 0; } } @keyframes introDot { to { transform: scale(1); } } @keyframes introEnd { to { opacity: 0; visibility: hidden; } }
 @media (max-height: 660px) { .top { padding-top: 8px; } .plot { flex-basis: 170px; min-height: 170px; } #price { font-size: 2.5rem; } .price { padding-top: 8px; } .spans { margin-top: 6px; } .spans div { padding: 3px 0; } .facts div { padding: 3px 0; } #tabs { height: 52px; margin-bottom: 8px; } #tabs button { height: 42px; } }
 @media (prefers-reduced-motion: reduce) { #intro { display: none; } * { animation: none !important; transition: none !important; } }
+#drop h2, #safe h2 { margin: 28px 0 0; } #safe h1 + h2 { margin-top: 10px; } .notes { margin-top: 6px; } .notes li { padding: 11px 0; border-top: 1px solid var(--line); } .notes li:first-child { border-top: 0; } .notes b { display: block; margin-bottom: 3px; } .notes .muted { font-size: .9375rem; line-height: 1.5; }
 </style>
 </head>
 <body>
@@ -182,6 +183,8 @@ details p { padding-bottom: 12px; line-height: 1.65; }
       <button data-open="brief" class="wide"><svg class="waves" viewBox="0 0 210 86" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M0 76.0C5 75.2 20 75.0 30 71.0C40 67.0 49 58.2 58 52.0C67 45.8 77 36.7 86 34.0C95 31.3 103 33.3 112 36.0C121 38.7 131 48.3 140 50.0C149 51.7 156 49.7 164 46.0C172 42.3 180 32.3 188 28.0C196 23.7 208 21.3 212 20.0M0 76.0C5 75.3 20 75.2 30 71.6C40 68.0 49 60.0 58 54.3C67 48.6 77 39.9 86 37.4C95 35.0 103 36.8 112 39.4C121 42.0 131 51.3 140 53.1C149 55.0 156 53.8 164 50.6C172 47.4 180 38.3 188 34.0C196 29.7 208 26.1 212 24.6M0 76.0C5 75.4 20 75.4 30 72.1C40 68.9 49 61.8 58 56.6C67 51.4 77 43.1 86 40.9C95 38.6 103 40.3 112 42.9C121 45.4 131 54.2 140 56.3C149 58.3 156 57.9 164 55.1C172 52.4 180 44.3 188 40.0C196 35.7 208 31.0 212 29.1M0 76.0C5 75.5 20 75.6 30 72.7C40 69.9 49 63.6 58 58.9C67 54.1 77 46.4 86 44.3C95 42.2 103 43.8 112 46.3C121 48.8 131 57.2 140 59.4C149 61.7 156 62.0 164 59.7C172 57.5 180 50.3 188 46.0C196 41.7 208 35.8 212 33.7M0 76.0C5 75.5 20 75.8 30 73.3C40 70.8 49 65.4 58 61.1C67 56.9 77 49.6 86 47.7C95 45.8 103 47.2 112 49.7C121 52.2 131 60.1 140 62.6C149 65.0 156 66.0 164 64.3C172 62.5 180 56.3 188 52.0C196 47.7 208 40.6 212 38.3M0 76.0C5 75.6 20 76.0 30 73.9C40 71.8 49 67.2 58 63.4C67 59.6 77 52.9 86 51.1C95 49.4 103 50.7 112 53.1C121 55.6 131 63.1 140 65.7C149 68.3 156 70.1 164 68.9C172 67.6 180 62.3 188 58.0C196 53.7 208 45.4 212 42.9M0 76.0C5 75.7 20 76.1 30 74.4C40 72.7 49 69.0 58 65.7C67 62.4 77 56.1 86 54.6C95 53.0 103 54.2 112 56.6C121 59.0 131 66.0 140 68.9C149 71.7 156 74.2 164 73.4C172 72.6 180 68.3 188 64.0C196 59.7 208 50.2 212 47.4M0 76.0C5 75.8 20 76.3 30 75.0C40 73.7 49 70.8 58 68.0C67 65.2 77 59.3 86 58.0C95 56.7 103 57.7 112 60.0C121 62.3 131 69.0 140 72.0C149 75.0 156 78.3 164 78.0C172 77.7 180 74.3 188 70.0C196 65.7 208 55.0 212 52.0"/><circle cx="136" cy="16" r="6"/></svg><svg class="next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><svg class="sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17H6zM9 8h6M9 12h6M9 16h3"/></svg><b>시장 요약</b><span id="nextDay" class="muted">매일 아침 새로 쓰는 정리</span></button>
       <button data-open="month"><svg class="next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><svg class="sign" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg><b>가격 달력</b><span class="muted">날마다 오르내린 정도</span></button>
       <button data-open="goal"><svg class="next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><svg class="sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4h12l-2.5 4L18 12H6"/></svg><b>목표 금액</b><span class="muted">단기와 2030년 전망</span></button>
+      <button data-open="drop"><svg class="next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><svg class="sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l5 6 4-3 7 9M20 12.5V18h-5.5"/></svg><b>하락 대비</b><span class="muted">과거에 떨어진 만큼</span></button>
+      <button data-open="safe"><svg class="next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><svg class="sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 21 19.5H3zM12 10v4.5M12 17h.01"/></svg><b>사기 예방</b><span class="muted">보내기 전에 볼 것</span></button>
       <button data-open="tax" class="row"><svg class="next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><svg class="sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-3-2-3 2-3-2-3 2zM9 8.5h6M9 12.5h6"/></svg><b>세금 계산</b><span class="muted">2029년 시행, 250만원 공제</span><span class="rate"><small>세율</small> 22%</span></button>
     </div>
   </section>
@@ -207,6 +210,48 @@ details p { padding-bottom: 12px; line-height: 1.65; }
     <div id="gains" class="chips three"></div>
     <dl id="taxRows" class="nums"></dl>
     <p class="muted">한 해 이익에서 250만원을 뺀 나머지의 22%입니다. 2029년 전에 산 코인은 2028년 12월 31일 가격과 실제 산 가격 중 큰 쪽을 산 가격으로 봅니다. 다른 코인의 이익은 합쳐서 계산되며, 법이 바뀌면 달라집니다. 참고로만 봐 주세요.</p>
+  </section>
+  <section id="drop" class="page" hidden>
+    <h1 class="sub"><button class="back" aria-label="뒤로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>하락 대비</h1>
+    <p>과거에 실제로 있었던 만큼 떨어지면 어떻게 되는지 봅니다. 앞으로 그렇게 된다는 예측은 아닙니다.</p>
+    <h2>100만원어치가 이만큼 떨어지면</h2>
+    <div id="falls" class="chips three"></div>
+    <dl id="fallRows" class="nums"></dl>
+    <h2>실제로 이런 일이 있었습니다</h2>
+    <p id="pastWait" class="muted">지난 가격을 받는 중입니다.</p>
+    <ul id="pastFalls" class="notes"></ul>
+    <h2>떨어지기 전에 정해 둘 것</h2>
+    <ul class="notes">
+      <li><b>없어도 생활에 문제없는 돈인지</b><span class="muted">곧 쓸 돈이나 빌린 돈이면 가장 쌀 때 팔아야 할 수 있습니다.</span></li>
+      <li><b>얼마까지 내려가면 어떻게 할지</b><span class="muted">떨어지는 날에는 차분하게 정하기 어렵습니다. 미리 적어 두고 그대로 합니다.</span></li>
+    </ul>
+    <p class="muted">2017년 9월 25일부터의 업비트 하루 마감 가격으로 계산합니다. 투자 권유가 아닙니다.</p>
+  </section>
+  <section id="safe" class="page" hidden>
+    <h1 class="sub"><button class="back" aria-label="뒤로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>사기 예방</h1>
+    <h2>XRP를 보내기 전에</h2>
+    <ul class="notes">
+      <li><b>태그를 꼭 넣기</b><span class="muted">거래소로 보낼 때는 주소와 함께 데스티네이션 태그라는 숫자가 필요합니다. 빠뜨리면 받는 사람 계정에 들어오지 않아 복구를 요청해야 하고, 못 찾을 수도 있습니다.</span></li>
+      <li><b>주소는 복사하고 맞춰 보기</b><span class="muted">앞뒤 몇 글자를 받는 곳의 화면과 비교합니다. 문자로 온 주소나 지난 전송 기록의 비슷한 주소를 그대로 쓰지 않습니다.</span></li>
+      <li><b>네트워크가 같은지 보기</b><span class="muted">보내는 곳과 받는 곳이 같은 네트워크인지 확인합니다. 이름이 XRP여도 네트워크가 다르면 사라질 수 있습니다.</span></li>
+      <li><b>조금만 먼저 보내기</b><span class="muted">코인 전송은 취소할 수 없습니다. 처음 보내는 곳이면 적은 양을 보내 도착한 것을 본 뒤에 나머지를 보냅니다.</span></li>
+    </ul>
+    <h2>이런 말이 나오면 사기</h2>
+    <ul class="notes">
+      <li><b>복구 문구나 인증번호를 알려 달라</b><span class="muted">지갑의 복구 문구, 비밀번호, 인증번호는 고객센터 직원에게도 알려 줄 일이 없습니다. 묻는 사람은 모두 사기입니다.</span></li>
+      <li><b>XRP를 보내면 두 배로 돌려준다</b><span class="muted">리플은 회사도 임원도 XRP를 보내 달라고 하지 않는다고 밝혔습니다. 대표의 얼굴과 목소리를 합성한 영상이 많습니다.</span></li>
+      <li><b>원금 보장, 확실한 수익, 상장 정보</b><span class="muted">단체 대화방의 추천이나 대신 투자해 주겠다는 말도 같습니다. 수익을 보장할 수 있는 사람은 없습니다.</span></li>
+      <li><b>찾으려면 세금이나 수수료를 먼저 내라</b><span class="muted">가짜 거래소가 쓰는 말입니다. 돈을 더 보내도 돌려주지 않습니다.</span></li>
+      <li><b>지갑을 연결하면 무료 코인을 준다</b><span class="muted">가짜 사이트에 연결하고 승인하면 지갑이 털릴 수 있습니다. 모르는 링크는 열지 않습니다.</span></li>
+    </ul>
+    <h2>당했다면 바로</h2>
+    <ul class="notes">
+      <li><b>거래소에 먼저 알리기</b><span class="muted">고객센터에 피해를 알리고 지급정지를 요청합니다. 코인이 거래소에 남아 있을 때 막아야 돌려받을 길이 있고, 개인 지갑으로 빠져나가면 어렵습니다.</span></li>
+      <li><b>112에 신고하기</b><span class="muted">경찰청 사이버범죄 신고시스템(ECRM)에서도 접수할 수 있습니다. 투자 사기 상담은 금융감독원 1332입니다.</span></li>
+      <li><b>증거 남기기</b><span class="muted">대화 내용, 보낸 주소, 거래 번호(TXID), 이체 내역을 지우지 말고 저장합니다.</span></li>
+      <li><b>찾아 주겠다는 사람 조심하기</b><span class="muted">피해금을 찾아 준다며 수수료를 달라는 것도 사기입니다.</span></li>
+    </ul>
+    <p class="muted">2026년 12월 28일에 확인한 내용입니다. 신고 방법과 번호는 바뀔 수 있습니다.</p>
   </section>
   <section id="brief" class="page" hidden>
     <h1 class="sub"><button class="back" aria-label="뒤로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>시장 요약</h1>
@@ -394,7 +439,7 @@ function draw() {
   const put = (id, text) => { if (!text) return putMissing(id); setText(id, text); $(id).className = ""; };
   put("high", day && one(day.high) + "원"); put("low", day && one(day.low) + "원"); put("btc", bitcoin && num(bitcoin / 1e4) + "만원");
   putChange("btc30", changeOf("BTC", 30));
-  drawMonth(); drawGoal();
+  drawMonth(); drawGoal(); drawDrop();
   if (!$("home").hidden) drawChart(bars[unit]);
 }
 
@@ -582,8 +627,8 @@ function drawBrief() {
   setText("nextDay", coming.length ? `다음 볼 날짜: ${dayText(Date.parse(coming[0][0] + "T00:00:00+09:00"))} ${coming[0][2]}` : "매일 아침 새로 쓰는 정리");
 }
 $("allDates").onclick = () => { everyDate = !everyDate; drawBrief(); if (!everyDate) $("datesTitle").scrollIntoView(); };
-// One history entry below home at most two deep: home > tool > brief/month/goal/tax
-const TABS = ["home", "tool", "set"], TOOLS = ["brief", "month", "goal", "tax"];
+// One history entry below home at most two deep: home > tool > one of TOOLS
+const TABS = ["home", "tool", "set"], TOOLS = ["brief", "month", "goal", "drop", "safe", "tax"];
 let here = "home";
 function show(id) {
   here = id;
@@ -656,6 +701,43 @@ function drawGoal() {
   $("lookSources").innerHTML = data.sources.map(([name, value]) => `<li><span>${plainText(name)}</span><b>${plainText(value)}</b></li>`).join("");
 }
 document.querySelectorAll("[data-look]").forEach(b => b.onclick = () => { look = b.dataset.look; draw(); });
+
+// ---- Preparing for a fall ----
+// Past figures need listed.json (bars.D back to LISTED). Closes only, so intraday lows were deeper. Days start at 09:00 KST
+const FALLS = [30, 50, 96];
+let fall = FALLS[0];
+function pastFalls() {
+  const list = bars.D.slice(0, -1), last = list[list.length - 1], at = c => `${monthText(c.t)} ${kst(c.t).getUTCDate()}일`;
+  let peak = list[0], worst = null, open = null, day = 0, dayAt = null, week = 0, weekAt = null, lost = 0, tries = 0;
+  list.forEach((c, i) => {
+    if (c.close > peak.close) { if (open && worst === open) worst.back = c; peak = c; open = null; }
+    const rate = c.close / peak.close - 1;
+    if (!open || rate < open.rate) { const next = open || { from: peak }; next.rate = rate; next.to = c; open = next; }
+    if (!worst || open.rate < worst.rate) worst = open;
+    if (i && c.close / list[i - 1].close - 1 < day) { day = c.close / list[i - 1].close - 1; dayAt = c; }
+    if (i > 6 && c.close / list[i - 7].close - 1 < week) { week = c.close / list[i - 7].close - 1; weekAt = c; }
+    if (list[i + 365]) { tries++; if (list[i + 365].close < c.close) lost++; }
+  });
+  const down = r => Math.round(-r * 100) + "%", now = present() || last.close;
+  return [
+    [`최고점에서 ${down(worst.rate)} 하락`, `${monthText(worst.from.t)} ${one(worst.from.close)}원에서 ${monthText(worst.to.t)} ${one(worst.to.close)}원까지 내렸습니다. ` + (worst.back ? `${one(worst.from.close)}원을 다시 넘은 것은 ${monthText(worst.back.t)}입니다.` : "아직 그 가격을 다시 넘지 못했습니다.")],
+    [`하루에 ${down(day)} 하락`, `${at(dayAt)}입니다. ${monthText(weekAt.t)}에는 1주일 동안 ${down(week)} 내렸습니다.`],
+    ["1년을 들고 있어도 손해일 수 있음", `상장 뒤 아무 날에나 사서 1년을 들고 있었다면, 손해인 날이 ${Math.round(lost / tries * 100)}%였습니다.`],
+    [now < peak.close ? `지금은 최고점보다 ${down(now / peak.close - 1)} 낮음` : "지금은 예전 최고점보다 높음", `가장 높았던 마감 가격은 ${at(peak)}의 ${one(peak.close)}원입니다.`],
+  ];
+}
+function drawDrop() {
+  if (here !== "drop") return;
+  const left = 100 - fall, back = Math.round((100 / left - 1) * 100), price = present();
+  const fill = (id, html) => { if ($(id).dataset.shown !== html) $(id).innerHTML = $(id).dataset.shown = html; };
+  fill("falls", FALLS.map(n => `<button data-fall="${n}" aria-pressed="${n === fall}">${n === 50 ? "반 토막" : n === 96 ? "2018년처럼" : n + "%"}</button>`).join(""));
+  fill("fallRows", [["떨어진 폭", `-${fall}%`], ...price ? [["1XRP 가격", one(Math.round(price * left / 100)) + "원"]] : [], ["100만원은", left + "만원"], ["지금 값으로 돌아오려면", `+${num(back)}% 올라야 합니다`]].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join(""));
+  const ready = bars.D.length > 0 && bars.D[0].t === LISTED;
+  $("pastWait").hidden = ready;
+  if (!ready) return;
+  fill("pastFalls", pastFalls().map(([title, text]) => `<li><b>${title}</b><span class="muted">${text}</span></li>`).join(""));
+}
+$("falls").onclick = e => { const b = e.target.closest("[data-fall]"); if (b) { fall = Number(b.dataset.fall); drawDrop(); } };
 
 // ---- Tax ----
 // Korean law as of December 2026: from 2029-01-01, 22 % (local tax included) of the yearly gain above 2.5 million won
@@ -765,13 +847,13 @@ addEventListener("pointerdown", () => used = true);
 // listed.json is made by tools/make_listed.py; layer time 1 = oldest, so newer sources win. After a failure the next opening tries again
 let listed = 0;
 async function loadListed() {
-  if (listed || here !== "month" && !["D", "W", "M"].includes(unit)) return;
+  if (listed || !["month", "drop"].includes(here) && !["D", "W", "M"].includes(unit)) return;
   listed = 1;
   try {
     const p = await (await fetch(FILES + "listed.json", { cache: "no-cache" })).json();
     addLayer(1, { D: p.D.map((d, i) => d && { t: p.from * 1000 + i * DAY, open: d[0], high: d[1], low: d[2], close: d[3], volume: d[4] }).filter(Boolean) });
     if (unit === "M") view.span = 0;
-  } catch { listed = 0; }
+  } catch { listed = 0; setText("pastWait", "지난 가격을 받지 못했습니다. 이 화면을 다시 열어 주세요."); }
   draw();
 }
 async function loadPast() {
