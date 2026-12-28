@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/5FhmxxpgRG+dn/Ur78ybVP6JqZQcwBH5Euegs9Ivc8=' 'sha256-oZlv4KMQswNS8sA3Hnad3vUrFzWvCQJWJZI0o/izjyA='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'self' https://api.upbit.com wss://api.upbit.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CMWkpFD1bOD2yOnKE7rGcUUB4vWeagDqXVWBhnMi7Zs=' 'sha256-SBIwDjDZiGKfpNUj4vlut9qexaTZib3DkT6xdnajMXg='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'self' https://api.upbit.com wss://api.upbit.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="20261227140222">
+<meta name="build" content="20261228001051">
 <meta name="theme-color" content="#211823">
 <meta property="og:title" content="XRP 시장 요약">
 <meta property="og:description" content="XRP 실시간 가격과 시장 요약, 볼 일정">
@@ -22,7 +22,7 @@ try {
   const kept = JSON.parse(localStorage.getItem("xrp-brief-settings")) || {};
   if (["auto", "day", "night"].includes(kept.mode)) settings.mode = kept.mode;
   if ([100, 112, 125].includes(kept.size)) settings.size = kept.size;
-  if (["H1", "H4", "D", "W"].includes(kept.unit)) settings.unit = kept.unit;
+  if (["H1", "H4", "D", "W", "M"].includes(kept.unit)) settings.unit = kept.unit;
 } catch {}
 function applyLook() {
   const day = settings.mode === "day" || settings.mode === "auto" && light.matches, root = document.documentElement;
@@ -123,6 +123,7 @@ details p { padding-bottom: 12px; line-height: 1.65; }
 #dates { margin-top: 12px; }
 #dates li { padding: 13px 0 14px; border-top: 1px solid var(--line); }
 .day { display: flex; justify-content: space-between; align-items: flex-start; } .day b { font-size: 1.0625rem; } .day span { flex: none; margin-left: 12px; padding: 0 10px; border-radius: 9px; font-size: .9375rem; font-weight: 700; line-height: 26px; color: var(--mark); background: var(--mark-soft); }
+.day em { font-style: normal; font-size: .9375rem; display: inline-block; color: var(--ink-2); } .day em.up { color: var(--up); } .day em.down { color: var(--down); }
 .way { display: flex; align-items: baseline; margin-top: 8px; font-size: .9375rem; line-height: 1.45; }
 .way i { flex: none; font-style: normal; font-size: .8125rem; font-weight: 700; line-height: 22px; padding: 0 9px; margin-right: 10px; border-radius: 7px; }
 .way .good { color: var(--up); background: var(--up-soft); } .way .bad { color: var(--down); background: var(--down-soft); }
@@ -170,7 +171,7 @@ details p { padding-bottom: 12px; line-height: 1.65; }
       <div id="chart" tabindex="0" role="img" aria-label="XRP 가격 그래프. 좌우 화살표로 봉을 고르고, 더하기와 빼기 키로 확대하거나 축소합니다."><svg></svg><div id="tip" hidden></div></div>
       <button id="toNow" hidden>지금으로</button>
     </div>
-    <div class="views" role="group" aria-label="봉 하나의 길이"><button data-unit="H1">1시간</button><button data-unit="H4">4시간</button><button data-unit="D">일</button><button data-unit="W">주</button></div>
+    <div class="views" role="group" aria-label="봉 하나의 길이"><button data-unit="H1">1시간</button><button data-unit="H4">4시간</button><button data-unit="D">일</button><button data-unit="W">주</button><button data-unit="M">전체</button></div>
     <div class="price"><p id="price">-</p><p><b id="today"></b><span id="since" class="muted"></span></p></div>
     <dl class="spans"><div><dt>7일</dt><dd id="d7">-</dd></div><div><dt>30일</dt><dd id="d30">-</dd></div><div><dt>90일</dt><dd id="d90">-</dd></div></dl>
     <dl class="facts"><div><dt id="highName">오늘 최고</dt><dd id="high">-</dd></div><div><dt id="lowName">오늘 최저</dt><dd id="low">-</dd></div><div><dt>비트코인</dt><dd id="btc">-</dd></div><div><dt>비트코인 30일</dt><dd id="btc30">-</dd></div></dl>
@@ -214,7 +215,7 @@ details p { padding-bottom: 12px; line-height: 1.65; }
     <p id="sum"></p>
     <ul id="signals" class="signals"></ul>
     <h2 id="datesTitle" hidden>볼 날짜</h2>
-    <p id="datesHint" class="muted" hidden>한국 시간입니다. 호재와 악재는 결과가 그렇게 나왔을 때의 이야기입니다.</p>
+    <p id="datesHint" class="muted" hidden>한국 시간입니다. 호재와 악재는 결과가 그렇게 나왔을 때의 이야기입니다. 제목 옆 괄호는 지금까지 나온 전망으로 본 가능성이라 틀릴 수 있고, 근거를 찾지 못한 일정에는 없습니다.</p>
     <ul id="dates"></ul>
     <button id="allDates" class="plain" hidden></button>
     <button id="calendar" class="plain" hidden>폰 달력에 넣기</button>
@@ -233,7 +234,8 @@ details p { padding-bottom: 12px; line-height: 1.65; }
     <h2>글자 크기</h2>
     <div class="views flat" role="group" aria-label="글자 크기"><button data-set="size" data-value="100">보통</button><button data-set="size" data-value="112">크게</button><button data-set="size" data-value="125">더 크게</button></div>
     <h2>처음 보이는 차트</h2>
-    <div class="views flat" role="group" aria-label="처음 보이는 차트"><button data-set="unit" data-value="H1">1시간</button><button data-set="unit" data-value="H4">4시간</button><button data-set="unit" data-value="D">일</button><button data-set="unit" data-value="W">주</button></div>
+    <div class="views flat" role="group" aria-label="처음 보이는 차트"><button data-set="unit" data-value="H1">1시간</button><button data-set="unit" data-value="H4">4시간</button><button data-set="unit" data-value="D">일</button><button data-set="unit" data-value="W">주</button><button data-set="unit" data-value="M">전체</button></div>
+    <p class="muted">전체는 업비트 상장일인 2017년 9월 25일부터를 한 달에 한 봉으로 보여줍니다. 일과 주도 옆으로 밀면 상장일까지 볼 수 있습니다.</p>
     <h2>업데이트</h2>
     <p id="versions" class="muted"></p>
     <button id="checkNow" class="plain">지금 확인</button>
@@ -256,14 +258,16 @@ const plainText = t => String(t).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0)
 const num = (n, digits = 0) => n.toLocaleString("ko-KR", { maximumFractionDigits: digits }), one = n => num(n, 1);
 const pct = (n, digits = 1) => (n > 0 ? "+" : "") + n.toFixed(digits) + "%", tone = n => n > 0 ? "up" : n < 0 ? "down" : "";
 const kst = t => new Date(t + 9 * HOUR), koreanDay = t => Math.floor((t + 9 * HOUR) / DAY), two = n => String(n).padStart(2, "0");
+const yearText = t => kst(t).getUTCFullYear() === kst(Date.now()).getUTCFullYear() ? "" : kst(t).getUTCFullYear() + "년 ", monthText = t => `${kst(t).getUTCFullYear()}년 ${kst(t).getUTCMonth() + 1}월`;
 const dayText = t => (kst(t).getUTCMonth() + 1) + "월 " + kst(t).getUTCDate() + "일", clock = t => { const h = kst(t).getUTCHours(); return (h < 12 ? "오전 " : "오후 ") + (h % 12 || 12) + ":" + two(kst(t).getUTCMinutes()); };
 const short = n => n >= 1e8 ? one(n / 1e8) + "억" : n >= 1e7 ? num(n / 1e4) + "만" : n >= 1e4 ? one(n / 1e4) + "만" : num(n);
 
 // ---- Candles ----
 // One candle = { t, open, high, low, close, volume }, t = start in ms. Days start at 09:00 KST, weeks on Monday, as on Upbit
-const UNITS = { H1: { ms: HOUR }, H4: { ms: 4 * HOUR }, D: { ms: DAY }, W: { ms: 7 * DAY, shift: 4 * DAY } };
-const barStart = (t, { ms, shift = 0 }) => Math.floor((t - shift) / ms) * ms + shift;
-const bars = { H1: [], H4: [], D: [], W: [] };
+const UNITS = { H1: { ms: HOUR }, H4: { ms: 4 * HOUR }, D: { ms: DAY }, W: { ms: 7 * DAY, shift: 4 * DAY }, M: { ms: 30 * DAY, month: true } };
+// M.ms is only used for spacing the time axis; a month starts on the 1st at 09:00 KST, as on Upbit
+const barStart = (t, { ms, shift = 0, month }) => month ? Date.UTC(new Date(t).getUTCFullYear(), new Date(t).getUTCMonth()) : Math.floor((t - shift) / ms) * ms + shift;
+const LISTED = Date.UTC(2017, 8, 25), bars = { H1: [], H4: [], D: [], W: [], M: [] };
 let layers = [], btcDays = {}, bitcoin = 0, unit = settings.unit, socketLive = false, priceAt = 0;
 const join = (old, fresh) => { const m = new Map(old.map(c => [c.t, c])); fresh.forEach(c => m.set(c.t, c)); return [...m.values()].sort((a, b) => a.t - b.t); };
 function group(list, u) {
@@ -275,12 +279,12 @@ function group(list, u) {
   });
   return out;
 }
-const whole = (list, u) => list.length ? group(list, u).filter(c => c.t >= list[0].t) : [];
+const whole = (list, u) => list.length ? group(list, u).filter(c => c.t >= list[0].t || list[0].t === LISTED) : [];
 // Layers: file published with the page, copy in localStorage, answers of Upbit. at = when the data was taken
 function addLayer(at, part) {
   layers = layers.concat({ at, ...part }).sort((a, b) => a.at - b.at);
   ["H1", "H4", "D"].forEach(id => bars[id] = layers.reduce((all, l) => join(all, l[id] || []), []));
-  bars.W = whole(bars.D, UNITS.W);
+  bars.W = whole(bars.D, UNITS.W); bars.M = whole(bars.D, UNITS.M);
   priceAt = Math.max(priceAt, at);
 }
 const addHours = (at, hours) => addLayer(at, { H1: hours, H4: whole(hours, UNITS.H4), D: whole(hours, UNITS.D) });
@@ -350,7 +354,7 @@ function tick() {
   const now = Date.now(), asked = store.get("xrp-brief-asked") || 0;
   if (socket && now - heardAt > MIN) { drop(); dirty = true; }
   if (brief && koreanDay(now) !== drawnDay) { drawBrief(); check(); }
-  if (Math.abs(now - checkedAt) > 30 * MIN) { renew(); check(); }
+  if (Math.abs(now - checkedAt) > 30 * MIN && Math.abs(now - triedAt) > 20000) lookForNew();
   if (dirty || now - drawnAt > 20000) { dirty = false; draw(); }
   if (now - asked < GAP + extra && now >= asked) return;
   // 429 was seen three times in a row on 2026-12-27; the cause is not known. extra = 0 again after any success
@@ -398,7 +402,7 @@ function draw() {
 // view keeps the last drawn geometry; zoom and pan limits depend on it
 const AVERAGES = [5, 10, 20, 60, 120], AHEAD = 2, view = { plot: 300, total: 0, span: 0, right: -AHEAD, hover: null };
 function limitView() {
-  view.span = Math.max(10, Math.min(view.span, view.plot, Math.max(12, view.total + 4)));
+  view.span = Math.max(10, Math.min(view.span, view.plot * 2, Math.max(12, view.total + 4)));
   view.right = Math.max(-view.span / 2, Math.min(view.right, Math.max(-AHEAD, view.total - view.span)));
 }
 function zoom(factor, px) {
@@ -419,11 +423,11 @@ function averageOf(list, count, from, to, key) {
 }
 const STEPS = [2, 3, 6, 12].map(h => h * HOUR).concat([1, 2, 7, 14].map(d => d * DAY));
 function timeAxis(ms, gap) {
-  const month = t => kst(t).getUTCFullYear() * 12 + kst(t).getUTCMonth(), step = STEPS.find(v => v >= ms && v / ms * gap >= 72), months = [1, 2, 3, 6, 12].find(n => n * 30 * DAY / ms * gap >= 64) || 12;
+  const month = t => kst(t).getUTCFullYear() * 12 + kst(t).getUTCMonth(), step = STEPS.find(v => v >= ms && v / ms * gap >= 72), months = [1, 2, 3, 6, 12, 24, 36].find(n => n * 30 * DAY / ms * gap >= (n < 12 ? 64 : 44)) || 60;
   return {
     group: step ? t => Math.floor((t + 9 * HOUR - (step >= 7 * DAY ? 4 * DAY : 0)) / step) : t => Math.floor(month(t) / months),
-    major: !step ? t => kst(t).getUTCFullYear() : step >= DAY ? month : koreanDay,
-    text: t => !step ? (kst(t).getUTCMonth() ? "" : kst(t).getUTCFullYear() + "년 ") + (kst(t).getUTCMonth() + 1) + "월" : step >= DAY ? dayText(t) : kst(t).getUTCDate() + "일 " + two(kst(t).getUTCHours()) + ":00",
+    major: !step ? t => months < 12 ? kst(t).getUTCFullYear() : 0 : step >= DAY ? month : koreanDay,
+    text: t => !step ? months < 12 ? (kst(t).getUTCMonth() ? "" : kst(t).getUTCFullYear() + "년 ") + (kst(t).getUTCMonth() + 1) + "월" : kst(t).getUTCFullYear() + "년" : step >= DAY ? dayText(t) : kst(t).getUTCDate() + "일 " + two(kst(t).getUTCHours()) + ":00",
   };
 }
 function drawChart(list) {
@@ -433,7 +437,7 @@ function drawChart(list) {
   view.plot = P;
   if (view.tail && view.unit === unit && view.right > 0) view.right += list.filter(c => c.t > view.tail).length;
   view.tail = list[end].t; view.unit = unit; view.total = list.length;
-  if (!view.span) { view.span = P > 500 ? 90 : 44; view.right = -AHEAD; }
+  if (!view.span) { view.span = unit === "M" ? list.length + AHEAD + 1 : P > 500 ? 90 : 44; view.right = -AHEAD; }
   limitView();
   const gap = P / view.span, x = i => P - (end - i - view.right + .5) * gap;
   const a = Math.max(0, Math.ceil(end - view.right - view.span)), to = Math.min(end, Math.floor(end - view.right)), seen = list.slice(a, to + 1);
@@ -481,7 +485,7 @@ function drawChart(list) {
   if (shown) {
     const c = list[picked], px = x(picked), before = picked ? list[picked - 1].close : c.open, rate = (c.close / before - 1) * 100;
     svg += `<path d="M${f(px)} ${T}V${T + M}M${f(px)} ${VT}V${H}M0 ${f(y(c.close))}H${P}" stroke="var(--ink-2)" stroke-dasharray="3 3"/>` + tag(y(c.close), one(c.close), "var(--pick)", "white");
-    $("tip").innerHTML = `<b>${dayText(c.t)}${UNITS[unit].ms < DAY ? " " + clock(c.t) : unit === "W" ? "부터 1주" : ""}</b><br>시작 <b>${one(c.open)}</b> 마감 <b>${one(c.close)}</b><br>최고 <b>${one(c.high)}</b> 최저 <b>${one(c.low)}</b><br>앞 봉보다 <b class="${tone(rate)}">${pct(rate, 2)}</b><br>거래량 <b>${short(c.volume)}</b>`;
+    $("tip").innerHTML = `<b>${unit === "M" ? monthText(c.t) : yearText(c.t) + dayText(c.t)}${UNITS[unit].ms < DAY ? " " + clock(c.t) : unit === "W" ? "부터 1주" : ""}</b><br>시작 <b>${one(c.open)}</b> 마감 <b>${one(c.close)}</b><br>최고 <b>${one(c.high)}</b> 최저 <b>${one(c.low)}</b><br>앞 봉보다 <b class="${tone(rate)}">${pct(rate, 2)}</b><br>거래량 <b>${short(c.volume)}</b>`;
     $("tip").style.left = (px > P / 2 ? 8 : P - $("tip").offsetWidth - 8) + "px";
   }
   const el = box.firstChild;
@@ -528,7 +532,7 @@ function setupChart() {
     if (z) zoom(z, view.plot);
   };
   $("toNow").onclick = () => { view.right = -AHEAD; draw(); };
-  document.querySelectorAll("[data-unit]").forEach(b => b.onclick = () => { unit = b.dataset.unit; view.span = 0; view.hover = null; draw(); });
+  document.querySelectorAll("[data-unit]").forEach(b => b.onclick = () => { unit = b.dataset.unit; view.span = 0; view.hover = null; draw(); loadListed(); });
   addEventListener("resize", draw);
 }
 
@@ -548,12 +552,12 @@ function goodMarket(m) {
     && (m.hike === null || !!m.hike && textUpTo(m.hike.text, 40) && between(m.hike.pct, 0, 100) && textUpTo(m.hike.on, 30))
     && (m.escrow === null || !!m.escrow && textUpTo(m.escrow.on, 20) && between(m.escrow.freed, .1, 100) && between(m.escrow.locked, 0, m.escrow.freed))
     && textUpTo(m.sum, 200)
-    && Array.isArray(m.dates) && m.dates.length <= 40 && m.dates.every(d => Array.isArray(d) && /^\d{4}-\d\d-\d\d$/.test(d[0]) && !isNaN(Date.parse(d[0])) && /^(\d\d:\d\d)?$/.test(d[1]) && textUpTo(d[2], 30) && textUpTo(d[3], 80, 0))
+    && Array.isArray(m.dates) && m.dates.length <= 40 && m.dates.every(d => Array.isArray(d) && /^\d{4}-\d\d-\d\d$/.test(d[0]) && !isNaN(Date.parse(d[0])) && /^(\d\d:\d\d)?$/.test(d[1]) && textUpTo(d[2], 30) && textUpTo(d[3], 80, 0) && (d[4] === undefined || Array.isArray(d[4]) && ["up", "down", "even"].includes(d[4][0]) && textUpTo(d[4][1], 16) && textUpTo(d[4][2], 60)))
     && Array.isArray(m.parts) && m.parts.length > 0 && m.parts.length <= 8 && m.parts.every(x => Array.isArray(x) && textUpTo(x[0], 20) && textUpTo(x[1], 400) && textUpTo(x[2], 100));
 }
 const comingDates = () => brief.dates.filter(([d]) => koreanDay(Date.parse(d + "T00:00:00+09:00")) >= koreanDay(Date.now()));
 function drawBrief() {
-  $("retry").hidden = !!brief || !checkedAt;
+  $("retry").hidden = !!brief || !triedAt;
   ["datesTitle", "datesHint", "numsTitle", "partsTitle"].forEach(id => $(id).hidden = !brief);
   drawnDay = koreanDay(Date.now());
   if (!brief) return;
@@ -567,10 +571,10 @@ function drawBrief() {
   $("nums").innerHTML = rows.map(([k, v, note]) => `<div><dt>${plainText(k)}${note ? `<span class="muted">${plainText(note)}</span>` : ""}</dt><dd>${plainText(v)}</dd></div>`).join("");
   $("parts").innerHTML = brief.parts.map(([title, text, from], i) => `<details${i ? "" : " open"}><summary>${plainText(title)}</summary><p>${plainText(text)}</p><p class="muted">출처: ${plainText(from)}</p></details>`).join("");
   const coming = comingDates();
-  $("dates").innerHTML = (everyDate ? coming : coming.slice(0, SHORT)).map(([d, time, title, why]) => {
+  $("dates").innerHTML = (everyDate ? coming : coming.slice(0, SHORT)).map(([d, time, title, why, lean]) => {
     const t = Date.parse(d + "T00:00:00+09:00"), left = koreanDay(t) - today, ways = /^호재: (.+?) \/ 악재: (.+?)(?:\. (.+))?$/.exec(why);
-    return `<li><div class="day"><b>${plainText(title)}</b><span>${left === 0 ? "오늘" : left === 1 ? "내일" : left + "일 뒤"}</span></div><div class="muted">${dayText(t)} ${"일월화수목금토"[kst(t).getUTCDay()]}요일${time ? " " + clock(Date.parse(`${d}T${time}:00+09:00`)) : ""}</div>`
-      + (ways ? `<div class="way"><i class="good">호재</i>${plainText(ways[1])}</div><div class="way"><i class="bad">악재</i>${plainText(ways[2])}</div>` + (ways[3] ? `<p class="muted">${plainText(ways[3])}</p>` : "") : why ? `<p>${plainText(why)}</p>` : "") + "</li>";
+    return `<li><div class="day"><b>${plainText(title)}${lean ? ` <em class="${lean[0]}">(${plainText(lean[1])})</em>` : ""}</b><span>${left === 0 ? "오늘" : left === 1 ? "내일" : left + "일 뒤"}</span></div><div class="muted">${dayText(t)} ${"일월화수목금토"[kst(t).getUTCDay()]}요일${time ? " " + clock(Date.parse(`${d}T${time}:00+09:00`)) : ""}</div>`
+      + (ways ? `<div class="way"><i class="good">호재</i>${plainText(ways[1])}</div><div class="way"><i class="bad">악재</i>${plainText(ways[2])}</div>` + (ways[3] ? `<p class="muted">${plainText(ways[3])}</p>` : "") : why ? `<p>${plainText(why)}</p>` : "") + (lean ? `<p class="muted">근거: ${plainText(lean[2])}</p>` : "") + "</li>";
   }).join("") || "<li>새 일정을 기다리는 중입니다.</li>";
   $("allDates").hidden = coming.length <= SHORT;
   setText("allDates", everyDate ? "줄여 보기" : `일정 ${coming.length}개 모두 보기`);
@@ -587,7 +591,7 @@ function show(id) {
   document.querySelectorAll("[data-page]").forEach(b => b.setAttribute("aria-pressed", b.dataset.page === (TOOLS.includes(id) ? "tool" : id)));
   $(id).scrollTop = 0;
   if (id === "month") { monthAt = null; dayAt = 0; }
-  draw();
+  draw(); loadListed();
 }
 function go(id) {
   if (id === here) return;
@@ -600,7 +604,7 @@ document.querySelectorAll(".back").forEach(b => b.onclick = () => history.back()
 addEventListener("popstate", e => { const id = e.state && e.state.id; show(TABS.concat(TOOLS).includes(id) ? id : "home"); });
 
 // ---- Price calendar ----
-// Uses bars.D (about 600 days). month = year * 12 + month in Korean time; a day runs from 09:00 to 09:00
+// Uses bars.D (about 600 days, back to the listing once listed.json is loaded). month = year * 12 + month in Korean time; a day runs from 09:00 to 09:00
 let monthAt = null, dayAt = 0;
 const monthOf = t => kst(t).getUTCFullYear() * 12 + kst(t).getUTCMonth();
 // Drops alerts stored by the page before 2026-12-27
@@ -677,12 +681,12 @@ document.querySelectorAll("[data-set]").forEach(b => b.onclick = () => {
   const { set, value } = b.dataset;
   settings[set] = set === "size" ? Number(value) : value;
   store.set("xrp-brief-settings", settings);
-  if (set === "unit") { unit = value; view.span = 0; view.hover = null; }
+  if (set === "unit") { unit = value; view.span = 0; view.hover = null; loadListed(); }
   applyLook(); drawSettings(); draw();
 });
 $("checkNow").onclick = async () => {
   setText("updateNote", "확인하는 중입니다.");
-  renew();
+  renew(true);
   setText("updateNote", await check() ? "지금 화면과 요약이 가장 새것입니다." : "확인하지 못했습니다. 인터넷 연결을 확인해 주세요.");
 };
 let sure = 0;
@@ -728,9 +732,8 @@ $("calendar").onclick = () => {
 // ---- New summary and new page ----
 // version.json is written by tools/make_web.py; the meta tag "build" is the page's own number. FILES is changed to "../" for the trial address
 const FILES = "";
-let checkedAt = 0, hiddenAt = 0;
+let checkedAt = 0, triedAt = 0, hiddenAt = 0, seenAt = Date.now(), used = false, newer = false;
 async function check() {
-  checkedAt = Date.now();
   let reached = false;
   try {
     const m = await (await fetch(FILES + "market.json", { cache: "no-cache" })).json();
@@ -742,11 +745,34 @@ async function check() {
   return reached;
 }
 $("retry").onclick = () => { setText("age", "요약을 받는 중입니다."); check(); };
-async function renew() {
+// version.json can be ahead of index.html for a moment after publishing; "xrp-brief-reloaded" prevents a reload loop. now = true comes from the button and skips both waits
+async function renew(now) {
   try {
-    const live = (await (await fetch(FILES + "version.json", { cache: "no-cache" })).json()).build, own = document.querySelector("meta[name=build]").content;
-    if (/^\d+$/.test(live) && Number(live) > Number(own)) location.reload();
-  } catch {}
+    const live = (await (await fetch(FILES + "version.json", { cache: "no-cache" })).json()).build, own = document.querySelector("meta[name=build]").content, last = store.get("xrp-brief-reloaded");
+    newer = /^\d+$/.test(live) && Number(live) > Number(own);
+    if (!newer || !now && (used && Date.now() - seenAt > 10000 || last && last.build === live && Math.abs(Date.now() - last.at) < 10 * MIN)) return true;
+    store.set("xrp-brief-reloaded", { build: live, at: Date.now() });
+    location.reload();
+    return true;
+  } catch { return false; }
+}
+async function lookForNew() {
+  triedAt = Date.now();
+  const done = await Promise.all([renew(), check()]);
+  if (done.every(Boolean)) checkedAt = Date.now();
+}
+addEventListener("pointerdown", () => used = true);
+// listed.json is made by tools/make_listed.py; layer time 1 = oldest, so newer sources win. After a failure the next opening tries again
+let listed = 0;
+async function loadListed() {
+  if (listed || here !== "month" && !["D", "W", "M"].includes(unit)) return;
+  listed = 1;
+  try {
+    const p = await (await fetch(FILES + "listed.json", { cache: "no-cache" })).json();
+    addLayer(1, { D: p.D.map((d, i) => d && { t: p.from * 1000 + i * DAY, open: d[0], high: d[1], low: d[2], close: d[3], volume: d[4] }).filter(Boolean) });
+    if (unit === "M") view.span = 0;
+  } catch { listed = 0; }
+  draw();
 }
 async function loadPast() {
   try {
@@ -759,6 +785,8 @@ async function loadPast() {
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) { hiddenAt = Date.now(); drop(); return; }
   if (Date.now() - hiddenAt > FRESH) hoursAt = 0;
+  seenAt = Date.now(); used = false;
+  if (newer || seenAt - checkedAt > MIN) checkedAt = triedAt = 0;
   drawBrief();
   draw(); tick();
 });
@@ -773,7 +801,7 @@ function start() {
   history.replaceState({ id: "home" }, "");
   drawSettings();
   show("home");
-  check(); loadPast(); tick(); setInterval(tick, 1000);
+  lookForNew(); loadPast(); loadListed(); tick(); setInterval(tick, 1000);
   const wait = () => { const passed = performance.now() - from; if (passed > 4000 || passed > 1400 && hoursAt) close(); else setTimeout(wait, 100); };
   wait();
   if (!FILES && "serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});

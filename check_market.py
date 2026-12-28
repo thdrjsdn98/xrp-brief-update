@@ -59,7 +59,14 @@ def problems(m, before=None):
         number(m["escrow"]["locked"], 0, m["escrow"]["freed"], "escrow.locked")
     text(m["sum"], 200, "sum")
     check(len(m["dates"]) <= 40, "at most 40 dates")
-    for day, time, title, why in m["dates"]:
+    # Pages before 2026-12-28 ignore a fifth entry. side: up = good outcome likelier, down = bad outcome likelier, even = neither
+    for day, time, title, why, *lean in m["dates"]:
+        check(len(lean) < 2, f"too many entries on {day}")
+        if lean:
+            side, words, reason = lean[0]
+            check(side in ("up", "down", "even"), f"leaning side of {day}")
+            text(words, 16, f"leaning words of {day}")
+            text(reason, 60, f"leaning reason of {day}")
         dt.date.fromisoformat(day)
         check(re.fullmatch(r"([01]\d:[0-5]\d|2[0-3]:[0-5]\d)?", time), f"time of {day} must be HH:MM or empty")
         text(title, 30, f"title of {day}")
