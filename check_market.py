@@ -58,6 +58,11 @@ def problems(m, before=None):
         number(m["escrow"]["freed"], .1, 100, "escrow.freed")
         number(m["escrow"]["locked"], 0, m["escrow"]["freed"], "escrow.locked")
     text(m["sum"], 200, "sum")
+    # Only sum and signals are checked for these words; parts may quote opinions with their source
+    for line in [m["sum"]] + [line for _, line in m["signals"]]:
+        found = re.search(r"사거나|사야|살 때|팔아|팔 때|매수|매도|바닥|저점|고점|추천|기회", line)
+        check(not found, f"'{found[0] if found else ''}' reads like advice: {line}")
+    check(re.search(r"\d", m["sum"]), "sum needs at least one number")
     check(len(m["dates"]) <= 40, "at most 40 dates")
     # Pages before 2026-12-28 ignore a fifth entry. side: up = good outcome likelier, down = bad outcome likelier, even = neither
     for day, time, title, why, *lean in m["dates"]:

@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CMWkpFD1bOD2yOnKE7rGcUUB4vWeagDqXVWBhnMi7Zs=' 'sha256-V+u6oJ2mwT/gjxZFBaUAQOROCKvEPojJcYe68xrJY2k='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'self' https://api.upbit.com wss://api.upbit.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-El0c3ANZ1E99knzS5/1xld4J2QohTm+tWAAwn3BhY/s=' 'sha256-ItxPrP+2OOAY0zH7B6EV+U35R30PKjW0BuhEReGrCD4='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'self' https://api.upbit.com wss://api.upbit.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="20261228010634">
+<meta name="build" content="20261228091810">
 <meta name="theme-color" content="#211823">
 <meta property="og:title" content="XRP 시장 요약">
 <meta property="og:description" content="XRP 실시간 가격과 시장 요약, 볼 일정">
@@ -26,7 +26,7 @@ try {
 } catch {}
 function applyLook() {
   const day = settings.mode === "day" || settings.mode === "auto" && light.matches, root = document.documentElement;
-  root.className = day ? "bright" : "";
+  root.className = [day && "bright", settings.size === 125 && "large"].filter(Boolean).join(" ");
   root.style.fontSize = settings.size === 100 ? "" : settings.size + "%";
   document.querySelectorAll("meta[name=theme-color]").forEach(m => m.content = day ? "#f3eef6" : "#211823");
 }
@@ -42,6 +42,7 @@ light.addEventListener("change", applyLook);
   --page: #211823; --menu: #3a2b3d; --menu-ink: #cdbccb; --ink: #f8eff3; --ink-2: #bba9b9; --hero: #ffe2c2; --line: #ffffff1c; --box: #ffffff24; --soft: #ffffff10; --float: #3d2d41f5;
   --accent: #ffbd73; --on: #2a1a10; --mark: #ffbd73; --up: #ff8a92; --down: #86b5ff; --up-soft: #ff8a9226; --down-soft: #86b5ff26; --mark-soft: #ffbd732b; --chosen: #ffbd7345; --chosen-ink: #ffe2c2; --rise-rgb: 230, 62, 80; --fall-rgb: 56, 118, 236; --line-now: #ffbd73; --card: #ffffff08; --sea: #6fd3b0; --warn: #f3e27a; --danger: #ff8a92; --danger-soft: #ff8a9226;
   --rise: #ff6670; --fall: #5f9dff; --grid: #ffffff14; --grid-2: #ffffff36; --pick: #6a5570;
+  --tile: #352939; --in: #ffffff12;
   --ma5: #ff7fe0; --ma10: #9aa0ff; --ma20: #ffd166; --ma60: #ff935c; --ma120: #b9aab8;
 }
 /* The class "bright" is set by the small script below: chosen in the settings, or following the phone */
@@ -50,6 +51,7 @@ light.addEventListener("change", applyLook);
   --page: #f3eef6; --menu: #ded2e4; --menu-ink: #5c4a61; --ink: #2a1c2e; --ink-2: #69586d; --hero: #3b2242; --line: #2a1c2e1f; --box: #2a1c2e30; --soft: #2a1c2e0d; --float: #fffffff5;
   --accent: #ffb765; --on: #2a1a10; --mark: #97500a; --up: #c21f38; --down: #1c5bc7; --up-soft: #c21f380f; --down-soft: #1c5bc70f; --mark-soft: #ffb76545; --chosen: #ffb76580; --chosen-ink: #2a1a10; --rise-rgb: 226, 70, 84; --fall-rgb: 60, 120, 224; --line-now: #c9731c; --card: #ffffff73; --sea: #178a63; --warn: #7a6400; --danger: #c21f38; --danger-soft: #c21f380f;
   --rise: #d8303f; --fall: #2467d6; --grid: #2a1c2e14; --grid-2: #2a1c2e45; --pick: #69586d;
+  --tile: #fffafe; --in: #2a1c2e0d;
   --ma5: #c026a8; --ma10: #5b62e6; --ma20: #b87800; --ma60: #dc5518; --ma120: #8a7c8d;
 }
 * { box-sizing: border-box; }
@@ -58,23 +60,49 @@ body { margin: 0; background: var(--page); color: var(--ink); line-height: 1.5; 
   font-family: "Barlow Semi Condensed", "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; }
 main { display: flex; flex-direction: column; height: 100%; max-width: 720px; margin: 0 auto; }
 h1, h2 { margin: 0; font-weight: 700; } h1 { font-size: 1.625rem; line-height: 1.3; } h2 { font-size: 1.0625rem; }
-p, dl, dd, ul { margin: 0; } ul { list-style: none; padding: 0; }
+p, dl, dd, ul { margin: 0; } ul, ol { margin: 0; padding: 0; list-style: none; }
 button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.muted { color: var(--ink-2); font-size: .8125rem; }
+.muted { color: var(--ink-2); font-size: .875rem; }
 .up { color: var(--up); } .down { color: var(--down); }
 [hidden] { display: none !important; }
 :focus-visible { outline: 2px solid var(--mark); outline-offset: 2px; border-radius: 6px; }
-.icon { display: block; flex: none; width: 21px; height: 21px; margin-right: 6px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.icon { display: block; flex: none; width: 22px; height: 22px; margin-right: 6px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
-.page { flex: 1; min-height: 0; overflow-y: auto; padding: 16px 20px 24px; }
-#home { display: flex; flex-direction: column; padding: 0; }
-.top { display: flex; align-items: center; flex: none; padding: 14px 20px 8px; }
-.top b { font-size: 1.375rem; line-height: 1.2; } .top svg { flex: none; width: 46px; height: 22px; margin-left: 8px; overflow: visible; } .top path { fill: none; stroke: var(--line-now); stroke-width: 4.4; stroke-linecap: round; } .top circle { fill: var(--line-now); }
-#status { margin-left: auto; white-space: nowrap; }
+.page { flex: 1; min-height: 0; overflow-y: auto; padding: 0 16px 16px; }
+.page > * + * { margin-top: 10px; }
+.top, .sub, .page > h1 { display: flex; align-items: center; min-height: 52px; padding: 6px 4px 0; font-size: 1.375rem; font-weight: 700; line-height: 1.3; }
+.sub { padding-left: 0; }
+.top + *, .sub + *, .page > h1 + * { margin-top: 2px; }
+.top svg { flex: none; width: 46px; height: 22px; margin-left: 8px; overflow: visible; } .top path { fill: none; stroke: var(--line-now); stroke-width: 4.4; stroke-linecap: round; } .top circle { fill: var(--line-now); }
+.back { flex: none; width: 40px; height: 44px; margin-right: 2px; padding: 0; background: none; border: 0; } .back .i { margin: auto; }
+#status, .aside { margin-left: auto; font-weight: 400; }
 #status::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; background: var(--ink-2); }
 #status.live::before { background: var(--sea); }
 
-.plot { position: relative; flex: 1 1 190px; min-height: 190px; margin: 0 12px 0 20px; }
+/* Tiles. One tile = one answer: .label what it is, .n the number, .muted what it means. .hot marks the one that matters most on a page */
+.tile { display: block; position: relative; width: 100%; min-width: 0; padding: 14px 16px; text-align: left; background: var(--tile); border: 0; border-radius: 20px; }
+:root:not(.bright) .tile:not(.hot) { box-shadow: inset 0 0 0 1px #ffffff12; }
+.hot { background: var(--accent); color: var(--on); } .hot .muted, .hot .label, .hot .up, .hot .down { color: inherit; }
+button.tile, a.tile { transition: transform .12s ease-out; } button.tile:active, a.tile:active { transform: scale(.98); opacity: .85; }
+@keyframes arrive { from { transform: translateY(6px); } } .page:not([hidden]) { animation: arrive .16s ease-out; } a.tile { text-decoration: none; }
+.pair, .trio, .lead { display: grid; grid-gap: 10px; } .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } .trio { grid-template-columns: repeat(3, minmax(0, 1fr)); } .lead { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+.trio { grid-gap: 0; } .trio > * + * { padding-left: 14px; border-left: 1px solid var(--line); } :root.large .tools .head .go, :root.large .event .go, :root.large #today::before { display: none !important; } :root.large .signals { grid-template-columns: minmax(0, 1fr); } :root.large .signals li { display: flex; align-items: center; padding: 8px 0; border-left: 0; } :root.large .signals li + li { border-top: 1px solid var(--line); } :root.large .signals li::before { flex: none; margin: 0 12px 0 1px; } .past { padding-top: 11px; padding-bottom: 11px; }
+.label { display: block; font-size: .875rem; line-height: 1.45; color: var(--ink-2); }
+.head { display: flex; align-items: center; font-weight: 700; line-height: 1.35; } .head .i { width: 22px; height: 22px; margin-right: 7px; color: var(--mark); } .head > .pill, .head > .label { margin-left: auto; } .go { flex: none; width: 18px; height: 18px; margin-left: auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: .6; } .pill + .go, .label + .go { margin-left: 4px; } .when .pill[hidden] + .go { margin-left: auto; }
+.i { display: block; flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.n { display: block; font-size: 1.5rem; font-weight: 700; line-height: 1.2; letter-spacing: -.01em; white-space: nowrap; } .n small { margin-left: 2px; font-size: .62em; font-weight: 500; letter-spacing: 0; color: var(--ink-2); }
+.pair .n { font-size: min(1.5rem, 7.8vw); } #tax .pair .n { font-size: min(1.5rem, 6.4vw); } .trio .n { font-size: min(1.25rem, 6vw); } .lead .tile .n { font-size: min(1.25rem, 6vw); } .big { font-size: min(13.4vw, 4.5rem); line-height: 1.06; } .big small { font-size: .44em; }
+.pill { flex: none; padding: 0 10px; font-size: .875rem; font-weight: 700; line-height: 25px; white-space: nowrap; color: var(--mark); background: var(--mark-soft); border-radius: 9px; } .hot .pill { color: inherit; background: #ffffff4d; }
+.page > h2 { margin: 18px 4px -2px; font-size: 1rem; }
+
+#home { display: flex; flex-direction: column; } #home .lead .tile { padding-top: 11px; padding-bottom: 11px; }
+.now { display: flex; flex-direction: column; justify-content: center; } #price { margin: 2px 0 6px -.045em; font-size: clamp(min(2.5rem, 15vw), 14vw, 4.75rem); font-weight: 700; line-height: 1.02; letter-spacing: -.012em; white-space: nowrap; } #price span { margin-left: .16em; font-size: .4em; font-weight: 500; letter-spacing: 0; }
+#today { display: block; font-size: 1.0625rem; line-height: 1.35; } #today.up::before, #today.down::before { content: ""; display: inline-block; margin-right: 6px; border: solid transparent; border-width: 0 5px 8px; border-bottom-color: currentColor; } #today.down::before { border-width: 8px 5px 0; border-top-color: currentColor; } .now .muted { line-height: 1.35; }
+.stack { display: flex; flex-direction: column; } .stack > div { flex: 1; display: flex; flex-direction: column; justify-content: center; } .stack > div + div { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+dd.wait { font-size: .875rem; font-weight: 400; line-height: 1.85; color: var(--ink-2); }
+.graph { display: flex; flex-direction: column; flex: 1 0 auto; padding: 10px 0 8px 12px; } .graph .views { margin: 8px 10px 0 0; background: var(--in); }
+.plot { position: relative; flex: 1 1 200px; min-height: 200px; }
+.event b { display: block; margin-top: 5px; line-height: 1.35; }
 #chart { position: absolute; top: 0; right: 0; bottom: 0; left: 0; overflow: hidden; touch-action: pan-y; cursor: crosshair; -webkit-user-select: none; user-select: none; }
 #chart:focus { outline: none; } #chart:focus-visible { outline: 2px solid var(--mark); outline-offset: -2px; }
 #chart svg { display: block; width: 100%; pointer-events: none; }
@@ -84,79 +112,71 @@ button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-c
 #toNow { position: absolute; top: 0; right: 4px; font-size: .75rem; line-height: 22px; background: var(--float); border: 1px solid var(--box); border-radius: 99px; padding: 0 12px; }
 #toNow::after { content: ""; position: absolute; top: -9px; right: -6px; bottom: -13px; left: -6px; }
 
-.views { display: flex; flex: none; margin: 10px 20px 0; background: var(--soft); border-radius: 99px; padding: 3px; }
-.views button { flex: 1; font-size: .875rem; color: var(--ink-2); background: none; border: 0; border-radius: 99px; min-height: 38px; padding: 0; }
-.views button[aria-pressed="true"] { background: var(--chosen); color: var(--chosen-ink); font-weight: 700; }
+.views { display: flex; flex: none; padding: 3px; background: var(--menu); border-radius: 15px; }
+.views button { flex: 1; min-height: 40px; padding: 0 2px; font-size: .875rem; color: var(--menu-ink); background: none; border: 0; border-radius: 12px; }
+.tile .views { background: var(--in); } .tile .views button { color: var(--ink-2); }
+.views button[aria-pressed="true"], .tile .views button[aria-pressed="true"] { background: var(--accent); color: var(--on); font-weight: 700; }
 
-.price { flex: none; padding: 12px 20px 0; }
-#price { margin-left: -.045em; font-size: clamp(2.75rem, 15vw, 5rem); font-weight: 700; line-height: 1.05; letter-spacing: -.012em; color: var(--hero); white-space: nowrap; }
-#price span { position: relative; top: -.1em; font-size: .4em; font-weight: 500; letter-spacing: 0; margin-left: .16em; color: var(--ink-2); }
-#today { font-size: 1.0625rem; font-weight: 700; margin-right: 7px; }
-.spans { flex: none; display: grid; grid-template-columns: repeat(3, 1fr); margin: 12px 20px 0; border-top: 1px solid var(--line); }
-.spans div { padding: 8px 0 7px; } .spans div + div { padding-left: 16px; border-left: 1px solid var(--line); }
-.spans dt { font-size: .8125rem; color: var(--ink-2); line-height: 1.35; } .spans dd { font-size: 1.1875rem; font-weight: 700; line-height: 1.3; }
-.facts { flex: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); grid-column-gap: 24px; padding: 0 20px 8px; }
-.facts div { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--line); padding: 6px 0; white-space: nowrap; }
-.facts dt { font-size: .8125rem; letter-spacing: -.02em; margin-right: 5px; color: var(--ink-2); } .facts dd { font-size: .9375rem; font-weight: 700; }
-
-@media (max-width: 339px) { .facts { grid-column-gap: 12px; } .facts dt { font-size: .75rem; } .facts dd { font-size: .875rem; } }
 #tabs { flex: none; display: flex; align-items: center; height: 58px; margin: 4px 16px calc(12px + env(safe-area-inset-bottom)); padding: 5px; background: var(--menu); border-radius: 99px; }
 #tabs button { flex: 1; height: 48px; display: flex; align-items: center; justify-content: center; font-size: .9375rem; color: var(--menu-ink); background: none; border: 0; border-radius: 99px; padding: 0; white-space: nowrap; }
 #tabs button[aria-pressed="true"] { background: var(--accent); color: var(--on); font-weight: 700; }
 
-#sum { font-size: 1.1875rem; line-height: 1.55; font-weight: 500; margin: 14px 0 8px; }
-.signals { display: flex; flex-wrap: wrap; margin: 14px -3px 0; }
-.signals li { margin: 0 3px 6px; padding: 4px 12px; border-radius: 99px; background: var(--soft); border: 1px solid var(--box); font-size: .875rem; }
-.signals li::before { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 8px 0 1px; vertical-align: 1px; background: var(--warn); transform: rotate(45deg); }
-.signals .up { color: inherit; } .signals .down { color: inherit; } .signals .up::before, .signals .down::before { width: 0; height: 0; margin: 0 6px 0 0; background: none; transform: none; border: solid transparent; border-width: 0 5px 8px; border-bottom-color: var(--up); } .signals .down::before { border-width: 8px 5px 0; border-top-color: var(--down); }
-.nums { margin: 10px 0 6px; } .nums div { display: flex; justify-content: space-between; align-items: baseline; padding: 9px 0; border-top: 1px solid var(--line); }
-.nums dt { font-size: .9375rem; color: var(--ink-2); } .nums dt span { display: block; } .nums dd { font-size: 1.0625rem; font-weight: 700; text-align: right; }
-#brief h2 { margin: 26px 0 0; } #brief h2 + .muted { margin-top: 2px; } #calendar { margin-top: 10px; } #set h2 { margin: 24px 0 0; } #set h1 + h2 { margin-top: 14px; } #set .views { margin-top: 8px; } #set .views + .muted { margin-top: 6px; } #set .plain { margin-top: 10px; } #updateNote:not(:empty) { margin-top: 8px; } #set .care { margin-top: 26px; }
-#parts { margin-top: 10px; border-bottom: 1px solid var(--line); } details { border-top: 1px solid var(--line); }
-summary { display: flex; justify-content: space-between; align-items: center; min-height: 56px; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
+/* The tools: each tile already shows its present value */
+.tools .tile { display: flex; flex-direction: column; min-height: 124px; } .tools .n { margin-top: auto; padding-top: 12px; font-size: min(1.75rem, 9vw); }
+.summary { display: flex; flex-direction: column; min-height: 156px; padding: 18px; } .summary .head { font-size: 1.25rem; } .summary p { margin: 8px 0 12px; font-size: 1.0625rem; font-weight: 500; } .summary > .muted { margin-top: auto; }
+.week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-gap: 4px; margin-top: 10px; text-align: center; } .week span { padding: 5px 0; font-size: .8125rem; line-height: 1.4; color: var(--ink-2); background: var(--in); border-radius: 9px; } .week b { display: block; min-height: 1.4em; font-size: min(.8125rem, 4vw); letter-spacing: -.02em; } .week .rise, .week .fall { color: var(--ink); }
+.rise.day-move { background: rgba(var(--rise-rgb), var(--deep)); } .fall.day-move { background: rgba(var(--fall-rgb), var(--deep)); }
+
+/* Market summary */
+#sum { font-size: 1.1875rem; font-weight: 700; line-height: 1.5; } #more:not(:empty) { margin-top: 6px; font-size: 1rem; }
+.signals { grid-template-columns: repeat(3, minmax(0, 1fr)); } .signals li { padding-right: 8px; font-size: .9375rem; font-weight: 700; line-height: 1.35; }
+.signals li::before { content: ""; display: block; width: 9px; height: 9px; margin: 3px 0 8px 1px; background: var(--warn); transform: rotate(45deg); }
+.signals .up { color: inherit; } .signals .down { color: inherit; } .signals .up::before, .signals .down::before { width: 0; height: 0; background: none; transform: none; border: solid transparent; border-width: 0 6px 10px; border-bottom-color: var(--up); } .signals .down::before { border-width: 10px 6px 0; border-top-color: var(--down); }
+#dates { display: grid; grid-gap: 10px; } .when { display: flex; align-items: center; } .when .pill { margin-left: auto; } #dates b.title { display: block; margin: 2px 0 9px; font-size: 1.125rem; line-height: 1.35; }
+.guess { margin-bottom: 10px; padding: 9px 12px 10px; background: var(--in); border-radius: 13px; } .guess b { display: block; font-size: 1.0625rem; line-height: 1.4; } .guess .muted { display: block; margin-top: 2px; }
+.way { display: flex; margin-top: 4px; font-size: .9375rem; line-height: 1.45; } .way i { flex: none; margin-right: 10px; font-style: normal; font-weight: 700; } .way .good { color: var(--up); } .way .bad { color: var(--down); }
+#dates p { margin-top: 6px; font-size: .9375rem; } #dates p.muted { font-size: .875rem; }
+.nums div { display: flex; justify-content: space-between; align-items: baseline; padding: 9px 0; } .nums div + div { border-top: 1px solid var(--line); }
+.nums dt { font-size: .9375rem; color: var(--ink-2); } .nums dt span { display: block; } .nums dd { margin-left: 14px; font-size: 1.0625rem; font-weight: 700; text-align: right; }
+.fold { padding: 0 16px; } details + details { border-top: 1px solid var(--line); }
+summary { display: flex; justify-content: space-between; align-items: center; min-height: 54px; font-weight: 700; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
 summary::-webkit-details-marker { display: none; }
-summary::after { content: ""; width: 7px; height: 7px; margin-right: 4px; border: solid var(--ink-2); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
-details[open] > summary { font-weight: 700; } details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
-details p { padding-bottom: 12px; line-height: 1.65; }
-.care { margin-top: 18px; }
+summary::after { content: ""; flex: none; width: 7px; height: 7px; margin: 0 4px 0 12px; border: solid var(--ink-2); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+details[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+details > :not(summary) { padding-bottom: 14px; line-height: 1.6; } details p { font-size: .9375rem; } details p.muted { font-size: .875rem; }
+.care { padding-top: 10px; line-height: 1.5; } .hint { padding: 0 4px; }
 
-#dates { margin-top: 12px; }
-#dates li { padding: 13px 0 14px; border-top: 1px solid var(--line); }
-.day { display: flex; justify-content: space-between; align-items: flex-start; } .day b { font-size: 1.0625rem; } .day span { flex: none; margin-left: 12px; padding: 0 10px; border-radius: 9px; font-size: .9375rem; font-weight: 700; line-height: 26px; color: var(--mark); background: var(--mark-soft); }
-.day em { font-style: normal; font-size: .9375rem; display: inline-block; color: var(--ink-2); } .day em.up { color: var(--up); } .day em.down { color: var(--down); }
-.way { display: flex; align-items: baseline; margin-top: 8px; font-size: .9375rem; line-height: 1.45; }
-.way i { flex: none; font-style: normal; font-size: .8125rem; font-weight: 700; line-height: 22px; padding: 0 9px; margin-right: 10px; border-radius: 7px; }
-.way .good { color: var(--up); background: var(--up-soft); } .way .bad { color: var(--down); background: var(--down-soft); }
-#dates p { margin-top: 5px; font-size: .9375rem; }
-#calendarNote:not(:empty) { margin-top: 8px; }
-#erase { color: var(--danger); border-color: currentColor; background: var(--danger-soft); } dd.wait { color: var(--ink-2); font-size: .8125rem; font-weight: 400; } #since { margin-left: 6px; }
-.plain { display: block; width: 100%; margin-top: 16px; min-height: 48px; font-size: .9375rem; background: var(--soft); border: 1px solid var(--box); border-radius: 14px; }
+/* Buttons */
+.plain { display: block; width: 100%; min-height: 48px; padding: 0 14px; font-size: .9375rem; font-weight: 700; color: var(--mark); background: var(--mark-soft); border: 0; border-radius: 14px; }
+.tile .plain { margin-top: 12px; } .tile > .views + .muted { margin-top: 8px; } #erase { color: var(--danger); background: var(--danger-soft); } #calendarNote:not(:empty), #updateNote:not(:empty) { margin-top: 8px; } #calendarNote:empty { display: none; }
+.chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-gap: 8px; margin-top: 14px; }
+.chips button { min-height: 44px; padding: 0 2px; font-size: min(.9375rem, 4.4vw); white-space: nowrap; background: var(--in); border: 0; border-radius: 12px; } .chips button[aria-pressed="true"] { background: var(--chosen); color: var(--chosen-ink); font-weight: 700; }
 
-.grid { display: grid; grid-template-columns: 1fr 1fr; grid-gap: 10px; margin-top: 14px; }
-.grid button { position: relative; display: flex; flex-direction: column; align-items: flex-start; overflow: hidden; text-align: left; min-height: 140px; padding: 14px 16px 15px; background: var(--card); border: 1px solid var(--box); border-radius: 20px; }
-.grid .sign { width: 40px; height: 40px; padding: 8px; margin-bottom: auto; border-radius: 12px; background: var(--mark-soft); } .grid .next { position: absolute; top: 24px; right: 12px; width: 20px; height: 20px; stroke: var(--ink-2); }
-.grid svg { flex: none; fill: none; stroke: var(--mark); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.grid b { margin-top: 12px; font-size: 1.0625rem; line-height: 1.35; } .grid .muted { line-height: 1.4; }
-.grid .wide, .grid .row { grid-column: 1 / -1; } .grid .rate { position: absolute; right: 18px; bottom: calc(15px + 1.35rem); font-weight: 700; font-size: 1.75rem; line-height: 1; color: var(--mark); } .grid .rate small { font-size: .8125rem; font-weight: 400; color: var(--ink-2); } .grid .wide { min-height: 158px; background: var(--accent); color: var(--on); border: 0; } .grid .wide b { font-size: 1.5rem; } .grid .wide .muted { color: var(--on); } .grid .wide svg { stroke: var(--on); } .grid .wide .sign { background: #ffffff4d; } .grid .wide b, .grid .wide .muted { position: relative; } .grid .wide .waves { position: absolute; right: 0; bottom: 34px; width: 58%; height: 76px; stroke: #fff; stroke-width: 1; opacity: .75; } .grid .waves circle { fill: #fff; stroke: none; }
-.sub { display: flex; align-items: center; margin: -6px 0 6px -12px; font-size: 1.375rem; }
-.back { width: 44px; height: 44px; padding: 10px; background: none; border: 0; } .back svg { display: block; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.chips { display: grid; grid-template-columns: repeat(4, 1fr); grid-gap: 8px; margin: 14px 0; } .three { grid-template-columns: repeat(3, 1fr); }
-.chips button { min-height: 44px; padding: 0; font-size: .9375rem; background: var(--soft); border: 1px solid var(--box); border-radius: 12px; } .chips button[aria-pressed="true"] { background: var(--accent); color: var(--on); border-color: transparent; font-weight: 700; }
-.list { margin: 16px 0 10px; } .list li { display: flex; justify-content: space-between; align-items: center; padding: 11px 0; border-top: 1px solid var(--line); } .list b { display: block; font-size: 1.1875rem; line-height: 1.35; } .list li > :last-child { flex: none; margin-left: 12px; text-align: right; }
-#cases b { color: var(--hero); font-size: 1.5rem; }
-.turn { display: flex; align-items: center; } .turn h2 { flex: 1; font-size: 1.25rem; } .turn button { width: 44px; height: 44px; padding: 11px; margin-left: 8px; background: var(--soft); border: 1px solid var(--box); border-radius: 50%; } .turn button:disabled { opacity: .35; } .turn svg { display: block; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-gap: 5px; margin: 14px 0; text-align: center; } .cal i { font-style: normal; font-size: .75rem; color: var(--ink-2); } .cal span { padding: 6px 0; font-size: .8125rem; color: var(--ink-2); }
-.cal button { min-height: 48px; padding: 0; line-height: 1.25; border: 0; border-radius: 12px; background: var(--soft); } .cal button i { display: block; } .cal b { font-size: min(.8125rem, 3.4vw); letter-spacing: -.02em; } .cal .rise { background: rgba(var(--rise-rgb), var(--deep)); } .cal .fall { background: rgba(var(--fall-rgb), var(--deep)); } .cal button i, .cal button b { color: var(--ink); } .cal button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--page), 0 0 0 4px var(--mark); }
-.views.flat { margin: 6px 0 0; } #goal details { margin-top: 18px; border-bottom: 1px solid var(--line); } #tax h2 { margin-top: 22px; }
-.sources { padding-bottom: 12px; font-size: .8125rem; } .sources li { display: flex; justify-content: space-between; padding: 5px 0; color: var(--ink-2); } .sources b { flex: none; margin-left: 12px; color: var(--ink); }
+/* Price calendar */
+.turn { display: flex; align-items: center; } .turn h2 { flex: 1; font-size: 1.125rem; } .turn button { width: 44px; height: 44px; margin: -6px 0 -6px 6px; padding: 0; background: var(--in); border: 0; border-radius: 13px; } .turn button:disabled { opacity: .35; } .turn .i { width: 20px; height: 20px; margin: auto; }
+.cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-gap: 5px; margin-top: 16px; text-align: center; } .cal i { font-style: normal; font-size: .8125rem; color: var(--ink-2); } .cal > span { padding: 6px 0; font-size: .8125rem; color: var(--ink-2); }
+.cal button { min-height: 48px; padding: 0; line-height: 1.25; border: 0; border-radius: 12px; background: var(--in); } .cal button i { display: block; } .cal b { font-size: min(.8125rem, 4vw); letter-spacing: -.02em; } .cal button i, .cal button b { color: var(--ink); } .cal button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--tile), 0 0 0 4px var(--mark); }
+#monthDay .pair { margin-top: 10px; grid-gap: 4px 16px; } #monthDay dd { font-weight: 700; }
+
+/* Goal: where the price stands between the low and the high forecast */
+.range { position: relative; height: 8px; margin: 3.1rem 8px 10px; border-radius: 4px; background: linear-gradient(90deg, var(--down), var(--box) 30%, var(--box) 60%, var(--up)); } .range i { position: absolute; top: 50%; transform: translate(-50%, -50%); } .range .here { width: 20px; height: 20px; border-radius: 50%; background: var(--ink); border: 4px solid var(--tile); box-shadow: 0 0 0 1.5px var(--ink); } .range .mid { width: 3px; height: 18px; border-radius: 2px; background: var(--ink-2); }
+.ends { position: relative; display: flex; justify-content: space-between; } #endNow { position: absolute; bottom: 20px; font-size: .875rem; line-height: 1.4; white-space: nowrap; }
+.sources { font-size: .875rem; } .sources li { display: flex; justify-content: space-between; padding: 5px 0; color: var(--ink-2); } .sources b { flex: none; margin-left: 12px; color: var(--ink); }
+
+/* Past falls, advice */
+.fact .n { font-size: min(1.75rem, 9vw); } .fact b { display: block; margin-top: 3px; font-size: .9375rem; line-height: 1.4; }
+.notes li + li { margin-top: 14px; } .notes b { display: block; margin-bottom: 2px; } .notes .muted { font-size: .9375rem; line-height: 1.5; }
+.steps { counter-reset: step; } .steps li { position: relative; padding-left: 38px; } .steps li::before { counter-increment: step; content: counter(step); position: absolute; left: 0; top: 0; width: 26px; height: 26px; font-size: .875rem; font-weight: 700; line-height: 26px; text-align: center; color: var(--mark); background: var(--mark-soft); border-radius: 9px; }
+.tile > h2 { margin-bottom: 12px; }
+
 #intro { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 9; display: flex; flex-direction: column; justify-content: center; background: var(--page); animation: introEnd .4s 5s forwards; } #intro.done { opacity: 0; pointer-events: none; transition: opacity .35s; }
 #intro svg { display: block; width: 100%; max-width: 560px; overflow: visible; } #intro path { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 1 2; stroke-dashoffset: 1; animation: introWave .85s .1s cubic-bezier(.5, .1, .3, 1) forwards; }
 #intro circle { fill: var(--hero); transform-box: fill-box; transform-origin: center; transform: scale(0); animation: introDot .3s .85s forwards; }
 #intro b { margin: 18px 28px 0; font-size: 2.25rem; line-height: 1.2; } #intro p { margin: 4px 28px 0; }
 @keyframes introWave { to { stroke-dashoffset: 0; } } @keyframes introDot { to { transform: scale(1); } } @keyframes introEnd { to { opacity: 0; visibility: hidden; } }
-@media (max-height: 660px) { .top { padding-top: 8px; } .plot { flex-basis: 170px; min-height: 170px; } #price { font-size: 2.5rem; } .price { padding-top: 8px; } .spans { margin-top: 6px; } .spans div { padding: 3px 0; } .facts div { padding: 3px 0; } #tabs { height: 52px; margin-bottom: 8px; } #tabs button { height: 42px; } }
+@media (max-height: 700px) { #nextLean { display: none; } #home .tile { padding-top: 9px; padding-bottom: 9px; } #home .graph { padding-bottom: 8px; } #price { font-size: min(2.5rem, 15vw); } #tabs { height: 52px; margin-bottom: 8px; } #tabs button { height: 42px; } #home .views button { min-height: 36px; } }
+@media (max-width: 339px) { .tools .head .i { display: none; } .page { padding-left: 12px; padding-right: 12px; } .tile { padding-left: 13px; padding-right: 13px; } .graph { padding-right: 0; } .trio > * + * { padding-left: 10px; } }
 @media (prefers-reduced-motion: reduce) { #intro { display: none; } * { animation: none !important; transition: none !important; } }
-#drop h2, #safe h2 { margin: 28px 0 0; } #safe h1 + h2 { margin-top: 10px; } .notes { margin-top: 6px; } .notes li { padding: 11px 0; border-top: 1px solid var(--line); } .notes li:first-child { border-top: 0; } .notes b { display: block; margin-bottom: 3px; } .notes .muted { font-size: .9375rem; line-height: 1.5; }
 </style>
 </head>
 <body>
@@ -168,127 +188,126 @@ details p { padding-bottom: 12px; line-height: 1.65; }
 <main>
   <section id="home" class="page" aria-label="홈">
     <div class="top"><b>XRP</b><svg viewBox="0 36 84 32" aria-hidden="true"><path d="M3 60C13 52 22 45 32 49C44 54 56 60 74 43"/><circle cx="76" cy="41" r="6"/></svg><p id="status" class="muted" role="status">연결 중</p></div>
+    <div class="lead">
+      <div class="tile hot now"><span class="label" id="priceName">지금 1XRP</span><p id="price">-</p><p><b id="today"></b><span id="since" class="muted"></span></p></div>
+      <dl class="tile stack"><div><dt id="highName" class="label">오늘 최고</dt><dd id="high" class="n">-</dd></div><div><dt id="lowName" class="label">오늘 최저</dt><dd id="low" class="n">-</dd></div></dl>
+    </div>
+    <div class="tile graph">
     <div class="plot">
       <div id="chart" tabindex="0" role="img" aria-label="XRP 가격 그래프. 좌우 화살표로 봉을 고르고, 더하기와 빼기 키로 확대하거나 축소합니다."><svg></svg><div id="tip" hidden></div></div>
       <button id="toNow" hidden>지금으로</button>
     </div>
-    <div class="views" role="group" aria-label="봉 하나의 길이"><button data-unit="H1">1시간</button><button data-unit="H4">4시간</button><button data-unit="D">일</button><button data-unit="W">주</button><button data-unit="M">전체</button></div>
-    <div class="price"><p id="price">-</p><p><b id="today"></b><span id="since" class="muted"></span></p></div>
-    <dl class="spans"><div><dt>7일</dt><dd id="d7">-</dd></div><div><dt>30일</dt><dd id="d30">-</dd></div><div><dt>90일</dt><dd id="d90">-</dd></div></dl>
-    <dl class="facts"><div><dt id="highName">오늘 최고</dt><dd id="high">-</dd></div><div><dt id="lowName">오늘 최저</dt><dd id="low">-</dd></div><div><dt>비트코인</dt><dd id="btc">-</dd></div><div><dt>비트코인 30일</dt><dd id="btc30">-</dd></div></dl>
+      <div class="views" role="group" aria-label="봉 하나의 길이"><button data-unit="H1">1시간</button><button data-unit="H4">4시간</button><button data-unit="D">일</button><button data-unit="W">주</button><button data-unit="M">전체</button></div>
+    </div>
+    <dl class="tile trio past"><div><dt class="label">7일간</dt><dd id="d7" class="n">-</dd></div><div><dt class="label">30일간</dt><dd id="d30" class="n">-</dd></div><div><dt class="label">90일간</dt><dd id="d90" class="n">-</dd></div></dl>
+    <div class="lead">
+      <button class="tile event" data-open="brief"><span class="when"><span class="label">다음 일정</span><span class="pill" id="nextLeft" hidden></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span><b id="nextTitle">시장 요약을 받는 중</b><span class="muted" id="nextLean"></span></button>
+      <dl class="tile"><dt class="label">비트코인</dt><dd id="btc" class="n">-</dd><dt class="label" style="margin-top: 5px">30일간</dt><dd id="btc30">-</dd></dl>
+    </div>
   </section>
   <section id="tool" class="page" hidden>
     <h1>도구</h1>
-    <div class="grid">
-      <button data-open="brief" class="wide"><svg class="waves" viewBox="0 0 210 86" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M0 76.0C5 75.2 20 75.0 30 71.0C40 67.0 49 58.2 58 52.0C67 45.8 77 36.7 86 34.0C95 31.3 103 33.3 112 36.0C121 38.7 131 48.3 140 50.0C149 51.7 156 49.7 164 46.0C172 42.3 180 32.3 188 28.0C196 23.7 208 21.3 212 20.0M0 76.0C5 75.3 20 75.2 30 71.6C40 68.0 49 60.0 58 54.3C67 48.6 77 39.9 86 37.4C95 35.0 103 36.8 112 39.4C121 42.0 131 51.3 140 53.1C149 55.0 156 53.8 164 50.6C172 47.4 180 38.3 188 34.0C196 29.7 208 26.1 212 24.6M0 76.0C5 75.4 20 75.4 30 72.1C40 68.9 49 61.8 58 56.6C67 51.4 77 43.1 86 40.9C95 38.6 103 40.3 112 42.9C121 45.4 131 54.2 140 56.3C149 58.3 156 57.9 164 55.1C172 52.4 180 44.3 188 40.0C196 35.7 208 31.0 212 29.1M0 76.0C5 75.5 20 75.6 30 72.7C40 69.9 49 63.6 58 58.9C67 54.1 77 46.4 86 44.3C95 42.2 103 43.8 112 46.3C121 48.8 131 57.2 140 59.4C149 61.7 156 62.0 164 59.7C172 57.5 180 50.3 188 46.0C196 41.7 208 35.8 212 33.7M0 76.0C5 75.5 20 75.8 30 73.3C40 70.8 49 65.4 58 61.1C67 56.9 77 49.6 86 47.7C95 45.8 103 47.2 112 49.7C121 52.2 131 60.1 140 62.6C149 65.0 156 66.0 164 64.3C172 62.5 180 56.3 188 52.0C196 47.7 208 40.6 212 38.3M0 76.0C5 75.6 20 76.0 30 73.9C40 71.8 49 67.2 58 63.4C67 59.6 77 52.9 86 51.1C95 49.4 103 50.7 112 53.1C121 55.6 131 63.1 140 65.7C149 68.3 156 70.1 164 68.9C172 67.6 180 62.3 188 58.0C196 53.7 208 45.4 212 42.9M0 76.0C5 75.7 20 76.1 30 74.4C40 72.7 49 69.0 58 65.7C67 62.4 77 56.1 86 54.6C95 53.0 103 54.2 112 56.6C121 59.0 131 66.0 140 68.9C149 71.7 156 74.2 164 73.4C172 72.6 180 68.3 188 64.0C196 59.7 208 50.2 212 47.4M0 76.0C5 75.8 20 76.3 30 75.0C40 73.7 49 70.8 58 68.0C67 65.2 77 59.3 86 58.0C95 56.7 103 57.7 112 60.0C121 62.3 131 69.0 140 72.0C149 75.0 156 78.3 164 78.0C172 77.7 180 74.3 188 70.0C196 65.7 208 55.0 212 52.0"/><circle cx="136" cy="16" r="6"/></svg><svg class="next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><svg class="sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17H6zM9 8h6M9 12h6M9 16h3"/></svg><b>시장 요약</b><span id="nextDay" class="muted">매일 아침 새로 쓰는 정리</span></button>
-      <button data-open="month"><svg class="next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><svg class="sign" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg><b>가격 달력</b><span class="muted">날마다 오르내린 정도</span></button>
-      <button data-open="goal"><svg class="next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><svg class="sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4h12l-2.5 4L18 12H6"/></svg><b>목표 금액</b><span class="muted">단기와 2030년 전망</span></button>
-      <button data-open="drop"><svg class="next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><svg class="sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l5 6 4-3 7 9M20 12.5V18h-5.5"/></svg><b>하락 대비</b><span class="muted">과거에 떨어진 만큼</span></button>
-      <button data-open="safe"><svg class="next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><svg class="sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 21 19.5H3zM12 10v4.5M12 17h.01"/></svg><b>사기 예방</b><span class="muted">보내기 전에 볼 것</span></button>
-      <button data-open="tax" class="row"><svg class="next" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><svg class="sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-3-2-3 2-3-2-3 2zM9 8.5h6M9 12.5h6"/></svg><b>세금 계산</b><span class="muted">2029년 시행, 250만원 공제</span><span class="rate"><small>세율</small> 22%</span></button>
+    <button class="tile hot summary" data-open="brief"><span class="head">시장 요약<span class="pill" id="briefPill">매일 아침</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span><p id="briefLead">오늘의 요약을 받는 중입니다.</p><span class="muted" id="nextDay"></span></button>
+    <button class="tile" data-open="month"><span class="head"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M6.5 5.5h11A2.5 2.5 0 0 1 20 8v9.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5V8a2.5 2.5 0 0 1 2.5-2.5z"/></svg>가격 달력<span class="label">이번 주 (%)</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span><span class="week" id="weekDays"></span></button>
+    <div class="pair tools">
+      <button class="tile" data-open="goal"><span class="head"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4h12l-2.5 4L18 12H6"/></svg>가격 전망<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span><b class="n" id="goalNow">-</b><span class="muted" id="goalWhen">2027년 언론 전망</span></button>
+      <button class="tile" data-open="drop"><span class="head"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l5 6 4-3 7 9M20 12.5V18h-5.5"/></svg>하락 대비<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span><b class="n" id="dropNow">-</b><span class="muted" id="dropWhen">과거 최고가 대비</span></button>
+      <button class="tile" data-open="tax"><span class="head"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-3-2-3 2-3-2-3 2zM9 8.5h6M9 12.5h6"/></svg>세금 계산<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span><b class="n">22<small>%</small></b><span class="muted">2029년부터 냅니다</span></button>
+      <button class="tile" data-open="safe"><span class="head"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 21 19.5H3zM12 10v4.5M12 17h.01"/></svg>사기 예방<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span><b class="n">4가지</b><span class="muted">보내기 전에 볼 것</span></button>
     </div>
   </section>
   <section id="month" class="page" hidden>
-    <h1 class="sub"><button class="back" aria-label="뒤로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>가격 달력</h1>
-    <div class="turn"><h2 id="monthName"></h2><button id="monthPrev" aria-label="이전 달"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button id="monthNext" aria-label="다음 달"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
-    <p id="monthSum" class="muted"></p>
-    <div id="monthDays" class="cal"></div>
-    <dl id="monthDay" class="nums" hidden></dl>
-    <p id="monthHint" class="muted">날짜를 누르면 그날의 가격이 나옵니다. 하루는 업비트와 같이 오전 9시에 바뀝니다.</p>
+    <h1 class="sub"><button class="back" aria-label="뒤로"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>가격 달력</h1>
+    <div class="tile">
+      <div class="turn"><h2 id="monthName"></h2><button id="monthPrev" aria-label="이전 달"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button id="monthNext" aria-label="다음 달"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+      <div id="monthDays" class="cal"></div>
+    </div>
+    <div id="monthDay" class="tile" hidden></div>
+    <dl class="tile trio"><div><dt class="label">한 달 동안</dt><dd id="monthRate" class="n">-</dd></div><div><dt class="label">오른 날</dt><dd id="monthUps" class="n">-</dd></div><div><dt class="label">내린 날</dt><dd id="monthDowns" class="n">-</dd></div></dl>
+    <p id="monthHint" class="muted hint">숫자는 전날보다 오르내린 %입니다. 날짜를 누르면 그날의 가격이 나옵니다. 하루는 업비트와 같이 오전 9시에 바뀝니다.</p>
   </section>
   <section id="goal" class="page" hidden>
-    <h1 class="sub"><button class="back" aria-label="뒤로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>목표 금액</h1>
-    <div class="views flat" role="group" aria-label="전망 기간"><button data-look="Short">단기 (2027년 말)</button><button data-look="Long">장기 (2030년 말)</button></div>
-    <ul id="cases" class="list"></ul>
-    <p id="lookNote" class="muted"></p>
-    <details><summary>어떤 전망을 참고했나요</summary><p id="lookHow" class="muted"></p><ul id="lookSources" class="sources"></ul><p class="muted">2026년 12월 27일에 찾은 보도 내용입니다. 맞는다는 보장이 없고 투자 권유도 아닙니다. 스탠다드차타드도 2026년 말 목표를 8달러에서 2.8달러로 낮춘 적이 있습니다.</p></details>
+    <h1 class="sub"><button class="back" aria-label="뒤로"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>가격 전망</h1>
+    <div class="views" role="group" aria-label="전망 기간"><button data-look="Short">2027년 말</button><button data-look="Long">2030년 말</button></div>
+    <div class="tile"><span class="label" id="caseName"></span><b id="caseMid" class="n big">-</b><b id="rateMid"></b><div id="range" class="range" hidden><b id="endNow"></b><i class="mid"></i><i class="here"></i></div><p id="ends" class="muted ends" hidden><span id="endLow"></span><span id="endHigh"></span></p><p class="muted care">언론에 나온 전망입니다. 맞는다는 보장이 없고 투자 권유도 아닙니다.</p></div>
+    <div class="pair"><div class="tile"><span class="label">높게 보면</span><b id="caseHigh" class="n">-</b><b id="rateHigh"></b></div><div class="tile"><span class="label">낮게 보면</span><b id="caseLow" class="n">-</b><b id="rateLow"></b></div></div>
+    <div class="tile fold"><details><summary>어떤 전망을 참고했나요</summary><p id="lookHow"></p><ul id="lookSources" class="sources"></ul><p class="muted">2026년 12월 28일에 확인한 보도 내용입니다. 맞는다는 보장이 없고 투자 권유도 아닙니다. 12월 25일 기사는 예측이 아니라 예시로 든 값이라고 밝혔습니다. 스탠다드차타드도 2026년 말 목표를 8달러에서 2.8달러로 낮춘 적이 있습니다.</p></details></div>
+    <p id="lookNote" class="muted hint"></p>
   </section>
   <section id="tax" class="page" hidden>
-    <h1 class="sub"><button class="back" aria-label="뒤로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>세금 계산</h1>
-    <p>국내 과세는 2029년 1월 1일에 시작할 예정입니다. 2028년까지 판 이익에는 세금이 없습니다.</p>
-    <h2>2029년부터 한 해 이익이 이만큼이면</h2>
-    <div id="gains" class="chips three"></div>
-    <dl id="taxRows" class="nums"></dl>
-    <p class="muted">한 해 이익에서 250만원을 뺀 나머지의 22%입니다. 2029년 전에 산 코인은 2028년 12월 31일 가격과 실제 산 가격 중 큰 쪽을 산 가격으로 봅니다. 다른 코인의 이익은 합쳐서 계산되며, 법이 바뀌면 달라집니다. 참고로만 봐 주세요.</p>
+    <h1 class="sub"><button class="back" aria-label="뒤로"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>세금 계산</h1>
+    <div class="tile"><span class="label" id="taxFor"></span><b id="taxDue" class="n big"></b><div id="gains" class="chips"></div></div>
+    <div class="pair"><div class="tile"><span class="label">세금이 붙는 이익</span><b id="taxBase" class="n"></b></div><div class="tile"><span class="label">세금을 뺀 이익</span><b id="taxLeft" class="n"></b></div></div>
+    <div class="tile"><b>2028년까지는 세금이 없습니다</b><p class="muted">국내 과세는 2029년 1월 1일에 시작할 예정입니다. 그 전에 판 이익에는 붙지 않습니다.</p></div>
+    <div class="tile fold"><details><summary>어떻게 계산했나요</summary><p>한 해 이익에서 250만원을 뺀 나머지의 22%입니다. 2029년 전에 산 코인은 2028년 12월 31일 가격과 실제 산 가격 중 큰 쪽을 산 가격으로 봅니다. 다른 코인의 이익은 합쳐서 계산됩니다.</p></details></div>
+    <p class="muted hint">한 해 이익에서 250만원을 뺀 나머지에 22%가 붙습니다. 법이 바뀌면 달라집니다. 참고로만 봐 주세요.</p>
   </section>
   <section id="drop" class="page" hidden>
-    <h1 class="sub"><button class="back" aria-label="뒤로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>하락 대비</h1>
-    <p>과거에 실제로 있었던 만큼 떨어지면 어떻게 되는지 봅니다. 앞으로 그렇게 된다는 예측은 아닙니다.</p>
-    <h2>100만원어치가 이만큼 떨어지면</h2>
-    <div id="falls" class="chips three"></div>
-    <dl id="fallRows" class="nums"></dl>
-    <h2>실제로 이런 일이 있었습니다</h2>
-    <p id="pastWait" class="muted">지난 가격을 받는 중입니다.</p>
-    <ul id="pastFalls" class="notes"></ul>
-    <h2>떨어지기 전에 정해 둘 것</h2>
-    <ul class="notes">
-      <li><b>없어도 생활에 문제없는 돈인지</b><span class="muted">곧 쓸 돈이나 빌린 돈이면 가장 쌀 때 팔아야 할 수 있습니다.</span></li>
-      <li><b>얼마까지 내려가면 어떻게 할지</b><span class="muted">떨어지는 날에는 차분하게 정하기 어렵습니다. 미리 적어 두고 그대로 합니다.</span></li>
-    </ul>
-    <p class="muted">2017년 9월 25일부터의 업비트 하루 마감 가격으로 계산합니다. 투자 권유가 아닙니다.</p>
+    <h1 class="sub"><button class="back" aria-label="뒤로"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>하락 대비</h1>
+    <div class="tile"><span class="label" id="fallFor"></span><b id="fallLeft" class="n big"></b><div id="falls" class="chips"></div></div>
+    <div class="pair"><div class="tile"><span class="label">1XRP 가격</span><b id="fallPrice" class="n">-</b></div><div class="tile"><span class="label">다시 돌아오려면</span><b id="fallBack" class="n"></b></div></div>
+    <h2>실제로 있었던 일</h2>
+    <p id="pastWait" class="muted hint">지난 가격을 받는 중입니다.</p>
+    <div id="pastFalls" class="pair"></div>
+    <div class="tile fold" id="pastMore" hidden><details><summary>언제 얼마나 떨어졌나요</summary><ul id="pastText" class="notes"></ul></details></div>
+    <div class="tile"><h2>떨어지기 전에 정해 둘 것</h2>
+      <ul class="notes">
+        <li><b>없어도 생활에 문제없는 돈인지</b><span class="muted">곧 쓸 돈이나 빌린 돈이면 가장 쌀 때 팔아야 할 수 있습니다.</span></li>
+        <li><b>얼마까지 내려가면 어떻게 할지</b><span class="muted">떨어지는 날에는 차분하게 정하기 어렵습니다. 미리 적어 두고 그대로 합니다.</span></li>
+      </ul></div>
+    <p class="muted hint">앞으로 그렇게 된다는 예측이 아닙니다. 2017년 9월 25일부터의 업비트 하루 마감 가격으로 계산했고 투자 권유가 아닙니다.</p>
   </section>
   <section id="safe" class="page" hidden>
-    <h1 class="sub"><button class="back" aria-label="뒤로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>사기 예방</h1>
-    <h2>XRP를 보내기 전에</h2>
-    <ul class="notes">
+    <h1 class="sub"><button class="back" aria-label="뒤로"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>사기 예방</h1>
+    <div class="tile"><h2>XRP를 보내기 전에</h2><ol class="notes steps">
       <li><b>태그를 꼭 넣기</b><span class="muted">거래소로 보낼 때는 주소와 함께 데스티네이션 태그라는 숫자가 필요합니다. 빠뜨리면 받는 사람 계정에 들어오지 않아 복구를 요청해야 하고, 못 찾을 수도 있습니다.</span></li>
       <li><b>주소는 복사하고 맞춰 보기</b><span class="muted">앞뒤 몇 글자를 받는 곳의 화면과 비교합니다. 문자로 온 주소나 지난 전송 기록의 비슷한 주소를 그대로 쓰지 않습니다.</span></li>
       <li><b>네트워크가 같은지 보기</b><span class="muted">보내는 곳과 받는 곳이 같은 네트워크인지 확인합니다. 이름이 XRP여도 네트워크가 다르면 사라질 수 있습니다.</span></li>
       <li><b>조금만 먼저 보내기</b><span class="muted">코인 전송은 취소할 수 없습니다. 처음 보내는 곳이면 적은 양을 보내 도착한 것을 본 뒤에 나머지를 보냅니다.</span></li>
-    </ul>
-    <h2>이런 말이 나오면 사기</h2>
-    <ul class="notes">
+    </ol></div>
+    <div class="tile"><h2>이런 말이 나오면 사기</h2><ul class="notes">
       <li><b>복구 문구나 인증번호를 알려 달라</b><span class="muted">지갑의 복구 문구, 비밀번호, 인증번호는 고객센터 직원에게도 알려 줄 일이 없습니다. 묻는 사람은 모두 사기입니다.</span></li>
       <li><b>XRP를 보내면 두 배로 돌려준다</b><span class="muted">리플은 회사도 임원도 XRP를 보내 달라고 하지 않는다고 밝혔습니다. 대표의 얼굴과 목소리를 합성한 영상이 많습니다.</span></li>
       <li><b>원금 보장, 확실한 수익, 상장 정보</b><span class="muted">단체 대화방의 추천이나 대신 투자해 주겠다는 말도 같습니다. 수익을 보장할 수 있는 사람은 없습니다.</span></li>
       <li><b>찾으려면 세금이나 수수료를 먼저 내라</b><span class="muted">가짜 거래소가 쓰는 말입니다. 돈을 더 보내도 돌려주지 않습니다.</span></li>
       <li><b>지갑을 연결하면 무료 코인을 준다</b><span class="muted">가짜 사이트에 연결하고 승인하면 지갑이 털릴 수 있습니다. 모르는 링크는 열지 않습니다.</span></li>
-    </ul>
+    </ul></div>
     <h2>당했다면 바로</h2>
-    <ul class="notes">
+    <div class="pair"><a class="tile hot" href="tel:112"><b class="n">112</b><span class="muted">경찰에 전화</span></a><a class="tile hot" href="tel:1332"><b class="n">1332</b><span class="muted">금융감독원 전화</span></a></div>
+    <div class="tile"><ul class="notes">
       <li><b>거래소에 먼저 알리기</b><span class="muted">고객센터에 피해를 알리고 지급정지를 요청합니다. 코인이 거래소에 남아 있을 때 막아야 돌려받을 길이 있고, 개인 지갑으로 빠져나가면 어렵습니다.</span></li>
       <li><b>112에 신고하기</b><span class="muted">경찰청 사이버범죄 신고시스템(ECRM)에서도 접수할 수 있습니다. 투자 사기 상담은 금융감독원 1332입니다.</span></li>
       <li><b>증거 남기기</b><span class="muted">대화 내용, 보낸 주소, 거래 번호(TXID), 이체 내역을 지우지 말고 저장합니다.</span></li>
       <li><b>찾아 주겠다는 사람 조심하기</b><span class="muted">피해금을 찾아 준다며 수수료를 달라는 것도 사기입니다.</span></li>
-    </ul>
-    <p class="muted">2026년 12월 28일에 확인한 내용입니다. 신고 방법과 번호는 바뀔 수 있습니다.</p>
+    </ul></div>
+    <p class="muted hint">2026년 12월 28일에 확인한 내용입니다. 신고 방법과 번호는 바뀔 수 있습니다.</p>
   </section>
   <section id="brief" class="page" hidden>
-    <h1 class="sub"><button class="back" aria-label="뒤로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>시장 요약</h1>
-    <p id="age" class="muted">요약을 받는 중입니다.</p>
+    <h1 class="sub"><button class="back" aria-label="뒤로"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>시장 요약</h1>
+    <div class="tile hot"><p id="sum">요약을 받는 중입니다.</p><p id="more"></p></div>
+    <p id="age" class="muted hint"></p>
     <button id="retry" class="plain" hidden>다시 시도</button>
-    <p id="sum"></p>
-    <ul id="signals" class="signals"></ul>
+    <ul id="signals" class="tile trio signals" hidden></ul>
     <h2 id="datesTitle" hidden>볼 날짜</h2>
-    <p id="datesHint" class="muted" hidden>한국 시간입니다. 호재와 악재는 결과가 그렇게 나왔을 때의 이야기입니다. 제목 옆 괄호는 지금까지 나온 전망으로 본 가능성이라 틀릴 수 있고, 근거를 찾지 못한 일정에는 없습니다.</p>
     <ul id="dates"></ul>
     <button id="allDates" class="plain" hidden></button>
     <button id="calendar" class="plain" hidden>폰 달력에 넣기</button>
-    <p id="calendarNote" class="muted" role="status"></p>
+    <p id="calendarNote" class="muted hint" role="status"></p>
+    <p id="datesHint" class="muted hint" hidden>한국 시간입니다. 호재와 악재는 결과가 그렇게 나왔을 때의 이야기입니다. 전망은 지금까지 나온 자료로 본 가능성이라 틀릴 수 있고, 근거를 찾지 못한 일정에는 없습니다.</p>
     <h2 id="numsTitle" hidden>주요 숫자</h2>
-    <dl id="nums" class="nums"></dl>
+    <dl id="nums" class="tile nums" hidden></dl>
     <h2 id="partsTitle" hidden>자세한 글</h2>
-    <div id="parts"></div>
-    <p class="care muted">인공지능이 공개 자료를 정리한 글이라 틀릴 수 있습니다. 투자 권유가 아니니 참고로만 봐 주세요.</p>
+    <div id="parts" class="tile fold" hidden></div>
+    <p class="muted hint">인공지능이 정리한 글이라 틀릴 수 있습니다. 투자 권유가 아니니 참고로만 봐 주세요.</p>
   </section>
   <section id="set" class="page" hidden>
     <h1>설정</h1>
-    <h2>화면 모드</h2>
-    <div class="views flat" role="group" aria-label="화면 모드"><button data-set="mode" data-value="day">주간</button><button data-set="mode" data-value="night">야간</button><button data-set="mode" data-value="auto">자동</button></div>
-    <p class="muted">자동은 폰의 다크 모드 설정을 따라갑니다.</p>
-    <h2>글자 크기</h2>
-    <div class="views flat" role="group" aria-label="글자 크기"><button data-set="size" data-value="100">보통</button><button data-set="size" data-value="112">크게</button><button data-set="size" data-value="125">더 크게</button></div>
-    <h2>처음 보이는 차트</h2>
-    <div class="views flat" role="group" aria-label="처음 보이는 차트"><button data-set="unit" data-value="H1">1시간</button><button data-set="unit" data-value="H4">4시간</button><button data-set="unit" data-value="D">일</button><button data-set="unit" data-value="W">주</button><button data-set="unit" data-value="M">전체</button></div>
-    <p class="muted">전체는 업비트 상장일인 2017년 9월 25일부터를 한 달에 한 봉으로 보여줍니다. 일과 주도 옆으로 밀면 상장일까지 볼 수 있습니다.</p>
-    <h2>업데이트</h2>
-    <p id="versions" class="muted"></p>
-    <button id="checkNow" class="plain">지금 확인</button>
-    <p id="updateNote" class="muted" role="status"></p>
-    <h2>저장된 것 지우기</h2>
-    <p class="muted">위에서 고른 설정과 저장해 둔 시세, 요약을 이 폰에서 지웁니다. 개인정보는 처음부터 저장하지 않습니다.</p>
-    <button id="erase" class="plain">모두 지우기</button>
-    <p class="care muted">가격은 업비트, 요약은 인공지능이 정리한 공개 자료입니다. 틀릴 수 있으며 투자 권유가 아닙니다.</p>
+    <div class="tile"><h2>화면 모드</h2><div class="views" role="group" aria-label="화면 모드"><button data-set="mode" data-value="day">주간</button><button data-set="mode" data-value="night">야간</button><button data-set="mode" data-value="auto">자동</button></div><p class="muted">자동은 폰의 다크 모드 설정을 따라갑니다.</p></div>
+    <div class="tile"><h2>글자 크기</h2><div class="views" role="group" aria-label="글자 크기"><button data-set="size" data-value="100">보통</button><button data-set="size" data-value="112">크게</button><button data-set="size" data-value="125">더 크게</button></div></div>
+    <div class="tile"><h2>처음 보이는 차트</h2><div class="views" role="group" aria-label="처음 보이는 차트"><button data-set="unit" data-value="H1">1시간</button><button data-set="unit" data-value="H4">4시간</button><button data-set="unit" data-value="D">일</button><button data-set="unit" data-value="W">주</button><button data-set="unit" data-value="M">전체</button></div><p class="muted">전체는 업비트에 상장한 2017년 9월 25일부터입니다. 일과 주도 옆으로 밀면 그날까지 볼 수 있습니다.</p></div>
+    <div class="tile"><h2>업데이트</h2><dl class="nums"><div><dt>화면</dt><dd id="builtAt">-</dd></div><div><dt>시장 요약</dt><dd id="briefAt">-</dd></div></dl><button id="checkNow" class="plain">지금 확인</button><p id="updateNote" class="muted" role="status"></p></div>
+    <div class="tile"><h2>저장된 것 지우기</h2><p class="muted">위에서 고른 설정과 저장해 둔 시세, 요약을 이 폰에서 지웁니다. 개인정보는 처음부터 저장하지 않습니다.</p><button id="erase" class="plain">모두 지우기</button></div>
+    <p class="muted hint">가격은 업비트, 요약은 인공지능이 정리한 공개 자료입니다. 틀릴 수 있으며 투자 권유가 아닙니다.</p>
   </section>
   <nav id="tabs" aria-label="화면">
     <button data-page="home"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>홈</button>
@@ -333,12 +352,28 @@ function addLayer(at, part) {
   priceAt = Math.max(priceAt, at);
 }
 const addHours = (at, hours) => addLayer(at, { H1: hours, H4: whole(hours, UNITS.H4), D: whole(hours, UNITS.D) });
+// priceAt = time of the last trade or, before the live connection, of the last downloaded candle
+const fresh = () => Date.now() - priceAt < 10 * MIN;
+// Set through the style object, which the content security policy allows; a style attribute in the HTML would be blocked
+let priceFit = "";
+function fitPrice() {
+  const e = $("price"), key = e.textContent.replace(/\d/g, "0") + innerWidth + document.documentElement.className;
+  if (!e.clientWidth || priceFit === key) return;
+  priceFit = key; e.style.fontSize = "";
+  let size = parseFloat(getComputedStyle(e).fontSize);
+  for (let i = 0; i < 3 && e.scrollWidth > e.clientWidth; i++) e.style.fontSize = (size *= e.clientWidth / e.scrollWidth * .98) + "px";
+}
 function trade(price, volume) {
   const now = priceAt = Date.now();
   Object.keys(bars).forEach(id => {
     const list = bars[id], last = list[list.length - 1], t = barStart(now, UNITS[id]);
     if (!last) return;
-    if (t > last.t) list.push({ t, open: price, high: price, low: price, close: price, volume });
+    if (t > last.t) {
+      const bar = { t, open: price, high: price, low: price, close: price, volume }, top = layers[layers.length - 1];
+      list.push(bar);
+      // W and M are rebuilt from D in addLayer, so only H1, H4 and D are stored
+      if (top && ["H1", "H4", "D"].includes(id)) (top[id] = top[id] || []).push(bar);
+    }
     else { last.close = price; last.high = Math.max(last.high, price); last.low = Math.min(last.low, price); last.volume += volume; }
   });
 }
@@ -412,6 +447,13 @@ function tick() {
 
 // ---- Home ----
 let drawnAt = 0;
+// Missing = a gap of more than one hour before a bar of today while the hourly request is outstanding (refill). Returns bars.D itself when nothing is missing
+function fullDays() {
+  const start = barStart(priceAt, UNITS.D), i = refill ? bars.H1.findIndex((c, i) => i && c.t >= start && c.t - bars.H1[i - 1].t > HOUR) : -1;
+  if (i < 0) return bars.D;
+  const from = barStart(bars.H1[i - 1].t, UNITS.D);
+  return bars.D.filter(c => c.t < from);
+}
 const present = () => bars.H1.length ? bars.H1[bars.H1.length - 1].close : 0;
 function changeOf(coin, days) {
   const list = bars.D, price = coin === "XRP" ? present() : bitcoin, t = barStart(coin === "XRP" ? priceAt : Date.now(), UNITS.D) - days * DAY;
@@ -420,31 +462,52 @@ function changeOf(coin, days) {
 }
 // "받는 중" longer than 60 s means the clock check below broke; "-" means the request failed
 const openedAt = Date.now(), missing = () => navigator.onLine && Date.now() - openedAt < MIN;
-function putMissing(id) { setText(id, missing() ? "받는 중" : "-"); $(id).className = missing() ? "wait" : ""; }
-function putChange(id, n) { if (n === null) return putMissing(id); setText(id, pct(n)); $(id).className = tone(Number(n.toFixed(1))); }
+function putMissing(id) { setText(id, missing() ? "받는 중" : "-"); delete $(id).dataset.shown; $(id).className = missing() ? "wait" : "n"; }
+function putChange(id, n) { if (n === null) return putMissing(id); setText(id, pct(n)); $(id).className = "n " + tone(Number(n.toFixed(1))); }
+const won = text => text + "<small>원</small>", fill = (id, html) => { if ($(id).dataset.shown !== html) $(id).innerHTML = $(id).dataset.shown = html; };
 function draw() {
   drawnAt = Date.now();
-  const hour = bars.H1[bars.H1.length - 1], start = barStart(priceAt, UNITS.D), at = bars.D.findIndex(c => c.t === start), day = bars.D[at], before = bars.D[at - 1];
+  // fullDays() cuts those days off, here as in the calendar and the week strip
+  const hour = bars.H1[bars.H1.length - 1], start = barStart(priceAt, UNITS.D), at = fullDays() !== bars.D ? -1 : bars.D.findIndex(c => c.t === start), day = bars.D[at], before = bars.D[at - 1];
   $("status").className = "muted" + (socketLive ? " live" : "");
   setText("status", socketLive ? "업비트 실시간" : !hour ? "연결 중" : Date.now() - priceAt < MIN && navigator.onLine ? "업비트, 연결 중" : `업비트 ${dayText(priceAt)} ${clock(priceAt)} 가격`);
   if (!hour) return ["d7", "d30", "d90", "high", "low", "btc", "btc30"].forEach(putMissing);
   const price = hour.close, html = one(price) + "<span>원</span>", today = koreanDay(Date.now()), from = koreanDay(start), now = start === barStart(Date.now(), UNITS.D);
-  if ($("price").dataset.shown !== html) $("price").innerHTML = $("price").dataset.shown = html;
+  fill("price", html); fitPrice(); setText("priceName", fresh() ? "지금 1XRP" : "마지막으로 받은 가격");
   const up = day && before ? price - before.close : null;
   setText("today", up === null ? "" : up ? `${up > 0 ? "+" : ""}${one(up)}원 (${pct(up / before.close * 100, 2)})` : "변화 없음");
   $("today").className = tone(up);
   const since = !now ? dayText(start) : from === today ? "오늘" : "어제", word = !now ? "그날" : from === today ? "오늘" : "어제부터";
   setText("since", up === null ? "" : since + " 오전 9시부터"); setText("highName", word + " 최고"); setText("lowName", word + " 최저");
   [7, 30, 90].forEach(n => putChange("d" + n, changeOf("XRP", n)));
-  const put = (id, text) => { if (!text) return putMissing(id); setText(id, text); $(id).className = ""; };
-  put("high", day && one(day.high) + "원"); put("low", day && one(day.low) + "원"); put("btc", bitcoin && num(bitcoin / 1e4) + "만원");
+  const put = (id, html) => { if (!html) return putMissing(id); fill(id, html); $(id).className = "n"; };
+  put("high", day && won(one(day.high))); put("low", day && won(one(day.low))); put("btc", bitcoin && num(bitcoin / 1e4) + "<small>만원</small>");
   putChange("btc30", changeOf("BTC", 30));
-  drawMonth(); drawGoal(); drawDrop();
+  drawTools(); drawMonth(); drawGoal(); drawDrop();
   if (!$("home").hidden) drawChart(bars[unit]);
 }
 
 // ---- Chart ----
 // view keeps the last drawn geometry; zoom and pan limits depend on it
+// Runs only while the page "tool" is shown; the distance from the peak needs listed.json, "-" until then
+const deep = rate => `--deep: ${(.14 + Math.min(1, Math.abs(rate) / 8) * .5).toFixed(2)}`, move = rate => rate > 0 ? "rise day-move" : rate < 0 ? "fall day-move" : "";
+function drawTools() {
+  if (here !== "tool") return;
+  const list = fullDays(), end = list.length - 1, price = present();
+  if (end > 0) {
+    const from = list[end].t - kst(list[end].t).getUTCDay() * DAY;
+    fill("weekDays", [..."일월화수목금토"].map((name, i) => {
+      const at = list.findIndex(c => c.t === from + i * DAY), rate = at > 0 ? Number(((list[at].close / list[at - 1].close - 1) * 100).toFixed(1)) : null;
+      return `<span class="${rate === null ? "" : move(rate)}" style="${deep(rate || 0)}">${name}<b>${rate === null ? "" : (rate > 0 ? "+" : "") + rate.toFixed(1)}</b></span>`;
+    }).join(""));
+  }
+  if (brief) fill("goalNow", won(num(OUTLOOK.Short.Mid * brief.fx)));
+  if (price && list[0].t === LISTED) {
+    const off = (price / Math.max(...list.slice(0, -1).map(c => c.close)) - 1) * 100;
+    setText("dropNow", pct(off, 0)); $("dropNow").className = "n " + tone(Math.round(off));
+  }
+}
+
 const AVERAGES = [5, 10, 20, 60, 120], AHEAD = 2, view = { plot: 300, total: 0, span: 0, right: -AHEAD, hover: null };
 function limitView() {
   view.span = Math.max(10, Math.min(view.span, view.plot * 2, Math.max(12, view.total + 4)));
@@ -468,7 +531,7 @@ function averageOf(list, count, from, to, key) {
 }
 const STEPS = [2, 3, 6, 12].map(h => h * HOUR).concat([1, 2, 7, 14].map(d => d * DAY));
 function timeAxis(ms, gap) {
-  const month = t => kst(t).getUTCFullYear() * 12 + kst(t).getUTCMonth(), step = STEPS.find(v => v >= ms && v / ms * gap >= 72), months = [1, 2, 3, 6, 12, 24, 36].find(n => n * 30 * DAY / ms * gap >= (n < 12 ? 64 : 44)) || 60;
+  const month = t => kst(t).getUTCFullYear() * 12 + kst(t).getUTCMonth(), step = STEPS.find(v => v >= ms && v / ms * gap >= 70), months = [1, 2, 3, 6, 12, 24, 36].find(n => n * 30 * DAY / ms * gap >= (n < 12 ? 64 : 44)) || 60;
   return {
     group: step ? t => Math.floor((t + 9 * HOUR - (step >= 7 * DAY ? 4 * DAY : 0)) / step) : t => Math.floor(month(t) / months),
     major: !step ? t => months < 12 ? kst(t).getUTCFullYear() : 0 : step >= DAY ? month : koreanDay,
@@ -600,16 +663,20 @@ function goodMarket(m) {
     && Array.isArray(m.dates) && m.dates.length <= 40 && m.dates.every(d => Array.isArray(d) && /^\d{4}-\d\d-\d\d$/.test(d[0]) && !isNaN(Date.parse(d[0])) && /^(\d\d:\d\d)?$/.test(d[1]) && textUpTo(d[2], 30) && textUpTo(d[3], 80, 0) && (d[4] === undefined || Array.isArray(d[4]) && ["up", "down", "even"].includes(d[4][0]) && textUpTo(d[4][1], 16) && textUpTo(d[4][2], 60)))
     && Array.isArray(m.parts) && m.parts.length > 0 && m.parts.length <= 8 && m.parts.every(x => Array.isArray(x) && textUpTo(x[0], 20) && textUpTo(x[1], 400) && textUpTo(x[2], 100));
 }
-const comingDates = () => brief.dates.filter(([d]) => koreanDay(Date.parse(d + "T00:00:00+09:00")) >= koreanDay(Date.now()));
+const leftText = days => days === 0 ? "오늘" : days === 1 ? "내일" : days + "일 뒤", comingDates = () => brief.dates.filter(([d]) => koreanDay(Date.parse(d + "T00:00:00+09:00")) >= koreanDay(Date.now()));
 function drawBrief() {
   $("retry").hidden = !!brief || !triedAt;
-  ["datesTitle", "datesHint", "numsTitle", "partsTitle"].forEach(id => $(id).hidden = !brief);
+  ["datesTitle", "datesHint", "numsTitle", "nums", "partsTitle", "parts"].forEach(id => $(id).hidden = !brief);
   drawnDay = koreanDay(Date.now());
   if (!brief) return;
   const at = Date.parse(brief.at), today = koreanDay(Date.now()), age = today - koreanDay(at);
-  setText("age", `${dayText(at)} ${clock(at)}에 정리했습니다. ` + (age > 2 ? `${age}일 동안 새 요약이 없어 지금과 다를 수 있습니다.` : "매일 아침 새로 올라옵니다."));
-  setText("sum", brief.sum);
-  $("signals").innerHTML = brief.signals.map(([k, t]) => `<li class="${k}">${plainText(t)}</li>`).join("");
+  setText("age", `${dayText(at)} ${clock(at)}에 인공지능이 공개 자료로 정리했습니다. ` + (age > 2 ? `${age}일 동안 새 요약이 없어 지금과 다를 수 있습니다.` : "매일 아침 새로 올라옵니다."));
+  // Split at the first ". "; a single sentence leaves #more empty
+  // No regex lookbehind here: Safari before 16.4 refuses the whole script
+  const cut = brief.sum.search(/[.!?] /) + 1;
+  setText("sum", cut ? brief.sum.slice(0, cut) : brief.sum); setText("more", cut ? brief.sum.slice(cut + 1) : ""); setText("briefLead", brief.sum);
+  setText("briefPill", age > 2 ? `${age}일 전 글` : age > 0 || age < 0 ? dayText(at) : "오늘 " + clock(at));
+  $("signals").hidden = !brief.signals.length; $("signals").innerHTML = brief.signals.map(([k, t]) => `<li class="${k}">${plainText(t)}</li>`).join("");
   const rows = [["미국 기준금리", brief.rate], ["원/달러 환율", one(brief.fx) + "원"]];
   if (brief.hike) rows.push([brief.hike.text, brief.hike.pct + "%", brief.hike.on]);
   if (brief.escrow) rows.push([`${brief.escrow.on} 리플 물량`, `${brief.escrow.freed}억 풀고 ${brief.escrow.locked}억 다시 묶음`]);
@@ -618,13 +685,18 @@ function drawBrief() {
   const coming = comingDates();
   $("dates").innerHTML = (everyDate ? coming : coming.slice(0, SHORT)).map(([d, time, title, why, lean]) => {
     const t = Date.parse(d + "T00:00:00+09:00"), left = koreanDay(t) - today, ways = /^호재: (.+?) \/ 악재: (.+?)(?:\. (.+))?$/.exec(why);
-    return `<li><div class="day"><b>${plainText(title)}${lean ? ` <em class="${lean[0]}">(${plainText(lean[1])})</em>` : ""}</b><span>${left === 0 ? "오늘" : left === 1 ? "내일" : left + "일 뒤"}</span></div><div class="muted">${dayText(t)} ${"일월화수목금토"[kst(t).getUTCDay()]}요일${time ? " " + clock(Date.parse(`${d}T${time}:00+09:00`)) : ""}</div>`
-      + (ways ? `<div class="way"><i class="good">호재</i>${plainText(ways[1])}</div><div class="way"><i class="bad">악재</i>${plainText(ways[2])}</div>` + (ways[3] ? `<p class="muted">${plainText(ways[3])}</p>` : "") : why ? `<p>${plainText(why)}</p>` : "") + (lean ? `<p class="muted">근거: ${plainText(lean[2])}</p>` : "") + "</li>";
-  }).join("") || "<li>새 일정을 기다리는 중입니다.</li>";
+    return `<li class="tile"><div class="when"><span class="muted">${dayText(t)} (${"일월화수목금토"[kst(t).getUTCDay()]})${time ? " " + clock(Date.parse(`${d}T${time}:00+09:00`)) : ""}</span><span class="pill">${leftText(left)}</span></div><b class="title">${plainText(title)}</b>`
+      + (lean ? `<div class="guess"><span class="label">지금까지의 전망</span><b class="${lean[0]}">${plainText(lean[1])}</b><span class="muted">${plainText(lean[2])}</span></div>` : "")
+      + (ways ? `<div class="way"><i class="good">호재</i>${plainText(ways[1])}</div><div class="way"><i class="bad">악재</i>${plainText(ways[2])}</div>` + (ways[3] ? `<p class="muted">${plainText(ways[3])}</p>` : "") : why ? `<p>${plainText(why)}</p>` : "") + "</li>";
+  }).join("") || "<li class=\"tile\">새 일정을 기다리는 중입니다.</li>";
   $("allDates").hidden = coming.length <= SHORT;
   setText("allDates", everyDate ? "줄여 보기" : `일정 ${coming.length}개 모두 보기`);
   $("calendar").hidden = !coming.length;
-  setText("nextDay", coming.length ? `다음 볼 날짜: ${dayText(Date.parse(coming[0][0] + "T00:00:00+09:00"))} ${coming[0][2]}` : "매일 아침 새로 쓰는 정리");
+  const next = coming[0], days = next && koreanDay(Date.parse(next[0] + "T00:00:00+09:00")) - today;
+  setText("nextDay", next ? `다음: ${dayText(Date.parse(next[0] + "T00:00:00+09:00"))} ${next[2]} (${leftText(days)})` : "매일 아침 새로 쓰는 정리");
+  $("nextLeft").hidden = !next; setText("nextLeft", next ? leftText(days) : "");
+  setText("nextTitle", next ? next[2] : "새 일정을 기다리는 중"); setText("nextLean", next && next[4] ? `전망: ${next[4][1]}` : next ? dayText(Date.parse(next[0] + "T00:00:00+09:00")) : "");
+  drawSettings(); drawTools();
 }
 $("allDates").onclick = () => { everyDate = !everyDate; drawBrief(); if (!everyDate) $("datesTitle").scrollIntoView(); };
 // One history entry below home at most two deep: home > tool > one of TOOLS
@@ -655,33 +727,34 @@ const monthOf = t => kst(t).getUTCFullYear() * 12 + kst(t).getUTCMonth();
 // Drops alerts stored by the page before 2026-12-27
 localStorage.removeItem("xrp-brief-alerts");
 function drawMonth() {
-  if (here !== "month" || bars.D.length < 2) return;
-  const list = bars.D, first = monthOf(list[1].t), last = monthOf(list[list.length - 1].t), month = monthAt === null ? last : Math.max(first, Math.min(last, monthAt));
+  const list = fullDays();
+  if (here !== "month" || list.length < 2) return;
+  const first = monthOf(list[1].t), last = monthOf(list[list.length - 1].t), month = monthAt === null ? last : Math.max(first, Math.min(last, monthAt));
   const days = list.map((c, i) => ({ ...c, rate: i ? (c.close / list[i - 1].close - 1) * 100 : 0 })).filter((c, i) => i && monthOf(c.t) === month);
   setText("monthName", `${Math.floor(month / 12)}년 ${month % 12 + 1}월`);
   $("monthPrev").disabled = month <= first; $("monthNext").disabled = month >= last;
   const before = list[list.findIndex(c => c.t === days[0].t) - 1].close, whole = (days[days.length - 1].close / before - 1) * 100, count = f => days.filter(c => f(Number(c.rate.toFixed(1)))).length;
-  setText("monthSum", `오른 날 ${count(n => n > 0)}일, 내린 날 ${count(n => n < 0)}일, 한 달 동안 ${pct(whole)}`);
+  setText("monthRate", pct(whole)); $("monthRate").className = "n " + tone(Number(whole.toFixed(1))); setText("monthUps", count(n => n > 0) + "일"); setText("monthDowns", count(n => n < 0) + "일");
   const start = Date.UTC(Math.floor(month / 12), month % 12, 1), size = new Date(Date.UTC(Math.floor(month / 12), month % 12 + 1, 0)).getUTCDate();
   const html = [..."일월화수목금토"].map(d => `<i>${d}</i>`).join("") + "<span></span>".repeat(new Date(start).getUTCDay()) + Array.from({ length: size }, (_, i) => {
     const c = days.find(d => d.t === start + i * DAY), rate = c && Number(c.rate.toFixed(1));
     if (!c) return `<span>${i + 1}</span>`;
-    return `<button data-day="${c.t}" aria-pressed="${c.t === dayAt}" class="${rate > 0 ? "rise" : rate < 0 ? "fall" : ""}" style="--deep: ${(.14 + Math.min(1, Math.abs(rate) / 8) * .5).toFixed(2)}" aria-label="${dayText(c.t)} ${pct(rate)}"><i>${i + 1}</i><b>${rate > 0 ? "+" : ""}${rate.toFixed(1)}</b></button>`;
+    return `<button data-day="${c.t}" aria-pressed="${c.t === dayAt}" class="${move(rate)}" style="${deep(rate)}" aria-label="${dayText(c.t)} ${pct(rate)}"><i>${i + 1}</i><b>${rate > 0 ? "+" : ""}${rate.toFixed(1)}</b></button>`;
   }).join("");
-  if ($("monthDays").dataset.shown !== html) $("monthDays").innerHTML = $("monthDays").dataset.shown = html;
-  const day = days.find(c => c.t === dayAt), live = dayAt === list[list.length - 1].t;
+  fill("monthDays", html);
+  const day = days.find(c => c.t === dayAt), live = dayAt === bars.D[bars.D.length - 1].t, running = live && dayAt === barStart(Date.now(), UNITS.D);
   $("monthDay").hidden = !day;
-  if (day) $("monthDay").innerHTML = [[dayText(day.t) + (live ? " (오늘)" : ""), pct(day.rate, 2)], [live ? "지금 가격" : "마감 가격", one(day.close) + "원"], ["시작 가격", one(day.open) + "원"], ["최고 가격", one(day.high) + "원"], ["최저 가격", one(day.low) + "원"]].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
+  if (day) fill("monthDay", `<span class="head">${dayText(day.t)}${!running ? "" : koreanDay(day.t) === koreanDay(Date.now()) ? " (오늘)" : " (오전 9시까지)"}<span class="label">${!live ? "마감" : running ? "지금" : "마지막"} 가격</span></span><span class="head"><b class="n ${tone(Number(day.rate.toFixed(2)))}">${pct(day.rate, 2)}</b><b class="n" style="margin-left: auto">${won(one(day.close))}</b></span><dl class="trio" style="margin-top: 10px">` + [["시작", day.open], ["최고", day.high], ["최저", day.low]].map(([k, v]) => `<div><dt class="label">${k}</dt><dd>${one(v)}원</dd></div>`).join("") + "</dl>");
 }
 [["monthPrev", -1], ["monthNext", 1]].forEach(([id, step]) => $(id).onclick = () => { monthAt = (monthAt === null ? monthOf(bars.D[bars.D.length - 1].t) : monthAt) + step; dayAt = 0; drawMonth(); });
 $("monthDays").onclick = e => { const b = e.target.closest("[data-day]"); if (!b) return; dayAt = Number(b.dataset.day) === dayAt ? 0 : Number(b.dataset.day); drawMonth(); };
 
 // ---- Targets ----
 // Researched 2026-12-27 from press coverage, not from the original reports. Short = mean of two articles; Long = lowest / middle / highest after dropping the two extremes
-const CASES = { High: "낙관", Mid: "평균", Low: "비관" }, OUTLOOK = {
-  Short: { end: Date.parse("2027-12-31T23:59:59+09:00"), when: "2027년 말", High: 2.15, Mid: 1.22, Low: .48, how: "같은 매체가 며칠 간격으로 낸 두 기사의 낙관, 기본, 비관 값을 각각 평균했습니다.",
+const OUTLOOK = {
+  Short: { end: Date.parse("2027-12-31T23:59:59+09:00"), when: "2027년 말", name: "기사 2개의 평균, 1XRP", High: 2.15, Mid: 1.22, Low: .48, how: "같은 매체가 며칠 간격으로 낸 두 기사의 낙관, 기본, 비관 값을 각각 평균했습니다.",
     sources: [["24/7 Wall St. (2026년 12월 21일)", "$0.45 / 1.12 / 2.24"], ["24/7 Wall St. (2026년 12월 25일)", "$0.51 / 1.32 / 2.06"], ["스탠다드차타드 (넣지 않음, 규제 법안 통과가 조건)", "$7"]] },
-  Long: { end: Date.parse("2030-12-31T23:59:59+09:00"), when: "2030년 말", High: 10, Mid: 3, Low: .6, how: "전망 6개에서 가장 낮은 것과 높은 것을 하나씩 뺐습니다. 남은 네 개의 최고가 낙관, 가운데 두 개의 평균이 평균, 최저가 비관입니다.",
+  Long: { end: Date.parse("2030-12-31T23:59:59+09:00"), when: "2030년 말", name: "전망 4개의 가운데, 1XRP", High: 10, Mid: 3, Low: .6, how: "전망 6개에서 가장 낮은 것과 높은 것을 하나씩 뺐습니다. 남은 네 개의 최고가 낙관, 가운데 두 개의 평균이 평균, 최저가 비관입니다.",
     sources: [["비트와이즈 비관 (2025년 4월, 뺌)", "$0.13"], ["모틀리풀 (2026년 9월)", "$0.60"], ["모틀리풀 (2026년 11월)", "$2"], ["모틀리풀 (2026년 10월)", "$4"], ["24/7 Wall St. (2026년 6월, $8~12)", "$10"], ["스탠다드차타드 (2026년 2월, 뺌)", "$28"]] },
 };
 let look = "Short", sourcesFor = "";
@@ -689,12 +762,16 @@ function drawGoal() {
   if (here !== "goal") return;
   const data = OUTLOOK[look], price = present(), fx = brief ? brief.fx : 0;
   document.querySelectorAll("[data-look]").forEach(b => b.setAttribute("aria-pressed", b.dataset.look === look));
-  const html = Object.keys(CASES).map(k => {
-    const won = data[k] * fx, rate = price && fx ? (won / price - 1) * 100 : null;
-    return `<li><span>${CASES[k]}<span class="muted" style="display: block">$${data[k].toFixed(2)}</span></span><span><b>${fx ? num(won) + "원" : "환율을 받는 중"}</b><span class="${rate === null ? "" : tone(rate)}">${rate === null ? "" : "지금보다 " + pct(rate)}</span></span></li>`;
-  }).join("");
-  if ($("cases").dataset.shown !== html) $("cases").innerHTML = $("cases").dataset.shown = html;
-  setText("lookNote", (Date.now() > data.end ? `${data.when}이 지난 전망입니다. ` : "") + (fx ? `1XRP 가격입니다. 1달러를 ${one(fx)}원으로 계산했습니다(${dayText(Date.parse(brief.at))} 요약의 환율).` : "1XRP 가격입니다."));
+  ["High", "Mid", "Low"].forEach(k => {
+    const value = data[k] * fx, rate = price && fx ? (value / price - 1) * 100 : null;
+    fill("case" + k, fx ? won(num(value)) : "-");
+    setText("rate" + k, rate === null ? "" : (k === "Mid" ? (fresh() ? "지금" : dayText(priceAt)) + "보다 " : "") + pct(rate)); $("rate" + k).className = rate === null ? "" : tone(rate);
+  });
+  setText("caseName", data.name);
+  const spot = n => Math.max(0, Math.min(100, (n - data.Low) / (data.High - data.Low) * 100)) + "%";
+  $("range").hidden = $("ends").hidden = !(price && fx);
+  if (price && fx) { $("range").querySelector(".here").style.left = spot(price / fx); $("range").querySelector(".mid").style.left = spot(data.Mid); setText("endLow", num(data.Low * fx)); setText("endNow", `${fresh() ? "지금" : dayText(priceAt)} ${one(price)}원`); $("endNow").style.left = spot(price / fx); $("endNow").style.transform = `translateX(-${spot(price / fx)})`; setText("endHigh", num(data.High * fx)); }
+  setText("lookNote", (Date.now() > data.end ? `${data.when}이 지난 전망입니다. ` : "") + (fx ? `전망 $${data.Low.toFixed(2)}, $${data.Mid.toFixed(2)}, $${data.High.toFixed(2)}를 1달러 ${one(fx)}원으로 바꿨습니다(${dayText(Date.parse(brief.at))} 요약의 환율).` : failed ? "환율을 받지 못해 원으로 바꾸지 못했습니다." : "환율을 받는 중입니다."));
   if (sourcesFor === look) return;
   sourcesFor = look;
   setText("lookHow", data.how);
@@ -719,23 +796,27 @@ function pastFalls() {
     if (list[i + 365]) { tries++; if (list[i + 365].close < c.close) lost++; }
   });
   const down = r => Math.round(-r * 100) + "%", now = present() || last.close;
+  const short = c => `${kst(c.t).getUTCFullYear()}.${kst(c.t).getUTCMonth() + 1}`, year = c => `${kst(c.t).getUTCFullYear()}년 ${kst(c.t).getUTCMonth() + 1}월`, off = now / peak.close - 1;
+  // Shown as four tiles; the whole texts are in the fold below them
   return [
-    [`최고점에서 ${down(worst.rate)} 하락`, `${monthText(worst.from.t)} ${one(worst.from.close)}원에서 ${monthText(worst.to.t)} ${one(worst.to.close)}원까지 내렸습니다. ` + (worst.back ? `${one(worst.from.close)}원을 다시 넘은 것은 ${monthText(worst.back.t)}입니다.` : "아직 그 가격을 다시 넘지 못했습니다.")],
-    [`하루에 ${down(day)} 하락`, `${at(dayAt)}입니다. ${monthText(weekAt.t)}에는 1주일 동안 ${down(week)} 내렸습니다.`],
-    ["1년을 들고 있어도 손해일 수 있음", `상장 뒤 아무 날에나 사서 1년을 들고 있었다면, 손해인 날이 ${Math.round(lost / tries * 100)}%였습니다.`],
-    [now < peak.close ? `지금은 최고점보다 ${down(now / peak.close - 1)} 낮음` : "지금은 예전 최고점보다 높음", `가장 높았던 마감 가격은 ${at(peak)}의 ${one(peak.close)}원입니다.`],
+    ["-" + down(worst.rate), "최고점에서 바닥까지", `${short(worst.from)}~${short(worst.to)}`, `${monthText(worst.from.t)} ${one(worst.from.close)}원에서 ${monthText(worst.to.t)} ${one(worst.to.close)}원까지 내렸습니다. ` + (worst.back ? `${one(worst.from.close)}원을 다시 넘은 것은 ${monthText(worst.back.t)}입니다.` : "아직 그 가격을 다시 넘지 못했습니다.")],
+    ["-" + down(day), "단 하루에", at(dayAt), `${at(dayAt)} 하루에 ${down(day)} 내렸습니다. ${monthText(weekAt.t)}에는 1주일 동안 ${down(week)} 내렸습니다.`],
+    [Math.round(lost / tries * 100) + "%", "1년 들고도 손해", "아무 날에 샀을 때", `상장 뒤 아무 날에나 사서 1년을 들고 있었다면, 손해인 날이 ${Math.round(lost / tries * 100)}%였습니다.`],
+    [off < 0 ? "-" + down(off) : pct(off * 100, 0), "과거 최고가 대비", `최고 ${one(peak.close)}원`, `가장 높았던 마감 가격은 ${at(peak)}의 ${one(peak.close)}원입니다.`],
   ];
 }
 function drawDrop() {
   if (here !== "drop") return;
   const left = 100 - fall, back = Math.round((100 / left - 1) * 100), price = present();
-  const fill = (id, html) => { if ($(id).dataset.shown !== html) $(id).innerHTML = $(id).dataset.shown = html; };
   fill("falls", FALLS.map(n => `<button data-fall="${n}" aria-pressed="${n === fall}">${n === 50 ? "반 토막" : n === 96 ? "2018년처럼" : n + "%"}</button>`).join(""));
-  fill("fallRows", [["떨어진 폭", `-${fall}%`], ...price ? [["1XRP 가격", one(Math.round(price * left / 100)) + "원"]] : [], ["100만원은", left + "만원"], ["지금 값으로 돌아오려면", `+${num(back)}% 올라야 합니다`]].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join(""));
+  fill("fallFor", `100만원어치가 <b class="down">${fall}%</b> 떨어지면`); fill("fallLeft", left + "<small>만원</small>"); setText("fallBack", `+${num(back)}%`);
+  fill("fallPrice", price ? won(one(Math.round(price * left / 100))) : "-");
   const ready = bars.D.length > 0 && bars.D[0].t === LISTED;
-  $("pastWait").hidden = ready;
+  $("pastWait").hidden = ready; $("pastMore").hidden = !ready;
   if (!ready) return;
-  fill("pastFalls", pastFalls().map(([title, text]) => `<li><b>${title}</b><span class="muted">${text}</span></li>`).join(""));
+  const past = pastFalls();
+  fill("pastFalls", past.map(([n, name, note]) => `<div class="tile fact"><span class="n ${n[0] === "-" ? "down" : ""}">${n}</span><b>${name}</b><span class="muted">${note}</span></div>`).join(""));
+  fill("pastText", past.map(([n, name, , text]) => `<li><b>${name} ${n}</b><span class="muted">${text}</span></li>`).join(""));
 }
 $("falls").onclick = e => { const b = e.target.closest("[data-fall]"); if (b) { fall = Number(b.dataset.fall); drawDrop(); } };
 
@@ -747,7 +828,8 @@ $("gains").innerHTML = GAINS.map(([t, n]) => `<button data-gain="${n}">${t}원</
 function drawTax() {
   const due = Math.max(0, gain - TAX_FREE) * TAX_RATE;
   document.querySelectorAll("[data-gain]").forEach(b => b.setAttribute("aria-pressed", Number(b.dataset.gain) === gain));
-  $("taxRows").innerHTML = [["한 해 이익", num(gain) + "원"], ["세금이 붙는 이익", num(Math.max(0, gain - TAX_FREE)) + "원"], ["낼 세금", due ? num(due) + "원" : "없음"], ["세금을 뺀 이익", num(gain - due) + "원"]].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
+  const name = GAINS.find(g => g[1] === gain)[0];
+  setText("taxFor", `2029년부터 낼 세금 (한 해 이익 ${name}원)`); fill("taxDue", due ? won(num(due)) : "없음"); fill("taxBase", won(num(Math.max(0, gain - TAX_FREE)))); fill("taxLeft", won(num(gain - due)));
 }
 document.querySelectorAll("[data-gain]").forEach(b => b.onclick = () => { gain = Number(b.dataset.gain); drawTax(); });
 drawTax();
@@ -757,7 +839,7 @@ drawTax();
 function drawSettings() {
   document.querySelectorAll("[data-set]").forEach(b => b.setAttribute("aria-pressed", String(settings[b.dataset.set]) === b.dataset.value));
   const built = document.querySelector("meta[name=build]").content.replace(/^(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)(\d\d)$/, "$1-$2-$3T$4:$5:$6Z"), when = t => isNaN(t) ? "" : `${dayText(t)} ${clock(t)}`;
-  setText("versions", `화면: ${when(Date.parse(built))}` + (brief ? `, 시장 요약: ${when(Date.parse(brief.at))}` : ""));
+  setText("builtAt", when(Date.parse(built))); setText("briefAt", brief ? when(Date.parse(brief.at)) : "-");
 }
 document.querySelectorAll("[data-set]").forEach(b => b.onclick = () => {
   const { set, value } = b.dataset;
@@ -769,7 +851,7 @@ document.querySelectorAll("[data-set]").forEach(b => b.onclick = () => {
 $("checkNow").onclick = async () => {
   setText("updateNote", "확인하는 중입니다.");
   renew(true);
-  setText("updateNote", await check() ? "지금 화면과 요약이 가장 새것입니다." : "확인하지 못했습니다. 인터넷 연결을 확인해 주세요.");
+  setText("updateNote", await check() && brief ? "지금 화면과 요약이 가장 새것입니다." : "확인하지 못했습니다. 인터넷 연결을 확인해 주세요.");
 };
 let sure = 0;
 $("erase").onclick = () => {
@@ -811,6 +893,12 @@ $("calendar").onclick = () => {
   setText("calendarNote", "달력 파일을 받았습니다. 파일을 열면 일정이 추가됩니다.");
 };
 
+// word = "받는 중입니다" or "받지 못했습니다"
+let failed = false;
+function sayWait(word) {
+  setText("sum", `요약을 ${word}.${word === "받지 못했습니다" ? " 인터넷 연결을 확인해 주세요." : ""}`);
+  setText("briefLead", `오늘의 요약을 ${word}.`); setText("nextTitle", "일정을 " + word.replace("니다", "니다."));
+}
 // ---- New summary and new page ----
 // version.json is written by tools/make_web.py; the meta tag "build" is the page's own number. FILES is changed to "../" for the trial address
 const FILES = "";
@@ -822,11 +910,12 @@ async function check() {
     if (goodMarket(m) && !(brief && Date.parse(m.at) <= Date.parse(brief.at))) { brief = m; store.set("xrp-brief-latest", m); }
     reached = true;
   } catch {}
-  if (!brief) setText("age", "요약을 받지 못했습니다. 인터넷 연결을 확인해 주세요.");
-  drawBrief(); drawSettings();
+  failed = !brief;
+  if (failed) sayWait("받지 못했습니다");
+  drawBrief(); drawSettings(); drawGoal();
   return reached;
 }
-$("retry").onclick = () => { setText("age", "요약을 받는 중입니다."); check(); };
+$("retry").onclick = () => { failed = false; sayWait("받는 중입니다"); check(); };
 // version.json can be ahead of index.html for a moment after publishing; "xrp-brief-reloaded" prevents a reload loop. now = true comes from the button and skips both waits
 async function renew(now) {
   try {
@@ -847,7 +936,7 @@ addEventListener("pointerdown", () => used = true);
 // listed.json is made by tools/make_listed.py; layer time 1 = oldest, so newer sources win. After a failure the next opening tries again
 let listed = 0;
 async function loadListed() {
-  if (listed || !["month", "drop"].includes(here) && !["D", "W", "M"].includes(unit)) return;
+  if (listed || !["tool", "month", "drop"].includes(here) && !["D", "W", "M"].includes(unit)) return;
   listed = 1;
   try {
     const p = await (await fetch(FILES + "listed.json", { cache: "no-cache" })).json();
