@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-El0c3ANZ1E99knzS5/1xld4J2QohTm+tWAAwn3BhY/s=' 'sha256-merrYf+etlVF0mGLXtNRqJWrgO/4Pr492AmcD7HRb74='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'self' https://api.upbit.com wss://api.upbit.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-El0c3ANZ1E99knzS5/1xld4J2QohTm+tWAAwn3BhY/s=' 'sha256-pMIfNaQV1NNYVUMsRJP/1ZQ7KkWtJ9qzQQtRV6wzpic='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'self' https://api.upbit.com wss://api.upbit.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="20261229001604">
+<meta name="build" content="20261229021849">
 <meta name="theme-color" content="#211823">
 <meta property="og:title" content="XRP 시장 요약">
 <meta property="og:description" content="XRP 실시간 가격과 시장 요약, 볼 일정">
@@ -132,7 +132,7 @@ dd.wait { font-size: .875rem; font-weight: 400; line-height: 1.85; color: var(--
 .signals { grid-template-columns: repeat(3, minmax(0, 1fr)); } .signals li { padding-right: 8px; font-size: .9375rem; font-weight: 700; line-height: 1.35; }
 .signals li::before { content: ""; display: block; width: 9px; height: 9px; margin: 3px 0 8px 1px; background: var(--warn); transform: rotate(45deg); }
 .signals .up { color: inherit; } .signals .down { color: inherit; } .signals .up::before, .signals .down::before { width: 0; height: 0; background: none; transform: none; border: solid transparent; border-width: 0 6px 10px; border-bottom-color: var(--up); } .signals .down::before { border-width: 10px 6px 0; border-top-color: var(--down); }
-#dates { display: grid; grid-gap: 10px; } .when { display: flex; align-items: center; } .when .pill { margin-left: auto; } #dates b.title { display: block; margin: 2px 0 9px; font-size: 1.125rem; line-height: 1.35; }
+#dates { display: grid; grid-gap: 10px; } .when { display: flex; align-items: center; } .when .pill { margin-left: auto; } .pill.past-time { color: var(--ink-2); background: var(--in); } #dates b.title { display: block; margin: 2px 0 9px; font-size: 1.125rem; line-height: 1.35; }
 .guess { margin-bottom: 10px; padding: 9px 12px 10px; background: var(--in); border-radius: 13px; } .guess b { display: block; font-size: 1.0625rem; line-height: 1.4; } .guess .muted { display: block; margin-top: 2px; }
 .way { display: flex; margin-top: 4px; font-size: .9375rem; line-height: 1.45; } .way i { flex: none; margin-right: 10px; font-style: normal; font-weight: 700; } .way .good { color: var(--up); } .way .bad { color: var(--down); }
 #dates p { margin-top: 6px; font-size: .9375rem; } #dates p.muted { font-size: .875rem; }
@@ -174,7 +174,7 @@ details > :not(summary) { padding-bottom: 14px; line-height: 1.6; } details p { 
 #intro svg { position: absolute; top: 40%; left: 50%; width: 100%; max-width: 480px; transform: translate(-50%, -50%); overflow: visible; } #intro path { fill: none; stroke: var(--line-now); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; } #intro circle { fill: var(--hero); }
 #intro p { position: absolute; top: calc(40% + min(20vw, 96px)); left: 0; right: 0; font-size: 1.1875rem; font-weight: 600; text-align: center; opacity: 0; }
 @keyframes introEnd { to { opacity: 0; visibility: hidden; } }
-@media (max-height: 700px) { #nextLean { display: none; } #home .tile { padding-top: 9px; padding-bottom: 9px; } #home .graph { padding-bottom: 8px; } #price { font-size: min(2.5rem, 15vw); } #tabs { height: 52px; margin-bottom: 8px; } #tabs button { height: 42px; } #home .views button { min-height: 36px; } }
+@media (max-height: 700px) { #nextLean:not(.keep) { display: none; } #home .tile { padding-top: 9px; padding-bottom: 9px; } #home .graph { padding-bottom: 8px; } #price { font-size: min(2.5rem, 15vw); } #tabs { height: 52px; margin-bottom: 8px; } #tabs button { height: 42px; } #home .views button { min-height: 36px; } }
 @media (max-width: 339px) { .tools .head .i { display: none; } .page { padding-left: 12px; padding-right: 12px; } .tile { padding-left: 13px; padding-right: 13px; } .graph { padding-right: 0; } .trio > * + * { padding-left: 10px; } }
 @media (prefers-reduced-motion: reduce) { #intro { display: none; } * { animation: none !important; transition: none !important; } }
 </style>
@@ -434,6 +434,7 @@ function tick() {
   const now = Date.now(), asked = store.get("xrp-brief-asked") || 0;
   if (socket && now - heardAt > MIN) { drop(); dirty = true; }
   if (brief && koreanDay(now) !== drawnDay) { drawBrief(); check(); }
+  else if (brief && now >= passAt) drawDates();
   if (Math.abs(now - checkedAt) > 30 * MIN && Math.abs(now - triedAt) > 20000) lookForNew();
   if (dirty || now - drawnAt > 20000) { dirty = false; draw(); }
   if (now - asked < GAP + extra && now >= asked) return;
@@ -646,7 +647,7 @@ function setupChart() {
 
 // ---- Market summary and dates ----
 // market.json is written every morning by a scheduled session; same limits as check_market.py
-let brief = null, drawnDay = 0, everyDate = false;
+let brief = null, drawnDay = 0, passAt = Infinity, everyDate = false;
 const SHORT = 5;
 const textUpTo = (t, max, min = 1) => typeof t === "string" && t.length >= min && t.length <= max;
 const between = (n, low, high) => typeof n === "number" && Number.isFinite(n) && n >= low && n <= high;
@@ -663,7 +664,9 @@ function goodMarket(m) {
     && Array.isArray(m.dates) && m.dates.length <= 40 && m.dates.every(d => Array.isArray(d) && /^\d{4}-\d\d-\d\d$/.test(d[0]) && !isNaN(Date.parse(d[0])) && /^(\d\d:\d\d)?$/.test(d[1]) && textUpTo(d[2], 30) && textUpTo(d[3], 80, 0) && (d[4] === undefined || Array.isArray(d[4]) && ["up", "down", "even"].includes(d[4][0]) && textUpTo(d[4][1], 16) && textUpTo(d[4][2], 60)))
     && Array.isArray(m.parts) && m.parts.length > 0 && m.parts.length <= 8 && m.parts.every(x => Array.isArray(x) && textUpTo(x[0], 20) && textUpTo(x[1], 400) && textUpTo(x[2], 100));
 }
+// Past = scheduled time <= now (KST); it does not mean that the result is out. passAt = the next moment when a listed date passes, watched by tick()
 const leftText = days => days === 0 ? "오늘" : days === 1 ? "내일" : days + "일 뒤", comingDates = () => brief.dates.filter(([d]) => koreanDay(Date.parse(d + "T00:00:00+09:00")) >= koreanDay(Date.now()));
+const timeOf = ([d, time]) => time ? Date.parse(`${d}T${time}:00+09:00`) : Infinity;
 function drawBrief() {
   $("retry").hidden = !!brief || !triedAt;
   ["datesTitle", "datesHint", "numsTitle", "nums", "partsTitle", "parts"].forEach(id => $(id).hidden = !brief);
@@ -682,21 +685,27 @@ function drawBrief() {
   if (brief.escrow) rows.push([`${brief.escrow.on} 리플 물량`, `${brief.escrow.freed}억 풀고 ${brief.escrow.locked}억 다시 묶음`]);
   $("nums").innerHTML = rows.map(([k, v, note]) => `<div><dt>${plainText(k)}${note ? `<span class="muted">${plainText(note)}</span>` : ""}</dt><dd>${plainText(v)}</dd></div>`).join("");
   $("parts").innerHTML = brief.parts.map(([title, text, from], i) => `<details${i ? "" : " open"}><summary>${plainText(title)}</summary><p>${plainText(text)}</p><p class="muted">출처: ${plainText(from)}</p></details>`).join("");
-  const coming = comingDates();
-  $("dates").innerHTML = (everyDate ? coming : coming.slice(0, SHORT)).map(([d, time, title, why, lean]) => {
-    const t = Date.parse(d + "T00:00:00+09:00"), left = koreanDay(t) - today, ways = /^호재: (.+?) \/ 악재: (.+?)(?:\. (.+))?$/.exec(why);
-    return `<li class="tile"><div class="when"><span class="muted">${dayText(t)} (${"일월화수목금토"[kst(t).getUTCDay()]})${time ? " " + clock(Date.parse(`${d}T${time}:00+09:00`)) : ""}</span><span class="pill">${leftText(left)}</span></div><b class="title">${plainText(title)}</b>`
-      + (lean ? `<div class="guess"><span class="label">지금까지의 전망</span><b class="${lean[0]}">${plainText(lean[1])}</b><span class="muted">${plainText(lean[2])}</span></div>` : "")
+  drawDates();
+  drawSettings(); drawTools();
+}
+function drawDates() {
+  const now = Date.now(), today = koreanDay(now), coming = comingDates(), next = coming.find(e => timeOf(e) > now);
+  passAt = Math.min(...coming.map(timeOf).filter(t => t > now));
+  $("dates").innerHTML = (everyDate ? coming : coming.slice(0, SHORT)).map(e => {
+    const [d, time, title, why, lean] = e, t = Date.parse(d + "T00:00:00+09:00"), left = koreanDay(t) - today, past = timeOf(e) <= now, ways = /^호재: (.+?) \/ 악재: (.+?)(?:\. (.+))?$/.exec(why);
+    return `<li class="tile"><div class="when"><span class="muted">${dayText(t)} (${"일월화수목금토"[kst(t).getUTCDay()]})${time ? " " + clock(timeOf(e)).replace(" ", "\u00a0") : ""}</span><span class="pill${past ? " past-time" : ""}">${past ? "예정 시각 지남" : leftText(left) + (left || time ? "" : " · 시간 미정")}</span></div><b class="title">${plainText(title)}</b>`
+      + (lean ? `<div class="guess"><span class="label">${past ? "발표 전 전망" : "지금까지의 전망"}</span><b class="${lean[0]}">${plainText(lean[1])}</b><span class="muted">${plainText(lean[2])}</span></div>` : "")
       + (ways ? `<div class="way"><i class="good">호재</i>${plainText(ways[1])}</div><div class="way"><i class="bad">악재</i>${plainText(ways[2])}</div>` + (ways[3] ? `<p class="muted">${plainText(ways[3])}</p>` : "") : why ? `<p>${plainText(why)}</p>` : "") + "</li>";
   }).join("") || "<li class=\"tile\">새 일정을 기다리는 중입니다.</li>";
   $("allDates").hidden = coming.length <= SHORT;
   setText("allDates", everyDate ? "줄여 보기" : `일정 ${coming.length}개 모두 보기`);
   $("calendar").hidden = !coming.length;
-  const next = coming[0], days = next && koreanDay(Date.parse(next[0] + "T00:00:00+09:00")) - today;
-  setText("nextDay", next ? `다음: ${dayText(Date.parse(next[0] + "T00:00:00+09:00"))} ${next[2]} (${leftText(days)})` : "매일 아침 새로 쓰는 정리");
+  // #nextLean is hidden on low screens unless it carries the time (.keep)
+  const day = next && Date.parse(next[0] + "T00:00:00+09:00"), days = next && koreanDay(day) - today, hour = next && !days ? next[1] ? clock(timeOf(next)) : "시간 미정" : "", lean = next && next[4] ? "전망: " + next[4][1] : "";
+  setText("nextDay", !next ? "매일 아침 새로 쓰는 정리" : hour ? `다음: 오늘 ${next[1] ? "" : "· "}${hour} · ${next[2]}` : `다음: ${dayText(day)} ${next[2]} (${leftText(days)})`);
   $("nextLeft").hidden = !next; setText("nextLeft", next ? leftText(days) : "");
-  setText("nextTitle", next ? next[2] : "새 일정을 기다리는 중"); setText("nextLean", next && next[4] ? `전망: ${next[4][1]}` : next ? dayText(Date.parse(next[0] + "T00:00:00+09:00")) : "");
-  drawSettings(); drawTools();
+  setText("nextTitle", next ? next[2] : "새 일정을 기다리는 중");
+  setText("nextLean", hour || lean || (next ? dayText(day) : "")); $("nextLean").classList.toggle("keep", !!hour);
 }
 $("allDates").onclick = () => { everyDate = !everyDate; drawBrief(); if (!everyDate) $("datesTitle").scrollIntoView(); };
 // One history entry below home at most two deep: home > tool > one of TOOLS
