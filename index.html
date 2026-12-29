@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-El0c3ANZ1E99knzS5/1xld4J2QohTm+tWAAwn3BhY/s=' 'sha256-oYDuqu+pY/DbkfwFNSF6g8bd1KFZ7nlMSPVy4wuG+Kg='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'self' https://api.upbit.com wss://api.upbit.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-El0c3ANZ1E99knzS5/1xld4J2QohTm+tWAAwn3BhY/s=' 'sha256-merrYf+etlVF0mGLXtNRqJWrgO/4Pr492AmcD7HRb74='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'self' https://api.upbit.com wss://api.upbit.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="20261228235046">
+<meta name="build" content="20261229001604">
 <meta name="theme-color" content="#211823">
 <meta property="og:title" content="XRP 시장 요약">
 <meta property="og:description" content="XRP 실시간 가격과 시장 요약, 볼 일정">
@@ -752,7 +752,7 @@ $("monthDays").onclick = e => { const b = e.target.closest("[data-day]"); if (!b
 // ---- Targets ----
 // Researched 2026-12-27 from press coverage, not from the original reports. Short = mean of two articles; Long = lowest / middle / highest after dropping the two extremes
 const OUTLOOK = {
-  Short: { end: Date.parse("2027-12-31T23:59:59+09:00"), when: "2027년 말", name: "기사 2개의 평균, 1XRP", High: 2.15, Mid: 1.22, Low: .48, how: "같은 매체가 며칠 간격으로 낸 두 기사의 낙관, 기본, 비관 값을 각각 평균했습니다.",
+  Short: { end: Date.parse("2027-12-31T23:59:59+09:00"), when: "2027년 말", name: "기사 2개 전망의 평균 (1XRP당)", High: 2.15, Mid: 1.22, Low: .48, how: "같은 매체가 며칠 간격으로 낸 두 기사의 낙관, 기본, 비관 값을 각각 평균했습니다.",
     sources: [["24/7 Wall St. (2026년 12월 21일)", "$0.45 / 1.12 / 2.24"], ["24/7 Wall St. (2026년 12월 25일)", "$0.51 / 1.32 / 2.06"], ["스탠다드차타드 (넣지 않음, 규제 법안 통과가 조건)", "$7"]] },
   Long: { end: Date.parse("2030-12-31T23:59:59+09:00"), when: "2030년 말", name: "전망 4개의 가운데, 1XRP", High: 10, Mid: 3, Low: .6, how: "전망 6개에서 가장 낮은 것과 높은 것을 하나씩 뺐습니다. 남은 네 개의 최고가 낙관, 가운데 두 개의 평균이 평균, 최저가 비관입니다.",
     sources: [["비트와이즈 비관 (2025년 4월, 뺌)", "$0.13"], ["모틀리풀 (2026년 9월)", "$0.60"], ["모틀리풀 (2026년 11월)", "$2"], ["모틀리풀 (2026년 10월)", "$4"], ["24/7 Wall St. (2026년 6월, $8~12)", "$10"], ["스탠다드차타드 (2026년 2월, 뺌)", "$28"]] },
