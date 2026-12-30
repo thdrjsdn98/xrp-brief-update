@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-El0c3ANZ1E99knzS5/1xld4J2QohTm+tWAAwn3BhY/s=' 'sha256-pMIfNaQV1NNYVUMsRJP/1ZQ7KkWtJ9qzQQtRV6wzpic='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'self' https://api.upbit.com wss://api.upbit.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-El0c3ANZ1E99knzS5/1xld4J2QohTm+tWAAwn3BhY/s=' 'sha256-Kp8BuNniob2dh4wdXV5EDYs+/20JkjWqGfzuiVv1AYM='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'self' https://api.upbit.com wss://api.upbit.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="20261229021849">
+<meta name="build" content="20261230011320">
 <meta name="theme-color" content="#211823">
 <meta property="og:title" content="XRP 시장 요약">
 <meta property="og:description" content="XRP 실시간 가격과 시장 요약, 볼 일정">
@@ -118,12 +118,12 @@ dd.wait { font-size: .875rem; font-weight: 400; line-height: 1.85; color: var(--
 .views button[aria-pressed="true"], .tile .views button[aria-pressed="true"] { background: var(--accent); color: var(--on); font-weight: 700; }
 
 #tabs { flex: none; display: flex; align-items: center; height: 58px; margin: 4px 16px calc(12px + env(safe-area-inset-bottom)); padding: 5px; background: var(--menu); border-radius: 99px; }
-#tabs button { flex: 1; height: 48px; display: flex; align-items: center; justify-content: center; font-size: .9375rem; color: var(--menu-ink); background: none; border: 0; border-radius: 99px; padding: 0; white-space: nowrap; }
+#tabs button { flex: 1 1 auto; height: 48px; display: flex; align-items: center; justify-content: center; font-size: .9375rem; color: var(--menu-ink); background: none; border: 0; border-radius: 99px; padding: 0; white-space: nowrap; }
 #tabs button[aria-pressed="true"] { background: var(--accent); color: var(--on); font-weight: 700; }
 
 /* The tools: each tile already shows its present value */
-.tools .tile { display: flex; flex-direction: column; min-height: 124px; } .tools .n { margin-top: auto; padding-top: 12px; font-size: min(1.75rem, 9vw); }
-.summary { display: flex; flex-direction: column; min-height: 156px; padding: 18px; } .summary .head { font-size: 1.25rem; } .summary p { margin: 8px 0 12px; font-size: 1.0625rem; font-weight: 500; } .summary > .muted { margin-top: auto; }
+.tools .tile { display: flex; flex-direction: column; min-height: 124px; } .tools .n { padding-top: 12px; font-size: min(1.75rem, 9vw); }
+.summary { display: flex; flex-direction: column; padding: 18px; } .summary .head { font-size: 1.25rem; } .summary p { margin: 8px 0 12px; font-size: 1.0625rem; font-weight: 500; } .summary > .muted { margin-top: auto; }
 .week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-gap: 4px; margin-top: 10px; text-align: center; } .week span { padding: 5px 0; font-size: .8125rem; line-height: 1.4; color: var(--ink-2); background: var(--in); border-radius: 9px; } .week b { display: block; min-height: 1.4em; font-size: min(.8125rem, 4vw); letter-spacing: -.02em; } .week .rise, .week .fall { color: var(--ink); }
 .rise.day-move { background: rgba(var(--rise-rgb), var(--deep)); } .fall.day-move { background: rgba(var(--fall-rgb), var(--deep)); }
 
@@ -206,11 +206,11 @@ details > :not(summary) { padding-bottom: 14px; line-height: 1.6; } details p { 
     </div>
   </section>
   <section id="tool" class="page" hidden>
-    <h1>도구</h1>
+    <h1>요약·도구</h1>
     <button class="tile hot summary" data-open="brief"><span class="head">시장 요약<span class="pill" id="briefPill">매일 아침</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span><p id="briefLead">오늘의 요약을 받는 중입니다.</p><span class="muted" id="nextDay"></span></button>
     <button class="tile" data-open="month"><span class="head"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M6.5 5.5h11A2.5 2.5 0 0 1 20 8v9.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5V8a2.5 2.5 0 0 1 2.5-2.5z"/></svg>가격 달력<span class="label">이번 주 (%)</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span><span class="week" id="weekDays"></span></button>
     <div class="pair tools">
-      <button class="tile" data-open="goal"><span class="head"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4h12l-2.5 4L18 12H6"/></svg>가격 전망<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span><b class="n" id="goalNow">-</b><span class="muted" id="goalWhen">2027년 언론 전망</span></button>
+      <button class="tile" data-open="goal"><span class="head"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4h12l-2.5 4L18 12H6"/></svg>가격 전망<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span><b class="n" id="goalNow">-</b><span class="muted">2027년 말 전망</span><span class="muted">한 매체의 기사&nbsp;2건</span></button>
       <button class="tile" data-open="drop"><span class="head"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l5 6 4-3 7 9M20 12.5V18h-5.5"/></svg>하락 대비<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span><b class="n" id="dropNow">-</b><span class="muted" id="dropWhen">과거 최고가 대비</span></button>
       <button class="tile" data-open="tax"><span class="head"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-3-2-3 2-3-2-3 2zM9 8.5h6M9 12.5h6"/></svg>세금 계산<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span><b class="n">22<small>%</small></b><span class="muted">2029년부터 냅니다</span></button>
       <button class="tile" data-open="safe"><span class="head"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 21 19.5H3zM12 10v4.5M12 17h.01"/></svg>사기 예방<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span><b class="n">4가지</b><span class="muted">보내기 전에 볼 것</span></button>
@@ -229,9 +229,9 @@ details > :not(summary) { padding-bottom: 14px; line-height: 1.6; } details p { 
   <section id="goal" class="page" hidden>
     <h1 class="sub"><button class="back" aria-label="뒤로"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>가격 전망</h1>
     <div class="views" role="group" aria-label="전망 기간"><button data-look="Short">2027년 말</button><button data-look="Long">2030년 말</button></div>
-    <div class="tile"><span class="label" id="caseName"></span><b id="caseMid" class="n big">-</b><b id="rateMid"></b><div id="range" class="range" hidden><b id="endNow"></b><i class="mid"></i><i class="here"></i></div><p id="ends" class="muted ends" hidden><span id="endLow"></span><span id="endHigh"></span></p><p class="muted care">언론에 나온 전망입니다. 맞는다는 보장이 없고 투자 권유도 아닙니다.</p></div>
-    <div class="pair"><div class="tile"><span class="label">높게 보면</span><b id="caseHigh" class="n">-</b><b id="rateHigh"></b></div><div class="tile"><span class="label">낮게 보면</span><b id="caseLow" class="n">-</b><b id="rateLow"></b></div></div>
-    <div class="tile fold"><details><summary>어떤 전망을 참고했나요</summary><p id="lookHow"></p><ul id="lookSources" class="sources"></ul><p class="muted">2026년 12월 28일에 확인한 보도 내용입니다. 맞는다는 보장이 없고 투자 권유도 아닙니다. 12월 25일 기사는 예측이 아니라 예시로 든 값이라고 밝혔습니다. 스탠다드차타드도 2026년 말 목표를 8달러에서 2.8달러로 낮춘 적이 있습니다.</p></details></div>
+    <div class="tile"><span class="label" id="caseName"></span><b id="caseMid" class="n big">-</b><span id="rateMid" class="muted"></span><p id="caseNote" class="muted" hidden></p><div id="range" class="range" hidden><b id="endNow"></b><i class="mid"></i><i class="here"></i></div><p id="ends" class="muted ends" hidden><span id="endLow"></span><span id="endHigh"></span></p><p class="muted care">언론에 나온 전망입니다. 맞는다는 보장이 없고 투자 권유도 아닙니다.</p></div>
+    <div class="pair"><div class="tile"><span class="label" id="nameLow"></span><b id="caseLow" class="n">-</b><span id="rateLow" class="muted"></span></div><div class="tile"><span class="label" id="nameHigh"></span><b id="caseHigh" class="n">-</b><span id="rateHigh" class="muted"></span></div></div>
+    <div class="tile fold"><details><summary>어떤 전망을 참고했나요</summary><p id="lookHow"></p><ul id="lookSources" class="sources"></ul><p class="muted">2026년 12월 28일에 확인한 보도 내용입니다. 맞는다는 보장이 없고 투자 권유도 아닙니다.<span id="lookExtra"></span> 스탠다드차타드도 2026년 말 목표를 8달러에서 2.8달러로 낮춘 적이 있습니다.</p></details></div>
     <p id="lookNote" class="muted hint"></p>
   </section>
   <section id="tax" class="page" hidden>
@@ -311,7 +311,7 @@ details > :not(summary) { padding-bottom: 14px; line-height: 1.6; } details p { 
   </section>
   <nav id="tabs" aria-label="화면">
     <button data-page="home"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>홈</button>
-    <button data-page="tool"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg>도구</button>
+    <button data-page="tool"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg>요약·도구</button>
     <button data-page="set"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/></svg>설정</button>
   </nav>
 </main>
@@ -677,7 +677,7 @@ function drawBrief() {
   // Split at the first ". "; a single sentence leaves #more empty
   // No regex lookbehind here: Safari before 16.4 refuses the whole script
   const cut = brief.sum.search(/[.!?] /) + 1;
-  setText("sum", cut ? brief.sum.slice(0, cut) : brief.sum); setText("more", cut ? brief.sum.slice(cut + 1) : ""); setText("briefLead", brief.sum);
+  setText("sum", cut ? brief.sum.slice(0, cut) : brief.sum); setText("more", cut ? brief.sum.slice(cut + 1) : ""); setText("briefLead", cut ? brief.sum.slice(0, cut) : brief.sum);
   setText("briefPill", age > 2 ? `${age}일 전 글` : age > 0 || age < 0 ? dayText(at) : "오늘 " + clock(at));
   $("signals").hidden = !brief.signals.length; $("signals").innerHTML = brief.signals.map(([k, t]) => `<li class="${k}">${plainText(t)}</li>`).join("");
   const rows = [["미국 기준금리", brief.rate], ["원/달러 환율", one(brief.fx) + "원"]];
@@ -761,9 +761,9 @@ $("monthDays").onclick = e => { const b = e.target.closest("[data-day]"); if (!b
 // ---- Targets ----
 // Researched 2026-12-27 from press coverage, not from the original reports. Short = mean of two articles; Long = lowest / middle / highest after dropping the two extremes
 const OUTLOOK = {
-  Short: { end: Date.parse("2027-12-31T23:59:59+09:00"), when: "2027년 말", name: "기사 2개 전망의 평균 (1XRP당)", High: 2.15, Mid: 1.22, Low: .48, how: "같은 매체가 며칠 간격으로 낸 두 기사의 낙관, 기본, 비관 값을 각각 평균했습니다.",
+  Short: { end: Date.parse("2027-12-31T23:59:59+09:00"), when: "2027년 말", name: "같은 매체 기사 2건의 기본 시나리오 평균 (1XRP당)", note: "기사 2건 중 1건은 예시로 제시한 값입니다.", low: "비관 전망 평균", high: "낙관 전망 평균", ends: ["비관", "낙관"], extra: " 12월 25일 기사는 예측이 아니라 예시로 든 값이라고 밝혔습니다.", High: 2.15, Mid: 1.22, Low: .48, how: "같은 매체가 며칠 간격으로 낸 두 기사의 낙관, 기본, 비관 값을 각각 평균했습니다.",
     sources: [["24/7 Wall St. (2026년 12월 21일)", "$0.45 / 1.12 / 2.24"], ["24/7 Wall St. (2026년 12월 25일)", "$0.51 / 1.32 / 2.06"], ["스탠다드차타드 (넣지 않음, 규제 법안 통과가 조건)", "$7"]] },
-  Long: { end: Date.parse("2030-12-31T23:59:59+09:00"), when: "2030년 말", name: "전망 4개의 가운데, 1XRP", High: 10, Mid: 3, Low: .6, how: "전망 6개에서 가장 낮은 것과 높은 것을 하나씩 뺐습니다. 남은 네 개의 최고가 낙관, 가운데 두 개의 평균이 평균, 최저가 비관입니다.",
+  Long: { end: Date.parse("2030-12-31T23:59:59+09:00"), when: "2030년 말", name: "양끝을 제외한 4개 전망 중 가운데 두 값의 평균 (1XRP당)", note: "", low: "남은 4개 중 최저", high: "남은 4개 중 최고", ends: ["최저", "최고"], extra: "", High: 10, Mid: 3, Low: .6, how: "전망 6개에서 가장 낮은 것과 높은 것을 하나씩 뺐습니다. 남은 네 개에서 가장 낮은 값, 가운데 두 값의 평균, 가장 높은 값을 보여줍니다.",
     sources: [["비트와이즈 비관 (2025년 4월, 뺌)", "$0.13"], ["모틀리풀 (2026년 9월)", "$0.60"], ["모틀리풀 (2026년 11월)", "$2"], ["모틀리풀 (2026년 10월)", "$4"], ["24/7 Wall St. (2026년 6월, $8~12)", "$10"], ["스탠다드차타드 (2026년 2월, 뺌)", "$28"]] },
 };
 let look = "Short", sourcesFor = "";
@@ -774,12 +774,12 @@ function drawGoal() {
   ["High", "Mid", "Low"].forEach(k => {
     const value = data[k] * fx, rate = price && fx ? (value / price - 1) * 100 : null;
     fill("case" + k, fx ? won(num(value)) : "-");
-    setText("rate" + k, rate === null ? "" : (k === "Mid" ? (fresh() ? "지금" : dayText(priceAt)) + "보다 " : "") + pct(rate)); $("rate" + k).className = rate === null ? "" : tone(rate);
+    setText("rate" + k, rate === null ? "" : (k === "Mid" ? (fresh() ? "지금" : dayText(priceAt)) + "보다 " : "") + pct(rate));
   });
-  setText("caseName", data.name);
+  setText("caseName", data.name); setText("nameLow", data.low); setText("nameHigh", data.high); setText("lookExtra", data.extra); setText("caseNote", data.note); $("caseNote").hidden = !data.note;
   const spot = n => Math.max(0, Math.min(100, (n - data.Low) / (data.High - data.Low) * 100)) + "%";
   $("range").hidden = $("ends").hidden = !(price && fx);
-  if (price && fx) { $("range").querySelector(".here").style.left = spot(price / fx); $("range").querySelector(".mid").style.left = spot(data.Mid); setText("endLow", num(data.Low * fx)); setText("endNow", `${fresh() ? "지금" : dayText(priceAt)} ${one(price)}원`); $("endNow").style.left = spot(price / fx); $("endNow").style.transform = `translateX(-${spot(price / fx)})`; setText("endHigh", num(data.High * fx)); }
+  if (price && fx) { $("range").querySelector(".here").style.left = spot(price / fx); $("range").querySelector(".mid").style.left = spot(data.Mid); setText("endLow", `${data.ends[0]} ${num(data.Low * fx)}`); setText("endNow", `${fresh() ? "지금" : dayText(priceAt)} ${one(price)}원`); $("endNow").style.left = spot(price / fx); $("endNow").style.transform = `translateX(-${spot(price / fx)})`; setText("endHigh", `${data.ends[1]} ${num(data.High * fx)}`); }
   setText("lookNote", (Date.now() > data.end ? `${data.when}이 지난 전망입니다. ` : "") + (fx ? `전망 $${data.Low.toFixed(2)}, $${data.Mid.toFixed(2)}, $${data.High.toFixed(2)}를 1달러 ${one(fx)}원으로 바꿨습니다(${dayText(Date.parse(brief.at))} 요약의 환율).` : failed ? "환율을 받지 못해 원으로 바꾸지 못했습니다." : "환율을 받는 중입니다."));
   if (sourcesFor === look) return;
   sourcesFor = look;
