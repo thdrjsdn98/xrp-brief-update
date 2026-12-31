@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-El0c3ANZ1E99knzS5/1xld4J2QohTm+tWAAwn3BhY/s=' 'sha256-WdLPjmisD0YnAp5uKG+VK2T9Hmo6au/vST82mgKp6I4='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'self' https://api.upbit.com wss://api.upbit.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-El0c3ANZ1E99knzS5/1xld4J2QohTm+tWAAwn3BhY/s=' 'sha256-xlFsJjPrT1SgS2YUusicGZCBywj6Q5/xHm0Qf6uz0ZA='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'self' https://api.upbit.com wss://api.upbit.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
-<meta name="build" content="20261230023938">
+<meta name="build" content="20261231011930">
 <meta name="theme-color" content="#211823">
 <meta property="og:title" content="XRP 시장 요약">
 <meta property="og:description" content="XRP 실시간 가격과 시장 요약, 볼 일정">
@@ -158,6 +158,19 @@ details > :not(summary) { padding-bottom: 14px; line-height: 1.6; } details p { 
 .cal button { min-height: 48px; padding: 0; line-height: 1.25; border: 0; border-radius: 12px; background: var(--in); } .cal button i { display: block; } .cal b { font-size: min(.8125rem, 4vw); letter-spacing: -.02em; } .cal button i, .cal button b { color: var(--ink); } .cal button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--tile), 0 0 0 4px var(--mark); }
 #monthDay .pair { margin-top: 10px; grid-gap: 4px 16px; } #monthDay dd { font-weight: 700; }
 
+/* Calendar and year in review: the title opens the years; months as tiles or as columns */
+.turn h2 button { display: flex; align-items: center; width: auto; min-height: 44px; margin: -6px 0; padding: 0 4px 0 0; font-weight: 700; background: none; } .open { flex: none; width: 18px; height: 18px; margin-left: 5px; fill: none; stroke: var(--mark); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; } [aria-expanded="true"] .open { transform: rotate(180deg); }
+.chips.five { grid-template-columns: repeat(5, minmax(0, 1fr)); grid-gap: 6px; } .flow > * + * { margin-top: 10px; }
+.cal.four { grid-template-columns: repeat(4, minmax(0, 1fr)); } .cal.four button, .cal.four > span { min-height: 54px; } .cal.four > span { display: flex; align-items: center; justify-content: center; } #pickNote:not(:empty) { margin-top: 12px; }
+.trio.two { grid-template-columns: repeat(2, minmax(0, 1fr)); } .trio.two .n { font-size: min(1.5rem, 7vw); } .trio.two .label { font-size: min(.875rem, 4.7vw); } .trio .muted { display: block; }
+.columns { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-gap: 4px; margin: 14px 0 12px; text-align: center; } .columns span { font-size: min(.8125rem, 4vw); color: var(--ink-2); } .columns i { display: block; position: relative; height: 112px; margin-bottom: 4px; } .columns u { position: absolute; left: 12%; right: 12%; min-height: 2px; border-radius: 3px; background: var(--rise); } .columns u.fall { background: var(--fall); }
+.both { display: flex; align-items: baseline; justify-content: space-between; margin-top: 8px; } .both .n { font-size: min(1.75rem, 9vw); }
+
+/* Dictionary. 16 px or more keeps the iPhone from zooming in on the field. .word = a word on another page that opens its meaning */
+.find { display: flex; align-items: center; min-height: 50px; padding: 0 14px; background: var(--tile); border-radius: 16px; box-shadow: inset 0 0 0 1px var(--box); } .find .i { width: 20px; height: 20px; margin-right: 8px; color: var(--ink-2); } .find input { flex: 1; min-width: 0; height: 50px; padding: 0; font: inherit; font-size: max(16px, 1rem); color: var(--ink); background: none; border: 0; border-radius: 0; outline: none; -webkit-appearance: none; appearance: none; } .find input::placeholder { color: var(--ink-2); opacity: 1; } .find input::-webkit-search-cancel-button { -webkit-appearance: none; } .find:focus-within { box-shadow: inset 0 0 0 2px var(--mark); } .find button { flex: none; min-width: 44px; height: 44px; margin-right: -10px; padding: 0 8px; font-size: .875rem; color: var(--ink-2); background: none; border: 0; }
+#wordNow b { display: block; margin-bottom: 4px; font-size: 1.25rem; line-height: 1.35; } #wordCount { overflow-wrap: break-word; } #wordAll h2 { margin: 18px 4px 0; font-size: 1rem; } #wordAll h2:first-child { margin-top: 8px; } .meaning li + li { margin-top: 16px; } .meaning b { display: block; margin-bottom: 2px; } .meaning p { font-size: .9375rem; line-height: 1.6; }
+.word { position: relative; padding: 0; font: inherit; color: inherit; text-align: inherit; text-decoration: underline dotted; text-decoration-color: var(--mark); text-decoration-thickness: 2px; text-underline-offset: 4px; background: none; border: 0; } .nums .word { display: block; } .word::after { content: ""; position: absolute; top: -12px; right: 0; bottom: -12px; left: 0; }
+
 /* Goal: where the price stands between the low and the high forecast */
 .range { position: relative; height: 8px; margin: 3.1rem 8px 10px; border-radius: 4px; background: linear-gradient(90deg, var(--down), var(--box) 30%, var(--box) 60%, var(--up)); } .range i { position: absolute; top: 50%; transform: translate(-50%, -50%); } .range .here { width: 20px; height: 20px; border-radius: 50%; background: var(--ink); border: 4px solid var(--tile); box-shadow: 0 0 0 1.5px var(--ink); } .range .mid { width: 3px; height: 18px; border-radius: 2px; background: var(--ink-2); }
 .ends { position: relative; display: flex; justify-content: space-between; } #endNow { position: absolute; bottom: 20px; font-size: .875rem; line-height: 1.4; white-space: nowrap; }
@@ -214,7 +227,11 @@ details > :not(summary) { padding-bottom: 14px; line-height: 1.6; } details p { 
   <section id="tool" class="page" hidden>
     <h1>요약·도구</h1>
     <button class="tile hot summary" data-open="brief"><span class="head">시장 요약<span class="pill" id="briefPill">매일 아침</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span><p id="briefLead">오늘의 요약을 받는 중입니다.</p><span class="muted" id="nextDay"></span></button>
+    <button class="tile" data-open="words"><span class="head"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h10.5A3.5 3.5 0 0 1 19 8v11.5H8a3 3 0 0 1-3-3zM9 9h6M9 13h6"/></svg>용어 사전<span class="label">모르는 말 찾기</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span></button>
+    <h2>지난 가격 돌아보기</h2>
     <button class="tile" data-open="month"><span class="head"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M6.5 5.5h11A2.5 2.5 0 0 1 20 8v9.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5V8a2.5 2.5 0 0 1 2.5-2.5z"/></svg>가격 달력<span class="label">이번 주 (%)</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span><span class="week" id="weekDays"></span></button>
+    <button class="tile" data-open="year"><span class="head"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V4M19 20v-5"/></svg>한 해 결산<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span><span class="both"><b class="n" id="yearNow">-</b><span class="muted" id="yearWhen"></span></span></button>
+    <h2>미리 준비하기</h2>
     <div class="pair tools">
       <button class="tile" data-open="goal"><span class="head"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4h12l-2.5 4L18 12H6"/></svg>가격 전망<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span><b class="n" id="goalNow">-</b><span class="muted">2027년 말 전망</span><span class="muted">한 매체의 기사&nbsp;2건</span></button>
       <button class="tile" data-open="drop"><span class="head"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l5 6 4-3 7 9M20 12.5V18h-5.5"/></svg>하락 대비<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span><b class="n" id="dropNow">-</b><span class="muted" id="dropWhen">과거 최고가 대비</span></button>
@@ -225,12 +242,39 @@ details > :not(summary) { padding-bottom: 14px; line-height: 1.6; } details p { 
   <section id="month" class="page" hidden>
     <h1 class="sub"><button class="back" aria-label="뒤로"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>가격 달력</h1>
     <div class="tile">
-      <div class="turn"><h2 id="monthName"></h2><button id="monthPrev" aria-label="이전 달"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button id="monthNext" aria-label="다음 달"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+      <div class="turn"><h2><button id="monthTitle" aria-expanded="false" disabled><span id="monthName"></span><svg class="open" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h2><button id="monthPrev" aria-label="이전 달"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button id="monthNext" aria-label="다음 달"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
       <div id="monthDays" class="cal"></div>
+      <div id="monthPick" hidden><div id="monthYears" class="chips five"></div><div id="yearMonths" class="cal four"></div><p id="pickNote" class="muted"></p></div>
     </div>
     <div id="monthDay" class="tile" hidden></div>
-    <dl class="tile trio"><div><dt class="label">한 달 동안</dt><dd id="monthRate" class="n">-</dd></div><div><dt class="label">오른 날</dt><dd id="monthUps" class="n">-</dd></div><div><dt class="label">내린 날</dt><dd id="monthDowns" class="n">-</dd></div></dl>
-    <p id="monthHint" class="muted hint">숫자는 전날보다 오르내린 %입니다. 날짜를 누르면 그날의 가격이 나옵니다. 하루는 업비트와 같이 오전 9시에 바뀝니다.</p>
+    <dl class="tile trio"><div><dt id="rateName" class="label">한 달 동안</dt><dd id="monthRate" class="n">-</dd></div><div><dt id="upsName" class="label">오른 날</dt><dd id="monthUps" class="n">-</dd></div><div><dt id="downsName" class="label">내린 날</dt><dd id="monthDowns" class="n">-</dd></div></dl>
+    <p id="monthHint" class="muted hint"></p>
+    <p class="muted hint">사거나 팔라는 신호가 아닙니다. 지난 가격으로 앞날을 맞힐 수는 없습니다.</p>
+  </section>
+  <section id="year" class="page" hidden>
+    <h1 class="sub"><button class="back" aria-label="뒤로"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>한 해 결산</h1>
+    <p id="yearWait" class="muted hint" role="status"></p>
+    <div id="yearAll" class="flow" hidden>
+      <div class="tile"><div class="turn"><h2><button id="yearTitle" aria-expanded="false"><span id="yearName"></span><svg class="open" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h2><button id="yearPrev" aria-label="이전 해"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button id="yearNext" aria-label="다음 해"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><div id="yearYears" class="chips five" hidden></div></div>
+      <div class="tile hot"><span class="when"><span class="label">한 해 변화</span><span id="yearState" class="pill" hidden>진행 중</span></span><b id="yearRate" class="n big"></b><span id="yearFrom" class="muted"></span></div>
+      <button id="yearGo" class="tile"><span class="head">달마다<span class="label">숫자는 달력에서</span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span><span id="yearBars" class="columns" aria-hidden="true"></span><span id="yearEnds" class="trio two"></span></button>
+      <dl class="tile trio two"><div><dt class="label">가장 많이 오른 날</dt><dd id="yearBest"></dd></div><div><dt class="label">가장 많이 내린 날</dt><dd id="yearWorst"></dd></div></dl>
+      <dl class="tile trio two"><div><dt class="label">최고</dt><dd id="yearHigh"></dd></div><div><dt class="label">최저</dt><dd id="yearLow"></dd></div></dl>
+      <dl class="tile trio"><div><dt class="label">오른 날</dt><dd id="yearUps" class="n"></dd></div><div><dt class="label">내린 날</dt><dd id="yearDowns" class="n"></dd></div><div><dt class="label">그대로</dt><dd id="yearSames" class="n"></dd></div></dl>
+      <div class="tile"><span class="label">가장 길게 이어서 내린 기간</span><div id="yearFall"></div></div>
+      <p id="yearHint" class="muted hint"></p>
+    </div>
+    <p class="muted hint">사거나 팔라는 신호가 아니에요. 지난 가격으로 앞날을 맞힐 수는 없어요.</p>
+  </section>
+  <section id="words" class="page" hidden>
+    <h1 class="sub"><button class="back" aria-label="뒤로"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>용어 사전</h1>
+    <div id="wordNow" class="tile hot" hidden></div>
+    <div class="find"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zM15.3 15.3 20 20"/></svg><input id="wordFind" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="30" aria-label="용어 찾기" placeholder="찾을 말 (예: 김프)"><button id="wordClear" hidden>지우기</button></div>
+    <p id="wordCount" class="muted hint" role="status"></p>
+    <div id="wordFound" class="tile" hidden><ul id="wordHits" class="meaning"></ul></div>
+    <div id="wordAll" class="flow"></div>
+    <p class="muted hint">적은 말은 저장하지 않고 어디에도 보내지 않아요. 쉽게 풀어 쓴 설명이라 빠진 내용이 있을 수 있어요.</p>
+    <p class="muted hint">사거나 팔라는 신호가 아니에요. 지난 가격으로 앞날을 맞힐 수는 없어요.</p>
   </section>
   <section id="goal" class="page" hidden>
     <h1 class="sub"><button class="back" aria-label="뒤로"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>가격 전망</h1>
@@ -266,13 +310,13 @@ details > :not(summary) { padding-bottom: 14px; line-height: 1.6; } details p { 
   <section id="safe" class="page" hidden>
     <h1 class="sub"><button class="back" aria-label="뒤로"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>사기 예방</h1>
     <div class="tile"><h2>XRP를 보내기 전에</h2><ol class="notes steps">
-      <li><b>태그를 꼭 넣기</b><span class="muted">거래소로 보낼 때는 주소와 함께 데스티네이션 태그라는 숫자가 필요합니다. 빠뜨리면 받는 사람 계정에 들어오지 않아 복구를 요청해야 하고, 못 찾을 수도 있습니다.</span></li>
+      <li><b>태그를 꼭 넣기</b><span class="muted">거래소로 보낼 때는 주소와 함께 <button class="word" data-word="데스티네이션 태그">데스티네이션 태그</button>라는 숫자가 필요합니다. 빠뜨리면 받는 사람 계정에 들어오지 않아 복구를 요청해야 하고, 못 찾을 수도 있습니다.</span></li>
       <li><b>주소는 복사하고 맞춰 보기</b><span class="muted">앞뒤 몇 글자를 받는 곳의 화면과 비교합니다. 문자로 온 주소나 지난 전송 기록의 비슷한 주소를 그대로 쓰지 않습니다.</span></li>
       <li><b>네트워크가 같은지 보기</b><span class="muted">보내는 곳과 받는 곳이 같은 네트워크인지 확인합니다. 이름이 XRP여도 네트워크가 다르면 사라질 수 있습니다.</span></li>
       <li><b>조금만 먼저 보내기</b><span class="muted">코인 전송은 취소할 수 없습니다. 처음 보내는 곳이면 적은 양을 보내 도착한 것을 본 뒤에 나머지를 보냅니다.</span></li>
     </ol></div>
     <div class="tile"><h2>이런 말이 나오면 사기</h2><ul class="notes">
-      <li><b>복구 문구나 인증번호를 알려 달라</b><span class="muted">지갑의 복구 문구, 비밀번호, 인증번호는 고객센터 직원에게도 알려 줄 일이 없습니다. 묻는 사람은 모두 사기입니다.</span></li>
+      <li><b>복구 문구나 인증번호를 알려 달라</b><span class="muted">지갑의 <button class="word" data-word="복구 문구">복구 문구</button>, 비밀번호, 인증번호는 고객센터 직원에게도 알려 줄 일이 없습니다. 묻는 사람은 모두 사기입니다.</span></li>
       <li><b>XRP를 보내면 두 배로 돌려준다</b><span class="muted">리플은 회사도 임원도 XRP를 보내 달라고 하지 않는다고 밝혔습니다. 대표의 얼굴과 목소리를 합성한 영상이 많습니다.</span></li>
       <li><b>원금 보장, 확실한 수익, 상장 정보</b><span class="muted">단체 대화방의 추천이나 대신 투자해 주겠다는 말도 같습니다. 수익을 보장할 수 있는 사람은 없습니다.</span></li>
       <li><b>찾으려면 세금이나 수수료를 먼저 내라</b><span class="muted">가짜 거래소가 쓰는 말입니다. 돈을 더 보내도 돌려주지 않습니다.</span></li>
@@ -474,6 +518,8 @@ function putChange(id, n) { if (n === null) return putMissing(id); setText(id, p
 const won = text => text + "<small>원</small>", fill = (id, html) => { if ($(id).dataset.shown !== html) $(id).innerHTML = $(id).dataset.shown = html; };
 function draw() {
   drawnAt = Date.now();
+  // Before the early return below; every other page needs bars.H1
+  drawYear(); drawMonth();
   // fullDays() cuts those days off, here as in the calendar and the week strip
   const hour = bars.H1[bars.H1.length - 1], start = barStart(priceAt, UNITS.D), at = fullDays() !== bars.D ? -1 : bars.D.findIndex(c => c.t === start), day = bars.D[at], before = bars.D[at - 1];
   $("status").className = "muted" + (socketLive ? " live" : "");
@@ -490,7 +536,7 @@ function draw() {
   const put = (id, html) => { if (!html) return putMissing(id); fill(id, html); $(id).className = "n"; };
   put("high", day && won(one(day.high))); put("low", day && won(one(day.low))); put("btc", bitcoin && num(bitcoin / 1e4) + "<small>만원</small>");
   putChange("btc30", changeOf("BTC", 30));
-  drawTools(); drawMonth(); drawGoal(); drawDrop();
+  drawTools(); drawGoal(); drawDrop();
   if (!$("home").hidden) drawChart(bars[unit]);
 }
 
@@ -507,6 +553,10 @@ function drawTools() {
       const at = list.findIndex(c => c.t === from + i * DAY), rate = at > 0 ? Number(((list[at].close / list[at - 1].close - 1) * 100).toFixed(1)) : null;
       return `<span class="${rate === null ? "" : move(rate)}" style="${deep(rate || 0)}">${name}<b>${rate === null ? "" : (rate > 0 ? "+" : "") + rate.toFixed(1)}</b></span>`;
     }).join(""));
+  }
+  if (wholeList(list)) {
+    const r = yearOf(list, reportYear(list));
+    setText("yearNow", pct(r.rate)); $("yearNow").className = "n " + tone(r.rate); setText("yearWhen", r.year + "년" + (r.running ? " (진행\u00a0중)" : ""));
   }
   if (brief) fill("goalNow", won(num(OUTLOOK.Short.Mid * brief.fx)));
   if (price && list[0].t === LISTED) {
@@ -686,10 +736,11 @@ function drawBrief() {
   setText("sum", cut ? brief.sum.slice(0, cut) : brief.sum); setText("more", cut ? brief.sum.slice(cut + 1) : ""); setText("briefLead", cut ? brief.sum.slice(0, cut) : brief.sum);
   setText("briefPill", age > 2 ? `${age}일 전 글` : age > 0 || age < 0 ? dayText(at) : "오늘 " + clock(at));
   $("signals").hidden = !brief.signals.length; $("signals").innerHTML = brief.signals.map(([k, t]) => `<li class="${k}">${plainText(t)}</li>`).join("");
-  const rows = [["미국 기준금리", brief.rate], ["원/달러 환율", one(brief.fx) + "원"]];
+  // note and word may be missing; word must be a name in WORDS
+  const rows = [["미국 기준금리", brief.rate, "", "기준금리"], ["원/달러 환율", one(brief.fx) + "원"]];
   if (brief.hike) rows.push([brief.hike.text, brief.hike.pct + "%", brief.hike.on]);
-  if (brief.escrow) rows.push([`${brief.escrow.on} 리플 물량`, `${brief.escrow.freed}억 풀고 ${brief.escrow.locked}억 다시 묶음`]);
-  $("nums").innerHTML = rows.map(([k, v, note]) => `<div><dt>${plainText(k)}${note ? `<span class="muted">${plainText(note)}</span>` : ""}</dt><dd>${plainText(v)}</dd></div>`).join("");
+  if (brief.escrow) rows.push([`${brief.escrow.on} 리플 물량`, `${brief.escrow.freed}억 풀고 ${brief.escrow.locked}억 다시 묶음`, "", "리플 물량 해제"]);
+  $("nums").innerHTML = rows.map(([k, v, note, word]) => `<div><dt>${word ? `<button class="word" data-word="${word}">${plainText(k)}</button>` : plainText(k)}${note ? `<span class="muted">${plainText(note)}</span>` : ""}</dt><dd>${plainText(v)}</dd></div>`).join("");
   $("parts").innerHTML = brief.parts.map(([title, text, from], i) => `<details${i ? "" : " open"}><summary>${plainText(title)}</summary><p>${plainText(text)}</p><p class="muted">출처: ${plainText(from)}</p></details>`).join("");
   drawDates();
   drawSettings(); drawTools();
@@ -715,55 +766,221 @@ function drawDates() {
   setText("nextLean", hour || lean || (next ? dayText(day) : "")); $("nextLean").classList.toggle("keep", !!hour);
 }
 $("allDates").onclick = () => { everyDate = !everyDate; drawBrief(); if (!everyDate) $("datesTitle").scrollIntoView(); };
-// One history entry below home at most two deep: home > tool > one of TOOLS
-const TABS = ["home", "tool", "set"], TOOLS = ["brief", "month", "goal", "drop", "safe", "tax"];
+// home > tool > one of TOOLS, year > month, brief or safe > words. The entry of month also has { pick, month } when opened from year, that of words { word } when opened from a word on another page; an entry left behind keeps { top, year } in history.state; nothing goes to localStorage
+const TABS = ["home", "tool", "set"], TOOLS = ["brief", "month", "year", "words", "goal", "drop", "safe", "tax"];
 let here = "home";
-function show(id) {
+function show(id, kept = {}) {
   here = id;
   TABS.concat(TOOLS).forEach(p => $(p).hidden = p !== id);
   document.querySelectorAll("[data-page]").forEach(b => b.setAttribute("aria-pressed", b.dataset.page === (TOOLS.includes(id) ? "tool" : id)));
-  $(id).scrollTop = 0;
-  if (id === "month") { monthAt = null; dayAt = 0; }
+  if (id === "month") { monthAt = kept.month || null; dayAt = 0; pickAt = kept.pick || 0; }
+  if (id === "year") { yearAt = kept.year || 0; yearsOpen = false; }
+  clearWord(id === "words" && kept.word || "");
   draw(); loadListed();
+  $(id).scrollTop = kept.top || 0;
 }
-function go(id) {
+function go(id, kept = {}) {
   if (id === here) return;
-  history[here === "home" || TOOLS.includes(id) ? "pushState" : "replaceState"]({ id }, "");
-  show(id);
+  const deeper = here === "home" || TOOLS.includes(id);
+  if (deeper) history.replaceState({ id: here, top: $(here).scrollTop, year: here === "year" ? yearAt : 0 }, "");
+  history[deeper ? "pushState" : "replaceState"]({ ...kept, id }, "");
+  show(id, kept);
 }
 document.querySelectorAll("[data-page]").forEach(b => b.onclick = () => go(b.dataset.page));
 document.querySelectorAll("[data-open]").forEach(b => b.onclick = () => go(b.dataset.open));
 document.querySelectorAll(".back").forEach(b => b.onclick = () => history.back());
-addEventListener("popstate", e => { const id = e.state && e.state.id; show(TABS.concat(TOOLS).includes(id) ? id : "home"); });
+addEventListener("popstate", e => { const id = e.state && e.state.id; show(TABS.concat(TOOLS).includes(id) ? id : "home", e.state || {}); });
+document.addEventListener("click", e => { const b = e.target.closest("[data-word]"); if (b) go("words", { word: b.dataset.word }); });
 
 // ---- Price calendar ----
 // Uses bars.D (about 600 days, back to the listing once listed.json is loaded). month = year * 12 + month in Korean time; a day runs from 09:00 to 09:00
-let monthAt = null, dayAt = 0;
+// monthAt: null = newest month. shownAt = the month last drawn, within the known prices. pickAt = year of the table, 0 = calendar
+let monthAt = null, dayAt = 0, pickAt = 0, shownAt = 0;
 const monthOf = t => kst(t).getUTCFullYear() * 12 + kst(t).getUTCMonth();
 // Drops alerts stored by the page before 2026-12-27
 localStorage.removeItem("xrp-brief-alerts");
 function drawMonth() {
+  if (here !== "month") return;
   const list = fullDays();
-  if (here !== "month" || list.length < 2) return;
-  const first = monthOf(list[1].t), last = monthOf(list[list.length - 1].t), month = monthAt === null ? last : Math.max(first, Math.min(last, monthAt));
-  const days = list.map((c, i) => ({ ...c, rate: i ? (c.close / list[i - 1].close - 1) * 100 : 0 })).filter((c, i) => i && monthOf(c.t) === month);
+  $("monthTitle").disabled = list.length < 2;
+  if (list.length < 2) { $("monthPrev").disabled = $("monthNext").disabled = true; return; }
+  const first = monthOf((wholeList(list) ? list[0] : list[1]).t), last = monthOf(list[list.length - 1].t), month = shownAt = monthAt === null ? last : Math.max(first, Math.min(last, monthAt));
+  $("monthTitle").setAttribute("aria-expanded", !!pickAt); $("monthDays").hidden = !!pickAt; $("monthPick").hidden = !pickAt;
+  $("monthPrev").setAttribute("aria-label", pickAt ? "이전 해" : "이전 달"); $("monthNext").setAttribute("aria-label", pickAt ? "다음 해" : "다음 달");
+  setText("rateName", pickAt ? "한 해 동안" : "한 달 동안"); setText("upsName", pickAt ? "오른 달" : "오른 날"); setText("downsName", pickAt ? "내린 달" : "내린 날");
+  if (pickAt) return drawPick(list, month);
+  // Only when listed.json is old and past.json failed
+  const known = list.some((c, i) => monthOf(c.t) === month && (i || c.t === LISTED)), r = known && yearOf(list, Math.floor(month / 12)), whole = known && r.months.find(m => m.at === month % 12), days = known ? r.days.filter(c => monthOf(c.t) === month) : [];
   setText("monthName", `${Math.floor(month / 12)}년 ${month % 12 + 1}월`);
   $("monthPrev").disabled = month <= first; $("monthNext").disabled = month >= last;
-  const before = list[list.findIndex(c => c.t === days[0].t) - 1].close, whole = (days[days.length - 1].close / before - 1) * 100, count = f => days.filter(c => f(Number(c.rate.toFixed(1)))).length;
-  setText("monthRate", pct(whole)); $("monthRate").className = "n " + tone(Number(whole.toFixed(1))); setText("monthUps", count(n => n > 0) + "일"); setText("monthDowns", count(n => n < 0) + "일");
+  if (known) putMonth(whole.rate, days, "일"); else noMonth();
+  const until = known && untilOf(days[days.length - 1], Date.UTC(Math.floor(month / 12), month % 12 + 1, 1));
+  setText("monthHint", (month === monthOf(LISTED) ? `업비트에 상장한 9월 25일은 그날의 첫 가격 ${one(days[0].before)}원과 비교했습니다. ` : month === monthOf(LISTED) + 1 ? "21일부터 23일까지는 업비트에 자료가 없습니다. " : "")
+    + (!known ? "이 달의 가격은 아직 받지 못했습니다. " : until ? `${month % 12 + 1}월은 ${until} 가격까지 계산했습니다. ` : "") + "숫자는 전날보다 오르내린 %이고, 0.0%로 보이는 날은 오른 날과 내린 날에 세지 않습니다. 날짜를 누르면 그날의 가격이 나옵니다. 하루는 업비트와 같이 오전 9시에 바뀝니다.");
   const start = Date.UTC(Math.floor(month / 12), month % 12, 1), size = new Date(Date.UTC(Math.floor(month / 12), month % 12 + 1, 0)).getUTCDate();
   const html = [..."일월화수목금토"].map(d => `<i>${d}</i>`).join("") + "<span></span>".repeat(new Date(start).getUTCDay()) + Array.from({ length: size }, (_, i) => {
-    const c = days.find(d => d.t === start + i * DAY), rate = c && Number(c.rate.toFixed(1));
+    const c = days.find(d => d.t === start + i * DAY), rate = c && shownRate(c);
     if (!c) return `<span>${i + 1}</span>`;
+    // c.rate === null, see yearOf
+    if (c.rate === null) return `<button data-day="${c.t}" aria-pressed="${c.t === dayAt}"><i>${i + 1}</i><b>-</b></button>`;
     return `<button data-day="${c.t}" aria-pressed="${c.t === dayAt}" class="${move(rate)}" style="${deep(rate)}" aria-label="${dayText(c.t)} ${pct(rate)}"><i>${i + 1}</i><b>${rate > 0 ? "+" : ""}${rate.toFixed(1)}</b></button>`;
   }).join("");
   fill("monthDays", html);
   const day = days.find(c => c.t === dayAt), live = dayAt === bars.D[bars.D.length - 1].t, running = live && dayAt === barStart(Date.now(), UNITS.D);
   $("monthDay").hidden = !day;
-  if (day) fill("monthDay", `<span class="head">${dayText(day.t)}${!running ? "" : koreanDay(day.t) === koreanDay(Date.now()) ? " (오늘)" : " (오전 9시까지)"}<span class="label">${!live ? "마감" : running ? "지금" : "마지막"} 가격</span></span><span class="head"><b class="n ${tone(Number(day.rate.toFixed(2)))}">${pct(day.rate, 2)}</b><b class="n" style="margin-left: auto">${won(one(day.close))}</b></span><dl class="trio" style="margin-top: 10px">` + [["시작", day.open], ["최고", day.high], ["최저", day.low]].map(([k, v]) => `<div><dt class="label">${k}</dt><dd>${one(v)}원</dd></div>`).join("") + "</dl>");
+  if (day) fill("monthDay", `<span class="head">${dayText(day.t)}${!running ? "" : koreanDay(day.t) === koreanDay(Date.now()) ? " (오늘)" : " (오전 9시까지)"}<span class="label">${!live ? "마감" : running ? "지금" : "마지막"} 가격</span></span><span class="head"><b class="n ${tone(Number((day.rate || 0).toFixed(2)))}">${day.rate === null ? "-" : pct(day.rate, 2)}</b><b class="n" style="margin-left: auto">${won(one(day.close))}</b></span><dl class="trio" style="margin-top: 10px">` + [["시작", day.open], ["최고", day.high], ["최저", day.low]].map(([k, v]) => `<div><dt class="label">${k}</dt><dd>${one(v)}원</dd></div>`).join("") + "</dl>");
 }
-[["monthPrev", -1], ["monthNext", 1]].forEach(([id, step]) => $(id).onclick = () => { monthAt = (monthAt === null ? monthOf(bars.D[bars.D.length - 1].t) : monthAt) + step; dayAt = 0; drawMonth(); });
+// Rounded to one decimal, as shown. The year in review counts every change of a day instead
+const shownRate = c => Number((c.rate || 0).toFixed(1));
+function putMonth(rate, list, word) {
+  setText("monthRate", pct(shownRate({ rate }))); $("monthRate").className = "n " + tone(shownRate({ rate }));
+  setText("monthUps", list.filter(c => shownRate(c) > 0).length + word); setText("monthDowns", list.filter(c => shownRate(c) < 0).length + word);
+}
+const noMonth = () => ["monthRate", "monthUps", "monthDowns"].forEach(id => { setText(id, "-"); $(id).className = "n"; });
+function drawPick(list, month) {
+  const ready = wholeList(list), years = yearsOf(list), y = years.includes(pickAt) ? pickAt : years[years.length - 1];
+  setText("monthName", (ready ? y : pickAt) + "년"); $("monthDay").hidden = true;
+  $("monthPrev").disabled = !ready || y === years[0]; $("monthNext").disabled = !ready || y === years[years.length - 1];
+  setText("monthHint", "숫자는 앞 달의 마감 가격보다 오르내린 %입니다. 달을 누르면 그 달의 달력이 나옵니다. 한 달과 한 해는 1일 오전 9시에 바뀝니다.");
+  if (!ready) {
+    fill("monthYears", ""); fill("yearMonths", ""); setText("pickNote", listedFailed ? "지난 가격을 받지 못했습니다. 이 화면을 다시 열어 주세요." : "지난 가격을 받는 중입니다.");
+    return noMonth();
+  }
+  const r = yearOf(list, y), same = r.months.filter(m => !shownRate(m)).map(m => m.at + 1 + "월");
+  fill("monthYears", yearChips(years, y));
+  fill("yearMonths", Array.from({ length: 12 }, (_, i) => {
+    const m = r.months.find(m => m.at === i), rate = m && shownRate(m);
+    return m ? `<button data-month="${y * 12 + i}" aria-pressed="${y * 12 + i === month}" class="${move(rate)}" style="${deep(rate / 4)}" aria-label="${i + 1}월 ${pct(rate)}"><i>${i + 1}월</i><b>${rate > 0 ? "+" : ""}${rate.toFixed(1)}</b></button>` : `<span>${i + 1}월</span>`;
+  }).join(""));
+  putMonth(r.rate, r.months, "달");
+  setText("pickNote", [r.until ? `${y}년은 ${r.running ? "아직 진행 중이라 " : ""}${r.until} 가격까지 계산했습니다.` : "", y === yearNumber(LISTED) ? `9월은 상장한 25일의 첫 가격 ${one(r.start)}원과 비교했습니다.` : "", same.length ? `0.0%로 보이는 ${same.join(", ")}은 오른 달과 내린 달에 세지 않았습니다.` : ""].filter(Boolean).join(" "));
+}
+$("monthTitle").onclick = () => { pickAt = pickAt ? 0 : Math.floor(shownAt / 12); dayAt = 0; drawMonth(); };
+$("monthYears").onclick = e => { const b = e.target.closest("[data-year]"); if (b) { pickAt = Number(b.dataset.year); drawMonth(); } };
+$("yearMonths").onclick = e => { const b = e.target.closest("[data-month]"); if (b) { monthAt = Number(b.dataset.month); pickAt = 0; drawMonth(); } };
+[["monthPrev", -1], ["monthNext", 1]].forEach(([id, step]) => $(id).onclick = () => { if (pickAt) pickAt = nextYear(pickAt, step); else monthAt = shownAt + step; dayAt = 0; drawMonth(); });
 $("monthDays").onclick = e => { const b = e.target.closest("[data-day]"); if (!b) return; dayAt = Number(b.dataset.day) === dayAt ? 0 : Number(b.dataset.day); drawMonth(); };
+
+// ---- Year in review ----
+// Needs listed.json. yearAt = chosen year, 0 = reportYear(). A bar's t is 00:00 UTC, so 2027 begins on 2027-01-01 at 09:00 KST
+let yearAt = 0, yearsOpen = false, listedFailed = false;
+const yearNumber = t => new Date(t).getUTCFullYear(), wholeList = list => list.length > 1 && list[0].t === LISTED;
+const yearChips = (years, y) => years.map(n => `<button data-year="${n}" aria-pressed="${n === y}">${n}</button>`).join("");
+const nextYear = (y, step) => { const years = yearsOf(fullDays()); return years[years.indexOf(y) + step] || y; };
+const yearsOf = list => [...new Set(list.map(c => yearNumber(c.t)))];
+const reportYear = list => { const t = list[list.length - 1].t, y = yearNumber(t); return new Date(t).getUTCMonth() ? y : y - 1; };
+// next = start of the following month or year. The newest bar counts as closed only when a price came within 10 minutes before its end, the same limit as fresh()
+function untilOf(end, next) {
+  const closed = end.t !== bars.D[bars.D.length - 1].t || end.t + DAY <= Math.min(Date.now(), priceAt + 10 * MIN);
+  return closed && end.t + DAY >= next ? "" : end.t === barStart(Date.now(), UNITS.D) && fresh() ? "지금" : dayText(end.t);
+}
+// Without listed.json the first bar has no day before it and is left out
+function yearOf(list, year) {
+  const days = [], months = [];
+  let lost = 0, run = 0, fall = { size: 0 };
+  list.forEach((c, i) => {
+    if (yearNumber(c.t) !== year || !i && c.t !== LISTED) return;
+    // Upbit has no 2017-10-21 to 23: the 24th is compared with the 20th. Any other gap = missing data; rate = null
+    const before = i ? list[i - 1].close : c.open, gap = i && c.t !== Date.UTC(2017, 9, 24) && c.t - list[i - 1].t > DAY;
+    const day = { ...c, before, rate: gap ? null : (c.close / before - 1) * 100 }, at = new Date(c.t).getUTCMonth(), last = months[months.length - 1];
+    if (gap) lost += (c.t - Math.max(list[i - 1].t, Date.UTC(year, 0, 0))) / DAY - 1;
+    days.push(day);
+    if (last && last.at === at) last.close = c.close; else months.push({ at, before, close: c.close });
+    run = day.rate < 0 ? run + 1 : 0;
+    if (run > fall.size) fall = { size: run, from: days[days.length - run], to: day };
+  });
+  months.forEach(m => m.rate = (m.close / m.before - 1) * 100);
+  const end = days[days.length - 1], top = (key, sign) => days.reduce((a, c) => c[key] !== null && (!a || (c[key] - a[key]) * sign > 0) ? c : a, null);
+  return { year, days, months, end, fall, lost, until: untilOf(end, Date.UTC(year + 1, 0, 1)), running: yearNumber(barStart(Date.now(), UNITS.D)) === year, start: days[0].before,
+    rate: Number(((end.close / days[0].before - 1) * 100).toFixed(1)), best: top("rate", 1), worst: top("rate", -1), high: top("high", 1), low: top("low", -1),
+    ups: days.filter(c => c.rate > 0).length, downs: days.filter(c => c.rate < 0).length, sames: days.filter(c => c.rate === 0).length };
+}
+function drawYear() {
+  if (here !== "year") return;
+  const list = fullDays(), ready = wholeList(list);
+  $("yearWait").hidden = ready; $("yearAll").hidden = !ready;
+  if (!ready) return setText("yearWait", listedFailed ? "지난 가격을 받지 못했어요. 이 화면을 다시 열어 주세요." : "지난 가격을 받는 중이에요.");
+  const years = yearsOf(list), y = years.includes(yearAt) ? yearAt : reportYear(list), r = yearOf(list, y);
+  setText("yearName", y + "년"); $("yearTitle").setAttribute("aria-expanded", yearsOpen); $("yearYears").hidden = !yearsOpen;
+  fill("yearYears", yearChips(years, y));
+  $("yearPrev").disabled = y === years[0]; $("yearNext").disabled = y === years[years.length - 1];
+  setText("yearRate", pct(r.rate)); $("yearState").hidden = !r.running;
+  setText("yearFrom", `${y === yearNumber(LISTED) ? "상장일 첫 가격" : "지난해 마감"} ${one(r.start)}원 → ${r.until || "마감"} ${one(r.end.close)}원`);
+  // up, low = largest rise and fall in %; positions are shares of up + low
+  const rates = r.months.map(m => m.rate), up = Math.max(0, ...rates), low = Math.max(0, ...rates.map(n => -n)), size = up + low || 1, share = n => (n / size * 100).toFixed(1) + "%";
+  fill("yearBars", Array.from({ length: 12 }, (_, i) => {
+    const m = r.months.find(m => m.at === i);
+    return `<span><i>${m ? `<u class="${m.rate < 0 ? "fall" : ""}" style="${m.rate < 0 ? "top" : "bottom"}: ${share(m.rate < 0 ? up : low)}; height: ${share(Math.abs(m.rate))}"></u>` : ""}</i>${i + 1}</span>`;
+  }).join(""));
+  const month = (name, rate) => { const m = rate && r.months.find(m => m.rate === rate), n = Number(rate.toFixed(1)); return `<span><span class="label">${name}</span>${m ? `<b class="${tone(n)}">${m.at + 1}월 ${pct(n)}</b>` : `<b>${r.until ? "아직 없어요" : "없어요"}</b>`}</span>`; };
+  fill("yearEnds", month("가장 오른 달", up) + month("가장 내린 달", -low));
+  const put = (id, c, text, color, none) => fill(id, c ? `<b class="n ${color}">${text}</b><span class="muted">${dayText(c.t)}</span>` : `<b>${none}</b>`);
+  put("yearBest", r.ups && r.best, r.ups && pct(r.best.rate, 2), "up", "아직 오른 날이 없어요"); put("yearWorst", r.downs && r.worst, r.downs && pct(r.worst.rate, 2), "down", "아직 내린 날이 없어요");
+  put("yearHigh", r.high, won(one(r.high.high)), ""); put("yearLow", r.low, won(one(r.low.low)), "");
+  setText("yearUps", r.ups + "일"); setText("yearDowns", r.downs + "일"); setText("yearSames", r.sames + "일");
+  const f = r.fall;
+  fill("yearFall", f.size ? `<b class="n">${f.size}일</b><span class="muted">${dayText(f.from.t)}${f.size > 1 ? "부터 " + dayText(f.to.t) + "까지" : ""}</span>` : "<b>아직 내린 날이 없어요</b>");
+  setText("yearHint", (y === yearNumber(LISTED) ? "2017년은 업비트에 상장한 9월 25일부터 셌고, 첫날은 그날의 첫 가격과 견줬어요. 10월 21일부터 23일까지는 업비트에 자료가 없어요. " : "") + (r.lost ? `${r.lost}일의 가격은 아직 받지 못해 빠져 있어요. ` : "")
+    + (r.until ? `${r.until === "지금" ? "끝나지 않은 오늘은 지금" : r.until} 가격까지 셌어요. ` : "") + "하루는 오전 9시에 바뀌고, 전날 마감 가격과 견줘 세요. 최고와 최저는 그해에 한 번이라도 거래된 가격이에요.");
+}
+const shownYear = () => parseInt($("yearName").textContent), turnYear = step => { yearAt = nextYear(shownYear(), step); drawYear(); };
+$("yearGo").onclick = () => { yearAt = shownYear(); go("month", { pick: yearAt, month: yearAt * 12 + 11 }); };
+$("yearTitle").onclick = () => { yearsOpen = !yearsOpen; drawYear(); };
+$("yearPrev").onclick = () => turnYear(-1); $("yearNext").onclick = () => turnYear(1);
+$("yearYears").onclick = e => { const b = e.target.closest("[data-year]"); if (b) { yearAt = Number(b.dataset.year); yearsOpen = false; drawYear(); } };
+
+// ---- Dictionary ----
+// [group, [[word, other names used only by the search, meaning]]]. The typed text goes to the page through setText only, never into history, localStorage or an address
+const WORDS = [
+  ["가격 보기", [
+    ["김치 프리미엄", "김프 kimchi premium 역프", "같은 코인이 해외보다 국내 거래소에서 더 비싼 정도예요. 거꾸로 국내가 더 싸면 역프리미엄이라고 해요."],
+    ["RSI", "알에스아이 상대강도지수 과열", "최근에 오른 폭과 내린 폭을 견줘 0부터 100까지로 나타낸 숫자예요. 흔히 70을 넘으면 많이 오른 편, 30보다 낮으면 많이 내린 편으로 보지만 앞날을 알려 주지는 않아요."],
+    ["이동평균", "이평선 이동평균선 평균선", "최근 봉 여러 개의 마감 가격을 평균 낸 값이에요. 이 값을 선으로 이으면 가격의 큰 흐름이 보여요."],
+    ["변동성", "출렁임 volatility", "가격이 얼마나 크게 오르내리는지를 뜻해요. 변동성이 크면 짧은 시간에 많이 오를 수도, 많이 내릴 수도 있어요."],
+    ["거래량", "volume", "정해진 시간 동안 사고팔린 코인의 양이에요. 거래량이 적을 때는 적은 돈에도 가격이 크게 움직일 수 있어요."],
+    ["봉", "캔들 candle 일봉 주봉 월봉 양봉 음봉", "정해진 시간의 시작, 마감, 최고, 최저 가격을 막대 하나로 그린 거예요. 일봉 하나는 하루, 주봉 하나는 1주일이에요."],
+    ["종가", "마감 가격 마감가", "정해진 시간의 마지막 거래 가격이에요. 코인은 쉬지 않고 거래돼서, 업비트는 오전 9시를 기준으로 하루를 나눠요."]]],
+  ["사고팔 때", [
+    ["평균단가", "평단 평단가", "나눠서 산 코인의 1개당 평균 가격이에요. 산 금액을 모두 더한 뒤 산 수량으로 나눠요."],
+    ["본전", "손익분기점", "이익도 손해도 없는 상태예요. 수수료가 있어서 산 가격보다 조금 더 높아야 본전이 돼요."],
+    ["물타기", "", "가격이 내렸을 때 더 사서 평균단가를 낮추는 거예요. 들어간 돈이 늘기 때문에 더 내리면 손해도 커져요."],
+    ["나눠 사기와 팔기", "분할 나누어", "한 번에 하지 않고 여러 번에 나눠 사거나 파는 방법이에요. 한 가격에 몰리지 않을 뿐, 손해를 막아 주지는 않아요."],
+    ["익절", "이익 실현", "이익이 난 상태에서 파는 거예요."],
+    ["손절", "손절매", "손해를 본 상태에서 파는 거예요. 손해가 더 커지는 것을 막으려고 해요."],
+    ["비중", "", "가진 돈 전체에서 한 가지가 차지하는 크기예요. 1,000만원 가운데 200만원이 XRP라면 XRP의 비중은 20%예요."]]],
+  ["리플과 코인", [
+    ["리플 물량 해제", "언락 unlock 락업", "리플이 묶어 둔 XRP가 매달 최대 10억 개씩 풀리는 일이에요. 그중 많은 양을 다시 묶어 와서, 풀린 양이 모두 시장에 나오는 것은 아니에요."],
+    ["에스크로", "escrow", "정한 때나 조건이 될 때까지 코인을 묶어 두는 장치예요. 리플은 가진 XRP의 많은 부분을 이렇게 묶어 두고 있어요."],
+    ["현물 ETF", "etf 상장지수펀드", "코인을 실제로 사서 맡아 두고 그 가격을 따라가게 만든 펀드예요. 주식처럼 증권 계좌로 사고팔고, 살 수 있는지는 나라마다 달라요."],
+    ["테더", "usdt tether 스테이블코인 달러", "1달러에 맞춰 움직이도록 만든 코인이고 USDT라고도 써요. 늘 꼭 1달러인 것은 아니고, 업비트 가격은 환율과 다를 수 있어요."],
+    ["데스티네이션 태그", "destination tag 목적지 태그 데스티네이션태그 태그", "거래소가 들어온 XRP의 주인을 알아보는 숫자예요. 거래소로 보낼 때 주소와 함께 적고, 빠뜨리면 받는 사람 계정에 바로 들어오지 않아요."],
+    ["복구 문구", "시드 구문 seed phrase 니모닉 시드", "지갑을 되살릴 때 쓰는 단어 묶음이에요. 아는 사람은 누구나 코인을 가져갈 수 있으니 아무에게도 알려 주지 마세요."]]],
+  ["경제", [
+    ["기준금리", "금리 연준 fomc", "중앙은행이 정하는, 여러 금리의 기준이 되는 금리예요. 미국에서는 연준이 정하고, 오르면 예금과 대출 금리도 대체로 따라 올라요."],
+    ["물가(CPI, PCE)", "소비자물가지수 개인소비지출 인플레이션", "CPI는 소비자물가지수, PCE는 개인소비지출 물가지수예요. 둘 다 물가가 얼마나 올랐는지 보여 주고, 미국 연준은 2% 목표를 PCE로 봐요."]]]
+];
+let wordAt = "";
+// Hangul syllable = 0xAC00 + (first * 21 + vowel) * 28 + last; clusters such as ㄼ and ㅘ are split into the keys pressed. Spaces, signs and case are dropped
+const FIRST = [..."ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ"], VOWEL = "ㅏ ㅐ ㅑ ㅒ ㅓ ㅔ ㅕ ㅖ ㅗ ㅗㅏ ㅗㅐ ㅗㅣ ㅛ ㅜ ㅜㅓ ㅜㅔ ㅜㅣ ㅠ ㅡ ㅡㅣ ㅣ".split(" "), LAST = " ㄱ ㄲ ㄱㅅ ㄴ ㄴㅈ ㄴㅎ ㄷ ㄹ ㄹㄱ ㄹㅁ ㄹㅂ ㄹㅅ ㄹㅌ ㄹㅍ ㄹㅎ ㅁ ㅂ ㅂㅅ ㅅ ㅆ ㅇ ㅈ ㅊ ㅋ ㅌ ㅍ ㅎ".split(" ");
+const letters = t => t.normalize("NFC").toLowerCase().replace(/[^0-9a-z가-힣ㄱ-ㅎㅏ-ㅣ]/g, "").replace(/[가-힣]/g, c => { const n = c.charCodeAt(0) - 0xAC00; return FIRST[Math.floor(n / 588)] + VOWEL[Math.floor(n / 28) % 21] + LAST[n % 28]; });
+const everyWord = WORDS.reduce((all, [, list]) => all.concat(list), []).map(([word, other, text]) => ({ word, text, html: `<b>${word}</b><p>${text}</p>`, names: [word, other, ...other.split(" ")].map(letters), inText: letters(text) }));
+$("wordAll").innerHTML = WORDS.map(([name, list]) => `<h2>${name}</h2><div class="tile fold">${list.map(([word, , text]) => `<details><summary>${word}</summary><p>${text}</p></details>`).join("")}</div>`).join("");
+// The field itself is never redrawn or rewritten here: that would break the composition of a Korean keyboard
+function drawWords() {
+  const typed = $("wordFind").value.trim(), begun = !!typed && !/^[ㄱ-ㅎㅏ-ㅣㆍᆞᆢ\s]+$/.test(typed), key = begun ? letters(typed) : "", told = everyWord.find(w => w.word === wordAt);
+  const named = key ? everyWord.filter(w => w.names.some(n => n.includes(key))) : [], hits = named.length || !key ? named : everyWord.filter(w => w.inText.includes(key));
+  $("wordNow").hidden = !told || begun; if (told) fill("wordNow", told.html);
+  $("wordClear").hidden = !$("wordFind").value; $("wordAll").hidden = begun; $("wordCount").hidden = !begun; $("wordFound").hidden = !hits.length;
+  setText("wordCount", !begun ? "" : hits.length ? `${hits.length}개를 찾았어요` : `"${typed}"에 맞는 말이 없어요. 다른 말로 찾아 보세요.`);
+  fill("wordHits", hits.map(w => `<li>${w.html}</li>`).join(""));
+}
+// word = name in WORDS whose meaning stands on top, "" = none
+function clearWord(word) { wordAt = word; $("wordFind").blur(); $("wordFind").value = ""; drawWords(); }
+const typing = () => here === "words" && (!!$("wordFind").value || document.activeElement === $("wordFind"));
+$("wordFind").oninput = () => { drawWords(); $("words").scrollTop = 0; };
+// keyCode 229 = composing in Safari, where isComposing is already false
+$("wordFind").onkeydown = e => { if (e.key === "Enter" && !e.isComposing && e.keyCode !== 229) e.target.blur(); };
+$("wordClear").onclick = () => { $("wordFind").value = ""; drawWords(); $("wordFind").focus(); };
 
 // ---- Targets ----
 // Researched 2026-12-27 from press coverage, not from the original reports. Short = mean of two articles; Long = lowest / middle / highest after dropping the two extremes
@@ -937,7 +1154,7 @@ async function renew(now) {
   try {
     const live = (await (await fetch(FILES + "version.json", { cache: "no-cache" })).json()).build, own = document.querySelector("meta[name=build]").content, last = store.get("xrp-brief-reloaded");
     newer = /^\d+$/.test(live) && Number(live) > Number(own);
-    if (!newer || !now && (used && Date.now() - seenAt > 10000 || last && last.build === live && Math.abs(Date.now() - last.at) < 10 * MIN)) return true;
+    if (!newer || !now && (typing() || used && Date.now() - seenAt > 10000 || last && last.build === live && Math.abs(Date.now() - last.at) < 10 * MIN)) return true;
     store.set("xrp-brief-reloaded", { build: live, at: Date.now() });
     location.reload();
     return true;
@@ -952,13 +1169,13 @@ addEventListener("pointerdown", () => used = true);
 // listed.json is made by tools/make_listed.py; layer time 1 = oldest, so newer sources win. After a failure the next opening tries again
 let listed = 0;
 async function loadListed() {
-  if (listed || !["tool", "month", "drop"].includes(here) && !["D", "W", "M"].includes(unit)) return;
-  listed = 1;
+  if (listed || !["tool", "month", "year", "drop"].includes(here) && !["D", "W", "M"].includes(unit)) return;
+  listed = 1; listedFailed = false; drawYear(); drawMonth();
   try {
     const p = await (await fetch(FILES + "listed.json", { cache: "no-cache" })).json();
     addLayer(1, { D: p.D.map((d, i) => d && { t: p.from * 1000 + i * DAY, open: d[0], high: d[1], low: d[2], close: d[3], volume: d[4] }).filter(Boolean) });
     if (unit === "M") view.span = 0;
-  } catch { listed = 0; setText("pastWait", "지난 가격을 받지 못했습니다. 이 화면을 다시 열어 주세요."); }
+  } catch { listed = 0; listedFailed = true; setText("pastWait", "지난 가격을 받지 못했습니다. 이 화면을 다시 열어 주세요."); }
   draw();
 }
 async function loadPast() {
